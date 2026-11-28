@@ -6,6 +6,10 @@ Repository releases are listed here. Each plugin carries its own version in `plu
 
 ## [Unreleased]
 
+### Added
+
+- Design: `craft-ui` gains an anti-slop sweep step and gate line: run a deterministic generated-UI detector on every changed page and fix what it flags (overused faces, decorative grids, italic accent words, three-step sections, AI writing tells) before the measured verification.
+
 ## [0.9.0] - 2026-11-28
 
 ### Added

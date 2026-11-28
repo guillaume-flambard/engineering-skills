@@ -22,6 +22,7 @@ Counts are out of 25 postings; the full table is in the competencies note.
 | Direct contact with users | 12 | `frame-problem` (interviews), `test-with-users`, `ship-and-learn` (feedback loop) |
 | Shaping the problem | 12 | `frame-problem`, `shape-solution` |
 | Building LLM or agent features | 12 | `eval-ai-feature` |
+| `craft-ui` | WCAG 2.2 AA for contrast, targets and focus. Impeccable's deterministic detector for generated-UI tells (overused faces, decorative grids, line length over 80 characters), run as the anti-slop sweep. |
 | UX taste and polish, design decisions | 11, 9 | `shape-solution` (flow, states, copy, accessibility, reuse) |
 | Shipping fast in small steps | 11 | `ship-and-learn` (vertical slices, flags) |
 | Following up and iterating after launch | 10 | `ship-and-learn` (week-1 and week-4 reviews) |
