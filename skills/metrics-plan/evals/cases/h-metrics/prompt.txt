@@ -1,1 +1,0 @@
-We're launching public sharing of dashboards (a read-only link anyone can open) in our analytics SaaS for small e-commerce shops (1,400 paying shops, PostHog installed). How will we know it works? Write the plan as a markdown document.

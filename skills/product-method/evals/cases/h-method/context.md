@@ -1,4 +1,0 @@
-- 120 studios, 31 on the paid plan. The chain has 14 studios.
-- Classes are full 22% of the time (database, last 60 days).
-- Support: 9 tickets in 6 months asking for a waitlist; 4 from the same studio.
-- Competitor A has a waitlist; Competitor B does not.

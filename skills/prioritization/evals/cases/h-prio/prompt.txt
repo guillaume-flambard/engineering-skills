@@ -1,1 +1,0 @@
-Our small team (just me as engineer plus the founder) runs a B2B inventory app for restaurants. Here is what's on the table for the next six weeks (context.md). Goal: reduce churn. What do we build first? Write it as a markdown document.

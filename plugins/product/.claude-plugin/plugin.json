@@ -1,0 +1,11 @@
+{
+  "name": "product",
+  "displayName": "Product engineer methods",
+  "description": "Step-by-step product methods for product engineers: frame the problem, rank options, shape the solution, test with people, plan the measure, ship and learn, and evaluate AI features.",
+  "version": "0.2.0",
+  "author": { "name": "Guillaume Flambard" },
+  "homepage": "https://github.com/guillaume-flambard/product-engineer-skills",
+  "repository": "https://github.com/guillaume-flambard/product-engineer-skills",
+  "license": "MIT",
+  "keywords": ["product", "discovery", "prioritization", "usability", "metrics", "evals"]
+}

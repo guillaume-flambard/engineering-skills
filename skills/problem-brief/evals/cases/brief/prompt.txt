@@ -1,1 +1,0 @@
-Our CEO says 'our customers want a mobile app'. Before we spend a quarter on it, help me frame what problem we should actually solve. The material we have is in context.md. Write the result as a markdown document.

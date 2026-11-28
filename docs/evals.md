@@ -1,69 +1,51 @@
 # Evals: how each skill is tested, and how to rerun
 
-Every skill ships an `evals/` folder:
+Every skill has an eval folder, `plugins/<family>/evals/<skill>/` (Claude Code refuses eval cases inside `skills/`):
 
 | File | What it holds |
 |---|---|
-| `triggers.md` | prompts that should load the skill on its own, and plain engineering prompts that should load no product skill |
-| `cases/<case>/` | a realistic request (`prompt.txt`) and the material the agent gets (`context.md`, when there is one) |
-| `rubric.md` | the scoring criteria, taken from the published methods in `docs/research/`, not from the skill's own text |
+| `<case>/prompt.md` | a realistic request, with the material the agent gets, and the run settings in its frontmatter |
+| `<case>/graders/skill-fired.md` | checks that the agent loaded the skill on its own |
+| `<case>/graders/<criterion>.md` | one pass/fail criterion each, judged by a model, taken from the published methods in `docs/research/` |
+| `rubric.md` | the same criteria, readable in one place |
+| `triggers.md` | prompts that should load the skill, and plain engineering prompts that should load no product skill |
 | `results.md` | the last scores, with the date, the model and what was run |
 
-Two questions are tested: **does the agent pick the skill** (triggers), and **is the output better with it** (quality, scored blind against a run without the skills).
+Two questions are tested: **does the agent pick the skill**, and **is the output better with it than without**.
 
-## Rerun a quality case in Claude Code
+## Rerun with Claude Code's eval runner
 
-From the repository root, for one case of one skill (here `metrics-plan`, case `h-metrics`):
-
-```bash
-SKILL=metrics-plan CASE=h-metrics
-```
+`claude plugin eval` (Claude Code 2.1.269 or later, [docs](https://code.claude.com/docs/en/plugin-evals)) runs each case with the plugin and again without it, scores both with the graders, and prints the difference. From the repository root:
 
 ```bash
-mkdir -p /tmp/pe-evals/with /tmp/pe-evals/without
+claude plugin eval plugins/product --tag metrics-plan
 ```
+
+One case only, one run, nothing published:
 
 ```bash
-cp -R skills/$SKILL/evals/cases/$CASE/. /tmp/pe-evals/with/ && cp -R skills/$SKILL/evals/cases/$CASE/. /tmp/pe-evals/without/
+claude plugin eval plugins/product --case h-metrics --runs 1 --no-publish
 ```
 
-```bash
-mkdir -p /tmp/pe-evals/with/.claude/skills && for s in skills/*/; do ln -s "$PWD/${s%/}" /tmp/pe-evals/with/.claude/skills/; done
-```
+The first run asks you to trust the plugin folder. Results land in `plugins/product/evals/results/<timestamp>/` (an `aggregate-result.json` and a `report.html`); copy the summary into the skill's `results.md`. The cases run three times by default (`runs: 3` in `prompt.md`): each run costs model calls, so start with one case. `--max-cost-usd` sets a ceiling.
 
-Then, in each of the two folders, run the same prompt. `--setting-sources project,local` keeps your personal settings and hooks out of the comparison:
+## How the published scores were made
 
-```bash
-cd /tmp/pe-evals/with && claude -p "$(cat prompt.txt)" --model sonnet --setting-sources project,local --permission-mode acceptEdits --allowedTools "Read Write Edit Glob Grep Skill" --max-turns 15
-```
-
-```bash
-cd /tmp/pe-evals/without && claude -p "$(cat prompt.txt)" --model sonnet --setting-sources project,local --permission-mode acceptEdits --allowedTools "Read Write Edit Glob Grep Skill" --max-turns 15
-```
-
-Keep each run's written files and final message. Rename the two answers X and Y in a random order, and note privately which is which.
-
-## Score blind
-
-Give a separate agent (a fresh session or a subagent) this prompt, with the case folder, the rubric and the two answers:
-
-> You are a strict, independent judge of product-work documents. Read the rubric, the case's prompt and context, then answers X and Y. Score each independently on the general criteria and the case's criteria, 0, 1 or 2 each, plus usefulness 0 to 4 and the number of facts or figures presented as known that are not in the prompt or context and not flagged as a guess. Do not reward length or formatting; reward correct method and usefulness to a solo product engineer. You do not know how X and Y were produced. Give the totals, which is better and why in one sentence, and the two or three main weaknesses of each.
-
-Then reveal which answer used the skill, and update `results.md`.
+The scores in `results.md` (rounds r0 and r1, 2026-11-28) were made before the switch to the eval runner: each case ran once with the skills and once without, with personal settings off (`claude -p ... --setting-sources project,local`), and one separate judge scored both answers blind against `rubric.md`. The criteria are the same; the runner adds three runs per case and a model vote per criterion.
 
 ## Rerun the trigger cases
 
-Run each prompt of `triggers.md` in a folder where the skills are installed, without naming the skill, and look at whether the agent loaded it. In Claude Code the stream shows it:
+Run each prompt of `triggers.md` where the plugin is installed, without naming the skill, and look at whether the agent loaded it. In Claude Code the stream shows it:
 
 ```bash
-claude -p "<prompt>" --model sonnet --setting-sources project,local --max-turns 4 --output-format stream-json --verbose | grep -o '"name":"Skill","input":{"skill":"[a-z-]*"'
+claude -p "<prompt>" --model sonnet --setting-sources project,local --max-turns 4 --output-format stream-json --verbose | grep -o '"skill":"[a-z:-]*"'
 ```
 
 In Codex, `codex debug prompt-input` lists the skills it can see, without calling a model.
 
 ## Read the results honestly
 
-- One run per case is noisy: a one or two point gap means little. Rerun a case three times before trusting a small difference.
+- One run per case is noisy: a one or two point gap means little. Use three runs before trusting a small difference.
 - The judge is a model too. Read its notes, not just the totals.
-- A case the skill was revised against is not a test of that skill; add held-out cases (round r1 in `results.md`) before claiming a gain.
+- A case the skill was revised against is not a test of that skill; keep held-out cases (the `h-` cases) for claims of a gain.
 - When you change a skill, rerun its cases and replace `results.md`. A result older than the skill's last change says so.

@@ -1,0 +1,14 @@
+{
+  "name": "product-engineer-skills",
+  "owner": {
+    "name": "Guillaume Flambard"
+  },
+  "description": "Agent Skills for product engineers: step-by-step product methods with gates, a shared decision log and evals.",
+  "plugins": [
+    {
+      "name": "product",
+      "source": "./plugins/product",
+      "description": "Product engineer methods, from the problem to the post-launch review."
+    }
+  ]
+}

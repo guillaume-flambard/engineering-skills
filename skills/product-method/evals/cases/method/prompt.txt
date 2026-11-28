@@ -1,1 +1,0 @@
-We run a small B2B helpdesk SaaS (about 40 paying teams). The founder wants to add AI-generated summaries of long support threads. I'm the only product engineer. Where do we start, and what should I do before writing code? Look at context.md first.

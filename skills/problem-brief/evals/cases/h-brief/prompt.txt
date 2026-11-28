@@ -1,1 +1,0 @@
-Engagement is dropping in our language-learning app and the PM says we need gamification (badges, streaks). Before we build anything, frame the real problem. Data is in context.md. Write the result as a markdown document.
