@@ -3,7 +3,7 @@
   "owner": {
     "name": "Guillaume Flambard"
   },
-  "description": "Agent Skills for engineers who build with AI coding agents: product, security, agent-workflow, design and market methods with gates, evals and a shared decision log.",
+  "description": "Agent Skills for engineers who build with AI coding agents: product, security, agent-workflow, design, market and Apple-platform methods with gates, evals and a shared decision log.",
   "plugins": [
     {
       "name": "product",
@@ -29,6 +29,11 @@
       "name": "market",
       "source": "./plugins/market",
       "description": "Evidence-first market methods: verify a claim, mine reviews, qualify an opportunity, watch competitors, map the market."
+    },
+    {
+      "name": "apple",
+      "source": "./plugins/apple",
+      "description": "Apple platform methods: check the real toolchain, apply Liquid Glass, verify a Swift or SwiftUI change."
     }
   ]
 }

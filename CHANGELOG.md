@@ -6,6 +6,10 @@ Repository releases are listed here. Each plugin carries its own version in `plu
 
 ## [Unreleased]
 
+### Added
+
+- The apple family, plugin `apple` 0.1.0: `check-apple-toolchain`, `apply-liquid-glass`, `verify-apple-change`. Their claims were checked against Apple's documentation and Human Interface Guidelines on 2026-11-28; version-bound facts are dated and linked.
+
 ## [0.7.0] - 2026-11-28
 
 ### Added

@@ -1,6 +1,6 @@
 # engineering-skills
 
-Agent Skills for engineers who build with AI coding agents, grouped in families, one plugin per family: **product**, **security**, **agents**, **design** and **market** today. Each family is a set of step-by-step methods, each ending with a gate and shipped with its evals. The product and security families also have an entry skill that asks and routes, and they share one decision log.
+Agent Skills for engineers who build with AI coding agents, grouped in families, one plugin per family: **product**, **security**, **agents**, **design**, **market** and **apple** today. Each family is a set of step-by-step methods, each ending with a gate and shipped with its evals. The product and security families also have an entry skill that asks and routes, and they share one decision log.
 
 ## The product family
 
@@ -72,6 +72,16 @@ Evidence-first market methods, in the `market` plugin.
 | `mine-reviews` | to learn what users say about a product | sourced themes, counted by unique authors |
 | `qualify-opportunity` | before building for a problem people complain about | whether someone would pay, and the cheapest next test |
 | `watch-competitors` | on a weekly cadence | verified, dated changes, separated from interpretation |
+
+## The apple family
+
+Methods for Apple development with coding agents, in the `apple` plugin. Facts that age (versions, new frameworks) are dated and linked to Apple's pages.
+
+| Skill | When | It settles |
+|---|---|---|
+| `check-apple-toolchain` | before configuring a project or writing versions down | the versions really installed, the beta and architecture decisions, which source wins |
+| `apply-liquid-glass` | when adding or reviewing glass in an Apple interface | glass on controls and navigation only, regular or clear, concentric shapes, accessibility settings checked |
+| `verify-apple-change` | before calling a Swift or SwiftUI change done | the right tests, the app at several sizes, accessibility, measured performance |
 
 ## Install
 

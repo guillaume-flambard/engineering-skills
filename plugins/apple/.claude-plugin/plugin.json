@@ -1,0 +1,20 @@
+{
+  "name": "apple",
+  "displayName": "Apple platform methods",
+  "description": "Methods for Apple development with coding agents: check the real toolchain, apply Liquid Glass the way Apple's guidelines describe it, and verify a Swift or SwiftUI change before calling it done.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Guillaume Flambard"
+  },
+  "homepage": "https://github.com/guillaume-flambard/engineering-skills",
+  "repository": "https://github.com/guillaume-flambard/engineering-skills",
+  "license": "MIT",
+  "keywords": [
+    "apple",
+    "swift",
+    "swiftui",
+    "xcode",
+    "liquid-glass",
+    "testing"
+  ]
+}
