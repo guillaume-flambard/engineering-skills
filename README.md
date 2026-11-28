@@ -100,6 +100,10 @@ scripts/check.sh                       the checks run before push and in CI
 
 Another family (security, for instance) is another plugin next to `product`, with the same shape: an entry skill that asks and routes, gates, the same decision log, evals per skill.
 
+## How this evolves
+
+The skills are improved continuously, from use rather than from theory. Each real project that uses them feeds back: a step that did not fit is fixed, the anonymised case becomes a worked example or an eval case, the skill's evals are rerun, and the change ships as a new version in [CHANGELOG.md](CHANGELOG.md). Known next steps: rerun every skill's evals on version 0.2.0 with three runs per case, run `ship-and-learn` and `ai-feature-evals` on real launches, and add a second family (security) next to `product`.
+
 ## Contributing, versions, license
 
 See [CONTRIBUTING.md](CONTRIBUTING.md): use a skill on a real project, fix it, add the case, rerun its evals. Versions follow semantic versioning, listed in [CHANGELOG.md](CHANGELOG.md). Version 0.2.0: the worked examples come from one real project (November 2026), anonymised; `ship-and-learn` and `ai-feature-evals` have illustrations, not real runs yet.
