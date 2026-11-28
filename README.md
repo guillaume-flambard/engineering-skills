@@ -1,6 +1,6 @@
 # product-engineer-skills
 
-The product half of a product engineer's job, as step-by-step methods an AI coding agent can follow and a person can explain: frame the problem, rank the options, shape the solution, test it with people, plan the measure, ship and learn.
+Step-by-step methods for the core product loop of a product engineer, which an AI coding agent can follow and a person can explain: frame the problem, rank the options, shape the solution, test it with people, plan the measure, ship and learn. Early version: the list of what it does not cover yet is under Status.
 
 Each method is an [Agent Skill](https://agentskills.io/specification) (a folder with a `SKILL.md`), so it works in Claude Code, Codex, opencode and any agent that reads the format.
 
