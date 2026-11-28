@@ -6,6 +6,10 @@ Repository releases are listed here. Each plugin carries its own version in `plu
 
 ## [Unreleased]
 
+### Added
+
+- The agents family, plugin `agents` 0.1.0: `plan-whole-project`, `break-own-work`, `hand-off-to-human`, `log-papercut` (with its ledger script), each with a template, a gate and evals.
+
 ## [0.4.0] - 2026-11-28
 
 ### Changed

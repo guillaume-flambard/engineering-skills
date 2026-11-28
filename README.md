@@ -1,6 +1,6 @@
 # engineering-skills
 
-Agent Skills for engineers who build with AI coding agents, grouped in families, one plugin per family: **product** and **security** today. Each family is a set of step-by-step methods, an entry skill that asks and routes, a gate at the end of each step, one shared decision log, and evals.
+Agent Skills for engineers who build with AI coding agents, grouped in families, one plugin per family: **product**, **security** and **agents** today. Each family is a set of step-by-step methods, each ending with a gate and shipped with its evals. The product and security families also have an entry skill that asks and routes, and they share one decision log.
 
 ## The product family
 
@@ -38,6 +38,17 @@ A second plugin, `security`, for product engineers who build with coding agents.
 | Before committing or merging | `review-security` | what this change lets an attacker do |
 
 `hooks/` holds optional checks, off until installed: Git hooks (a secret scan before commit, a secret scan and a dependency audit before push) and an agent guard for Claude Code and Codex. Each has a test. Read [hooks/README.md](hooks/README.md) before enabling one: a hook is code that runs with your rights. Sources: [docs/research/security.md](docs/research/security.md).
+
+## The agents family
+
+Methods for working with coding agents day to day, in the `agents` plugin.
+
+| Skill | When | It settles |
+|---|---|---|
+| `plan-whole-project` | before and during any non-trivial change | the process the risk deserves, and when the work is really finished |
+| `break-own-work` | when a change is "done" | how it fails, with a reproduction for each finding |
+| `hand-off-to-human` | before a person reviews or merges | what they need to approve without reading the session |
+| `log-papercut` | the moment a tool, skill or doc fights you | a written friction the next session will not pay again |
 
 ## Install
 

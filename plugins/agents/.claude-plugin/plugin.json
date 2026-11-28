@@ -1,0 +1,20 @@
+{
+  "name": "agents",
+  "displayName": "Working with coding agents",
+  "description": "Methods for working with coding agents: plan and close a change on evidence, attack your own work, hand off to a person, log tooling papercuts.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Guillaume Flambard"
+  },
+  "homepage": "https://github.com/guillaume-flambard/engineering-skills",
+  "repository": "https://github.com/guillaume-flambard/engineering-skills",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "planning",
+    "verification",
+    "review",
+    "handoff",
+    "tooling"
+  ]
+}

@@ -3,7 +3,7 @@
   "owner": {
     "name": "Guillaume Flambard"
   },
-  "description": "Agent Skills for product engineers: step-by-step product and security methods with gates, a shared decision log and evals.",
+  "description": "Agent Skills for engineers who build with AI coding agents: product, security and agent-workflow methods with gates, a shared decision log and evals.",
   "plugins": [
     {
       "name": "product",
@@ -14,6 +14,11 @@
       "name": "security",
       "source": "./plugins/security",
       "description": "Security methods for product engineers who build with coding agents."
+    },
+    {
+      "name": "agents",
+      "source": "./plugins/agents",
+      "description": "Working with coding agents: plan and close a change on evidence, attack your own work, hand off to a person, log tooling papercuts."
     }
   ]
 }
