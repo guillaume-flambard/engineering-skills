@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I .codex/hooks/agent-guard/guard.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

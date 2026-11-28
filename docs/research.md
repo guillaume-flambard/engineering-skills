@@ -6,6 +6,8 @@ Research done on 2026-11-28 in three parts, with every claim tagged [read], [inf
 - [Reference methods](research/reference-methods.md): Teresa Torres, Marty Cagan, the Mom Test, Jobs to be Done (three camps), Shape Up, the GV Design Sprint, Kohavi on online experiments, HEART, North Star and activation, Nielsen Norman Group on usability testing.
 - [Design, growth and AI features](research/design-growth-ai.md): design work done by the engineer (NN/g, WCAG 2.2, design systems, Vercel's guidelines), growth after launch (activation, retention, replays, flags, feedback loops), and AI features (Anthropic, OpenAI, Hamel Husain, Eugene Yan, Teresa Torres, Microsoft and Google guidelines).
 
+- [Security sources](research/security.md): the sources behind the security family (threat modelling, OWASP lists, supply chain, agent setup, review).
+
 An earlier, shorter reading (PostHog, Torres, Cagan, NN/g, Intercom's RICE, Shape Up, HEART, Amplitude) shaped version 0.1.
 
 ## What the role covers, and where each part lives

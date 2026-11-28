@@ -1,6 +1,6 @@
-# Decision log: challenge platform (anonymised example)
+# Decision log: challenge platform (anonymised example, product and security entries)
 
-A real project from November 2026, anonymised: a platform where companies publish technical challenges and developers send solutions that are scored automatically. The entries follow the template in `plugins/product/skills/product-method/assets/decision-log.md`. Newest first.
+A real project from November 2026, anonymised: a platform where companies publish technical challenges and developers send solutions that are scored automatically. Both families write to this one file, with the same format (template: `plugins/product/skills/product-method/assets/decision-log.md`). Product entries first, then security entries, newest first within each.
 
 Tags: **[read]** source cited, **[inferred]** reasoning given, **[not verified]** what is missing.
 
@@ -52,4 +52,63 @@ Tags: **[read]** source cited, **[inferred]** reasoning given, **[not verified]*
 - **Would change it:** if interviews show newcomers stop for another reason (time, prize, team), the target changes.
 - **Gate:** ready to rank: yes for the testable problem; interviews are still to do and are logged as open.
 - **Next:** prioritization. File: docs/product/problem-brief.md.
+- **Replaces:** none.
+
+## 2026-11-28 · security-review · CSP change ready to merge
+
+- **Decision:** merge; the check's own probe was broken and is fixed.
+- **Evidence:**
+  - the first probe could never fail (it read the wrong global) [read: control run on a page without a policy]
+  - three pages render with zero violations, and an injected script is refused and reported by `script-src` [read: the build check]
+- **Would change it:** a page breaks under the policy, or an inline script appears in the build.
+- **Gate:** ready for the next step: yes.
+- **Next:** none. File: `docs/security/review-csp.md`.
+- **Replaces:** none.
+
+## 2026-11-28 · secure-ai-dev-setup · repository setup holds; four changes proposed
+
+- **Decision:** keep the current settings; propose closing the sandbox's retry outside, denying reads of key files, adding the secret scan and audit hooks, and enabling dependency alerts.
+- **Evidence:**
+  - no secret in the repository's history [read: secret scan]
+  - project settings did not apply to a session started outside the folder [read: observed]
+  - a `Read(.env)` deny does not cover a script that opens the file [read: vendor docs]
+- **Would change it:** a secret enters the repository, or the repository goes public.
+- **Gate:** ready for the next step: yes for work already done; no new agent tool or MCP server until the owner decides the proposals.
+- **Next:** the owner's decisions. File: `docs/security/ai-dev-setup.md`.
+- **Replaces:** none.
+
+## 2026-11-28 · dependency-check · floor proved, advisories decided per package
+
+- **Decision:** no override; take the patched releases once they pass the 14-day floor.
+- **Evidence:**
+  - a four-day-old release was refused with `ERR_PNPM_NO_MATURE_MATCHING_VERSION` [read]
+  - neither advisory's package is in the build output [read: search, 0 files]
+  - both are reached only through build tooling with the project's own inputs [inferred]
+- **Would change it:** a high or critical advisory, or one that reaches the shipped bundle.
+- **Gate:** ready for the next step: yes.
+- **Next:** look again when the patched releases pass the floor. File: `docs/security/dependency-record.md`.
+- **Replaces:** none.
+
+## 2026-11-28 · threat-model · front end defends user content in three layers; runner and API threats transferred
+
+- **Decision:** ship the CSP and URL tests; transfer submission isolation, test-data secrecy, authorization and query limits to the backend.
+- **Evidence:**
+  - raw HTML escaped and script URLs dropped by the renderer [read: tests]
+  - submitted code runs on the backend [read: the submission spec]
+  - how the runner isolates code [not verified: no public page; the backend team holds it]
+- **Would change it:** the front end starts rendering raw runner output, or external images become a product requirement.
+- **Gate:** ready for the next step: yes.
+- **Next:** `dependency-check`, `secure-ai-dev-setup`, `security-review`. File: `docs/security/threat-model.md`.
+- **Replaces:** none.
+
+## 2026-11-28 · security-method · threat model first
+
+- **Decision:** start with `threat-model` on user-written pages and code submissions.
+- **Evidence:**
+  - pages are Markdown written by their owners and rendered for every reader [read: the renderer component]
+  - no Content Security Policy in the built page [read: the build output]
+  - submitted code is run by the backend [read: the submission spec]
+- **Would change it:** the front end starts executing or previewing submitted code in the browser.
+- **Gate:** ready for the next step: yes.
+- **Next:** `threat-model`. File: `docs/security/threat-model.md`.
 - **Replaces:** none.

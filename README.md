@@ -21,7 +21,23 @@ Start with `product-method`, or ask your agent "where do I start?". Small, rever
 
 **One decision log per project.** Every skill reads `docs/decision-log.md` first and appends its decision, the evidence tagged read / inferred / not verified, and what would change it. One living file, newest entry on top: see the [template](plugins/product/skills/product-method/assets/decision-log.md) and a [filled example](examples/challenge-platform/decision-log.md). Each step's own document goes in `docs/product/`.
 
+## The security family
+
+A second plugin, `security`, for product engineers who build with coding agents. Same shape: an entry skill that asks and routes, a gate at the end of each skill, the same decision log, evals per skill.
+
+| When | Skill | It settles |
+|---|---|---|
+| Start here | `security-method` | which security check a change needs, and how much process |
+| Before building a feature | `threat-model` | what could go wrong at each trust boundary, and what proves it will not |
+| Before adding or updating a dependency | `dependency-check` | what may enter the lockfile |
+| Once per machine and repo, and after installing a tool | `secure-ai-dev-setup` | what an injected agent could reach |
+| Before committing or merging | `security-review` | what this change lets an attacker do |
+
+`hooks/` holds optional checks, off until installed: Git hooks (a secret scan before commit, a secret scan and a dependency audit before push) and an agent guard for Claude Code and Codex. Each has a test. Read [hooks/README.md](hooks/README.md) before enabling one: a hook is code that runs with your rights. Sources: [docs/research/security.md](docs/research/security.md).
+
 ## Install
+
+Replace `product` with `security` in the commands below to install the security family, or install both.
 
 **Claude Code** (2.1.275 or later), in a session:
 
@@ -93,16 +109,18 @@ The shape borrows from [mattpocock/skills](https://github.com/mattpocock/skills)
 plugins/product/.claude-plugin/        the product plugin's manifest and version
 plugins/product/skills/<name>/         SKILL.md and its assets/ template
 plugins/product/evals/<name>/          eval cases, rubric, trigger cases, last results
+plugins/security/                      the security plugin, same layout
+hooks/                                 optional hooks of the security family, each with a test
 examples/                              filled documents from real projects, anonymised
 docs/                                  research and how to rerun the evals
 scripts/check.sh                       the checks run before push and in CI
 ```
 
-Another family (security, for instance) is another plugin next to `product`, with the same shape: an entry skill that asks and routes, gates, the same decision log, evals per skill.
+`plugins/security/` has the same layout, and `hooks/` holds the security family's optional hooks (outside the plugin, so Claude Code does not load them as plugin hooks). A new family is another plugin with the same shape.
 
 ## How this evolves
 
-The skills are improved continuously, from use rather than from theory. Each real project that uses them feeds back: a step that did not fit is fixed, the anonymised case becomes a worked example or an eval case, the skill's evals are rerun, and the change ships as a new version in [CHANGELOG.md](CHANGELOG.md). Known next steps: rerun every skill's evals on version 0.2.0 with three runs per case, run `ship-and-learn` and `ai-feature-evals` on real launches, and add a second family (security) next to `product`.
+The skills are improved continuously, from use rather than from theory. Each real project that uses them feeds back: a step that did not fit is fixed, the anonymised case becomes a worked example or an eval case, the skill's evals are rerun, and the change ships as a new version in [CHANGELOG.md](CHANGELOG.md). Known next steps: rerun every skill's evals on version 0.2.0 with three runs per case, run `ship-and-learn` and `ai-feature-evals` on real launches, and run the security skills on a second project.
 
 ## Contributing, versions, license
 

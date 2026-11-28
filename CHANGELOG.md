@@ -2,9 +2,17 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). For a method, a major version changes a skill's gate or its document so that an earlier project's files no longer fit; a minor version adds a skill or a step; a patch fixes wording, an example or an eval.
 
-The version is set in `plugins/product/.claude-plugin/plugin.json`. Claude Code users only get an update when it changes.
+Repository releases are listed here. Each plugin carries its own version in `plugins/<family>/.claude-plugin/plugin.json`; Claude Code users only get an update when that version changes.
 
 ## [Unreleased]
+
+## [0.3.0] - 2026-11-28
+
+### Added
+
+- The security family as a second plugin, `security` 0.1.0: `security-method` (router), `threat-model`, `dependency-check`, `secure-ai-dev-setup`, `security-review`, each with a gate, a decision log step, a template, an anonymised example and evals. Blind-judge results reported by its author: 154 of 162 points with the skills, 133 without, over 10 cases.
+- Optional hooks in `hooks/`, off until installed: Git secret scan and dependency audit, and an agent guard for Claude Code and Codex, each with a test. The hook tests run before push and in CI (`scripts/check-hooks.sh`); a test whose tool is missing says it was skipped.
+- Security sources in `docs/research/security.md`; security entries in the shared example decision log.
 
 ## [0.2.0] - 2026-11-28
 

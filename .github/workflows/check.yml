@@ -19,6 +19,8 @@ jobs:
           fetch-depth: 0
       - name: Framework checks
         run: python3 scripts/check.py
+      - name: Hook tests
+        run: sh scripts/check-hooks.sh
       - name: Secret scan
         uses: gitleaks/gitleaks-action@v3
         env:
