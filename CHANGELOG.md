@@ -6,9 +6,15 @@ Repository releases are listed here. Each plugin carries its own version in `plu
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-11-28
+
 ### Added
 
 - The design family, plugin `design` 0.1.0: `craft-ui` (with `ui-check.js` and `overflow-sweep.mjs`, both run against a page with known defects and a clean page) and `build-3d-explainer` (with a neutral example, checked in 12 views, with reduced motion, without WebGL and by keyboard).
+
+### Changed
+
+- Research notes no longer carry working-session context; the example decision log says development fixtures.
 
 ## [0.5.0] - 2026-11-28
 
