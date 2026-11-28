@@ -1,0 +1,1 @@
+The 'recurring invoices' feature for our invoicing app is designed and approved (pitch: users set an invoice to repeat monthly; the system creates and emails it; appetite two weeks). Plan how we build, release and review it. Write the plan as a markdown document.

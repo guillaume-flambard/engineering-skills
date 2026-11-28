@@ -1,61 +1,84 @@
 ---
 name: user-test-protocol
-description: Plan and run a 10-minute user test with 3 people: questions about what they actually did (Mom Test rule), a think-aloud task, and a pass/fail criterion written before the test that would change course. Use when a product claim is "not validated", before or after shipping a change, or when asked for a usability test, a user interview script or validation with real users.
+description: Plan, run and read a small moderated usability test of a prototype or a new version: a decision and a pass criterion written first, five people per round (three if another round follows), realistic tasks, think-aloud, a moderator who does not help, and a decision to keep, change or retest. Use when a design or claim is "not validated", before switching to a redesign, or when asked for a usability test, a user test plan or a session script.
 license: MIT
 ---
 
-# User test protocol: 10 minutes, 3 people, a criterion written first
+# User test protocol: one small round, a criterion written first
 
-Automated tests prove the product works. Only people prove it is understood. Three people are enough to find the main blockers; they are not enough to measure a rate (Nielsen Norman Group: small rounds, repeated, beat one large study). This test checks a **solution**, with a think-aloud task; finding the problem itself is the interviews of `problem-brief`.
+Automated tests prove the product works. Watching people use it shows whether they understand it. A small round finds most of the big problems: about five people per round find around 85% of them, three people around two thirds, which is fine only if another round follows (Nielsen Norman Group, and their advice: many small rounds beat one big study). A round finds problems; it does not measure a rate.
+
+This tests a **solution**. Finding the problem is the interviews of `problem-brief`. A good reaction to a polished prototype does not prove people want it (Marty Cagan); value is proved by what people do, not by what they say in a test.
 
 ## Inputs
 
-- The testable problem and its problem test (`problem-brief`).
-- The riskiest assumption and the sketch to show (`shape-solution`).
-- The facts that would flip the order (`prioritization`).
-- Two versions to show when possible: the current one and the new one.
-- Three people who resemble the target user.
+- The decision log, `docs/product/decision-log.md`: read it first.
+- The riskiest assumption and the prototype or version to show (`shape-solution`).
+- The problem test (`problem-brief`), if it applies.
+- The current version, when comparing old and new.
 
 ## Steps
 
-1. **The decision.** Write the decision the test settles, usually whether the riskiest assumption of `shape-solution` holds, then the **change-of-course criterion**, before any session: "we change course if <observation> for at least 2 people out of 3". Done when the criterion is dated and can no longer move afterwards.
-2. **Recruit.** Three people close to the target user, outside the project team. If the target is new to the domain, no experts. Two screening questions about what they already do ("When did you last write code?"). Ask consent for note-taking; keep a first name or a number, nothing more.
-3. **The script, 10 minutes.**
-   - **0 to 2 min, context: what they did.** A short warm-up about the past, under the Mom Test rule (Rob Fitzpatrick): "The last time you <did X>, how did it go? What got in the way? What did you do next?". Past facts tell the truth; intentions and compliments do not.
-   - **2 to 5 min, the problem test.** Show the page for the planned time, take it away, ask the closed questions. With two versions, show the current one then the new one, and swap the order for the next person.
-   - **5 to 9 min, the think-aloud task.** A real task ("Send a solution"). The person thinks aloud. Do not help, do not point. Neutral prompts only: "What are you looking for?", "What did you expect to see?".
-   - **9 to 10 min, the end.** "What made you hesitate?", then thanks.
-4. **Take notes during the session**, one grid per person: right answers, time, where the task got stuck, exact quotes, gaps between what they say and what they do. The observed gesture beats the comment.
-5. **Read and decide.** Compare with the criterion from step 1. A blocker seen in 2 people out of 3 is real; seen in one, it is a lead to recheck. Write the decision (keep, change, retest) and update the problem brief and the prioritization.
+1. **Decision and criterion.** Write the decision the round settles, then the pass criterion, before the first session: "we keep the design if at least 4 of 5 people complete <task> without help", "we change course if <observation> for 2 people or more". Done when the criterion is dated.
+2. **Recruit.** Five people who match the real users and have the real goal (a recent customer, someone who ordered last month), outside the team, no friends or staff. With clearly different user groups, three per group. Two screening questions about what they already do. Ask consent for notes or recording; keep a first name or a number only; say where notes and recordings are stored and when they are deleted.
+3. **Write the tasks.** Two to four tasks that together cover the main path end to end and one change of mind or error (editing the cart, a wrong field), each one:
+   - realistic: something they would really do, with specific details (a date, an item, an amount);
+   - actionable: "order two loaves for Saturday", never "how would you order?";
+   - free of clues: no step descriptions, no words copied from the interface's buttons.
+4. **Run the session, 15 to 20 minutes.**
+   - 2 minutes of context about their past: "The last time you <did this>, how did it go?". Past facts, not opinions.
+   - The tasks, thinking aloud. Comparing two versions: show both, and swap the order for the next person.
+   - The moderator talks only for a real question, an unclear comment, or a long stall. When unsure, count to ten in silence. Never answer or rescue: reply with an **echo** (repeat their last words as a question), a **boomerang** ("What do you think?") or a **Columbo** (start a question and let it trail off).
+   - End: "What made you hesitate?"
+5. **Note during the session**, one grid per person: task done or not, time, where it stuck, exact quotes, gaps between what they say and what they do. What they do beats what they say.
+6. **Read and decide.** List the problems with how many people met each and how badly it blocked them. A problem met by two people or more is real; one person's is a lead to recheck. Compare with the criterion. Decide: keep, change and retest with a new round of three to five, or drop. Update the pitch and the priorities.
 
-Template: [assets/template.md](assets/template.md). Save it as `docs/product/user-test-<date>.md`.
+**Log the decision.** Append one entry to `docs/product/decision-log.md` (create it if missing): the decision, its evidence tagged [read], [inferred] or [not verified], what would change it, and whether the gate below is met.
+
+Template: [assets/template.md](assets/template.md). Save as `docs/product/user-test-<date>.md`.
+
+## Writing the document
+
+- Plain words. The reader knows none of the method's terms: say "the details that could eat the time" rather than "rabbit holes", or explain a term once where it first appears. Name no skill or step of this method in the document.
+- Short. Leave out empty rows, columns full of "unknown" and sections with nothing in them. Tag facts once, in the evidence list, not on every line.
+- Few guesses. Put a number only on thresholds that decide something, mark each "(guess)", and fix it before results come in. Two or three guesses per document is plenty; more means the data step comes first.
+- A general claim (a benchmark, a habit of users, a cost) carries its source or "(assumption)". Use only facts from the context, and never invent an example detail.
+- Sized for one product engineer unless the context names a team.
+- The final message gives the decision, the next action and what is still open, in a few lines. It does not repeat the document or offer to write another one.
 
 ## Mistakes, and what to do instead
 
-- "Would you use...?", "Do you like it?". Ask what the person did last time.
-- Explaining the page before the test. Show, stay quiet, watch.
-- Helping when the person is stuck. Note where: that is the result.
-- Testing on project colleagues. Recruit outside the team.
-- Announcing "67% understand" from three people. Say "2 people out of 3" and what they did.
-- Writing the criterion after seeing results. Date it before the first session.
+- "Would you use this?", "Do you like it?". Give a task and watch.
+- Tasks that give the path away ("click Checkout, then..."). State the goal, not the steps.
+- Explaining or rescuing. Echo, boomerang, or wait.
+- Testing on colleagues or friends. Recruit people with the real goal.
+- "67% understand" from three people. Say "2 of 3 completed it" and describe what happened.
+- Writing the criterion after the sessions. Date it before the first one.
+- One round, then done. Fix and run a second small round.
 
-## Checklist
+## Ready for the next step when
 
-- [ ] The decision and the change-of-course criterion are written and dated before the first session.
-- [ ] Three people recruited outside the team, consent asked, no personal data kept.
-- [ ] The script holds no hypothetical question.
-- [ ] One grid filled per person, with exact quotes.
-- [ ] The final decision refers to the criterion and updates the brief and the prioritization.
+- [ ] Decision and pass criterion written and dated before the first session.
+- [ ] Five people (or three per group, or three with a second round planned) with the real goal, outside the team; consent asked.
+- [ ] Tasks are realistic, actionable and free of interface words.
+- [ ] The moderator script holds no help and no hypothetical question.
+- [ ] One grid per person, with exact quotes.
+- [ ] Problems listed with how many met them; the decision refers to the criterion; a next round is planned when something changed.
+- [ ] The decision is logged, with the criterion and the result side by side.
 
 ## Worked example (anonymised, November 2026)
 
-A platform for technical challenges. The only claim not validated: "a newcomer understands a challenge in 30 seconds".
+A platform for technical challenges. Riskiest assumption: one plain sentence explains how a challenge is scored.
 
-- Three people who code but do not work in the challenge's field, ten minutes each, on the current page then on the new one.
-- The five questions after 30 seconds, then "send a solution" aloud.
-- Opening questions about what they did in their last contest or graded exercise.
-- Criterion: we change course if the scoring explanation does not get question 3 right, or if people still look for special hardware.
+- Criterion, written first: we keep the header design if at least 4 of 5 newcomers answer the scoring question right after 30 seconds, and nobody looks for special hardware.
+- Recruited: five developers who code but have not worked in the challenge's field, none from the team.
+- Tasks: "You have this evening free. Find out if you can take part in this challenge from your laptop." and "Send a first solution."
+- Old and new pages shown to each, in alternating order.
 
 ## Next step
 
-Decide how the result will be tracked once real users arrive, with `metrics-plan`.
+Plan how the result will be tracked with real users, with `metrics-plan`.
+
+## Evals
+
+Trigger and quality cases with the last score: [evals/](evals/).

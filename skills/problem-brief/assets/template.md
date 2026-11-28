@@ -2,50 +2,57 @@
 
 Date: <YYYY-MM-DD> · Author: <name> · Tags: **[read]** source cited, **[inferred]** reasoning given, **[not verified]** what is missing.
 
-## 1. The need and the outcome
+## 1. Need and outcome
 
 <The need in one sentence.> It is worth something to <who> only if <condition>. [tag]
 
-Outcome wanted: <a result, not a feature>. First guess at the number that shows it: <...>.
+Product outcome: <a user behaviour we could count, not revenue, not feature adoption>.
 
-## 2. What we saw
+## 2. Evidence
 
-Sources read on <date>: <list>. Interviews: <how many, with whom, notes kept where>.
+Sources read on <date>: <list>.
 
-- <fact> [read: <source>]
-- <fact> [inferred: <reasoning>]
-- <fact> [not verified: <what is missing>, held by <who>]
+| Fact | Tag and source | Request or problem |
+|---|---|---|
+| <fact, as a rate when it is a number> | [read: <source>] | <request / problem> |
 
-## 3. The target
+## 3. Interviews
 
-| Blocker or pain point | Evidence |
-|---|---|
-| **<chosen target>** | <...> |
-| <waiting> | <...> |
+| # | Who | Past episode told | Key needs and pains | Commitment |
+|---|---|---|---|---|
+| 1 | <role, no name> | "<the last time they...>" | <...> | <time, follow-up, referral, money, none> |
 
-Why this target: <closest to the outcome because ...>.
+## 4. Opportunities and the target
 
-## 4. The problem, testable
+| Opportunity (a need, not a solution) | Evidence | Several ways to address it? |
+|---|---|---|
+| **<target>** | <...> | yes |
+| <waiting> | <...> | |
+
+Why this target: <closest to the outcome because ...>. Effort not judged here.
+
+## 5. Baseline
+
+Today, people <workaround, competitor, nothing>.
+
+## 6. The problem
 
 > A <user> who <situation> cannot <action or answer> within <threshold>.
 
-## 5. The problem test
+## 7. Problem test
 
-- Shown or asked: <page, screen, task>, for <duration>.
-- Questions:
-  1. <closed question> (right answer: <...>)
-  2. <...>
-- Pass: <number of right answers, or step reached>.
-- Run before and after the change.
+- Shown or asked: <page, task>, for <duration>.
+- Questions: 1. <closed question> (right answer: <...>) 2. <...>
+- Pass: <right answers, or step reached>. Run before and after.
 
-## 6. From blocker to feature
+## 8. Blocker, candidate, scenario
 
-| What blocks the user | What we build | Checkable scenario |
+| What blocks the user | Candidate feature(s) | Checkable scenario |
 |---|---|---|
-| "<user's question or gesture>" | <feature> | <spec, test, criterion> |
+| "<user's words or gesture>" | <one or more> | <spec, test, criterion> |
 | "<...>" | open | |
 
-## 7. Still to prove
+## 9. Still to prove
 
 | Claim | Who or what settles it |
 |---|---|

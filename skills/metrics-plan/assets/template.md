@@ -1,45 +1,49 @@
-# Metrics plan: <project>
+# Metrics plan: <feature>
 
-Date: <YYYY-MM-DD> · Analytics tool: <tool already in place, and where it was read> · Collecting now: <yes, no>
+Date: <YYYY-MM-DD> · Tool: <already in place, where it was read> · Traffic reaching the feature: <n per week, or unknown>
 
-## The value number
+## Goals, signals, metrics
 
-**<number> per <period>**: <exact definition, with the deduplication>.
+| Goal (plain words) | Signal of success | Signal of failure | Metric |
+|---|---|---|---|
+| <...> | <...> | <abandon, undo, error> | <per-user rate> |
 
-- It counts the moment <value for the user> and <value for the customer>.
-- It cannot rise without value, unlike <visits, clicks, sign-ups>.
+HEART categories kept: <...>, and why the others are left out.
 
-## The path
+## Value metric
 
-| Step | Event | Source | Properties |
+**<rate> per <user or team> within <usage interval>**. Critical event: `<event>`. Deduplication: <...>.
+
+## Activation hypothesis
+
+<actions, count, window>. Checked by: retention of those who reach it vs the average, at <30 days, 3 months>. Other candidates: <...>.
+
+## Events
+
+| Step | Event | Source | Properties (no personal data) |
 |---|---|---|---|
 | <step> | `<object_verb>` | page | `<...>` |
 | <step> | `<object_verb>` | server | `<...>` |
 
-Funnel: `<a>` then `<b>` then `<c>`, by <dimension>, for <segment>.
+Funnel: `<a>` then `<b>` then `<critical event>`, for <segment>.
 
 ## Guardrails
 
-| Guardrail | Why | Alarm |
-|---|---|---|
-| <measure> | <what a rise or a drop would mean> | <threshold> |
+| Kind | Guardrail | Why | Alarm |
+|---|---|---|---|
+| Business | <...> | <...> | <threshold> |
+| Trust | <...> | <...> | <threshold> |
 
-## One hypothesis per feature
+## Hypotheses
 
 | Feature | We expect | Read in |
 |---|---|---|
-| <...> | <effect that can fail> | <event, guardrail> |
+| <...> | <effect that can fail> | <metric, event> |
 
-## How we read it
+## Reading method
 
-- Volume: <read: source, or unknown>. So: <cohorts before and after, with size / A/B, sample size computed: n>.
-- Every number is read next to three test sessions.
-- A number that moves with no change shipped is a question.
+<Cohorts before and after, with sizes, labelled as observations / A/B test: smallest effect worth detecting <...>, sample per group <...>, duration <full weeks>, randomised by <user, team>, split check, peeking rule>.
 
 ## Privacy
 
-Events carry: <content ids, statuses, durations>. Never: name, email, typed content, free text. Identifier: the tool's own. Consent: <the one the site already asks for>.
-
-## Next instrumentation step
-
-<single `track()` function, no-op in dev and tests, where it is wired; server events proposed to <team>>.
+Events carry: <ids, statuses, durations>. Never: names, emails (including invitees'), typed content, free text. Consent: <existing>.

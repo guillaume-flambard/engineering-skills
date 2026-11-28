@@ -1,35 +1,40 @@
-# User test: <project>
+# User test: <project>, round <n>
 
 ## Before the first session (date: <YYYY-MM-DD>)
 
-- Decision the test settles: <...>
-- **Change-of-course criterion**: we change course if <observation> for at least 2 people out of 3.
-- Versions shown: <current>, <new>. Order swapped from one person to the next.
-- Profile recruited: <...>. Screening questions: <1>, <2>.
+- Decision this round settles: <...>
+- **Pass criterion**: <...> for at least <n> of <N> people. Change course if <...>.
+- Versions shown: <prototype, current>. Order swapped from one person to the next.
+- People: <N>, profile <...>, real goal <...>. Screening questions: <1>, <2>. Consent: <how>.
 
-## Script (10 minutes)
+## Tasks
 
-1. **0 to 2 min, what they did.** "The last time you <X>, how did it go? What got in the way? What did you do next?"
-2. **2 to 5 min, comprehension.** Show <page> for <duration>, take it away, ask:
-   1. <closed question> (expected: <...>)
-   2. <...>
-3. **5 to 9 min, think-aloud task.** "<real task>". Neutral prompts only: "What are you looking for?", "What did you expect to see?".
-4. **9 to 10 min, end.** "What made you hesitate?"
+1. "<realistic, specific, actionable, no interface words>"
+2. "<...>"
 
-## Grid per person
+## Script (15 to 20 minutes)
 
-| | P1 | P2 | P3 |
+1. Context (2 min): "The last time you <did this>, how did it go?"
+2. Tasks, thinking aloud. Moderator: silence first; echo, boomerang, Columbo; never answer or rescue.
+3. End: "What made you hesitate?"
+
+## Grid
+
+| | P1 | P2 | P3 | P4 | P5 |
+|---|---|---|---|---|---|
+| Task 1 done, time | | | | | |
+| Task 2 done, time | | | | | |
+| Where it stuck | | | | | |
+| Exact quote | | | | | |
+| Said one thing, did another | | | | | |
+
+## Problems found
+
+| Problem | People who met it | How badly it blocked | Fix |
 |---|---|---|---|
-| Order of versions | | | |
-| Right answers, current | /<n> | /<n> | /<n> |
-| Right answers, new | /<n> | /<n> | /<n> |
-| Task done, time | | | |
-| Where it got stuck | | | |
-| Exact quote | | | |
-| Said one thing, did another | | | |
+| <...> | <n of N> | <blocked, slowed, noticed> | <...> |
 
 ## Decision (date: <YYYY-MM-DD>)
 
-- Criterion met? <yes, no>, evidence: <what was observed, for how many people>.
-- Blockers seen in 2 of 3: <...>. Leads seen in one: <...>.
-- Decision: <keep, change, retest>. Updated: <problem brief, prioritization>.
+- Criterion met? <yes, no>, evidence: <...>.
+- Decision: <keep, change and retest, drop>. Next round: <date, n people>. Updated: <pitch, priorities>.

@@ -1,0 +1,1 @@
+Problem is framed and ranked: new users of our habit-tracking web app abandon during setup (only 38% finish creating their first habit; funnel in PostHog). We can spend one week on it. Design the solution before we build it. Write it as a markdown document.

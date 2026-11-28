@@ -1,34 +1,64 @@
 ---
 name: product-method
-description: Entry point to the product engineer method: says which product step to run next (problem-brief, prioritization, shape-solution, user-test-protocol, metrics-plan, ship-and-learn) and how much of it a change deserves. Use at the start of product work before code, when asked "where do I start", "what is the next product step", or for the product engineer workflow as a whole.
+description: Entry point and router of the product engineer method. Reads the project's decision log, asks a short round of questions with a recommended answer for each, then says which product skill to run next (problem-brief, prioritization, shape-solution, user-test-protocol, metrics-plan, ship-and-learn, ai-feature-evals), why, and how much process the change deserves. Use at the start of product work, when asked "where do I start", "what is the next product step", "how should I approach this feature", or for the product workflow as a whole.
 license: MIT
 ---
 
-# Product method: which step next
+# Product method: ask, then route
 
-Six steps, in this order. Each one produces a short file in `docs/product/` that feeds the next.
+One entry point instead of a team of agents. It reads what exists, asks what it cannot find, and names the next skill with its reason. It does not do the work of the other skills.
 
-| # | Skill | Produces | Settles |
-|---|---|---|---|
-| 1 | `problem-brief` | outcome, tagged evidence, one target, testable problem | which problem, proved by what |
-| 2 | `prioritization` | options on the four RICE questions, decisions, appetite | what first, and what would flip the order |
-| 3 | `shape-solution` | three options, one bounded pitch, four risks | which solution, and what could kill it |
-| 4 | `user-test-protocol` | 10-minute script, grid, decision against a criterion set first | do real people get it |
-| 5 | `metrics-plan` | value number, events, guardrails, hypotheses | how we will know it worked |
-| 6 | `ship-and-learn` | slices, rollout, readout, decision log | did it work, and what next |
+## The skills
 
-## Where to start
+| Skill | Produces | Settles |
+|---|---|---|
+| `problem-brief` | outcome, evidence, interviews, one target, testable problem | which problem, proved by what |
+| `prioritization` | options against the outcome, decisions, appetite | what first, and what would flip the order |
+| `shape-solution` | three options, a bounded pitch with flow, states and copy, ranked assumptions | which solution, and what could kill it |
+| `user-test-protocol` | a small moderated round, a decision against a criterion set first | can real people use it |
+| `metrics-plan` | value metric, activation, events, guardrails, reading method | how we will know it worked |
+| `ship-and-learn` | slices, staged rollout, week-1 and week-4 reviews | did it work, and what next |
+| `ai-feature-evals` | success criteria, error analysis, aligned evals | are the model's answers good enough |
 
-Start at the earliest step whose file is missing or out of date. Read the files that exist first: a step never redoes the one before it, it uses its output.
+Every skill reads and appends to one file per project, the **decision log** (`docs/product/decision-log.md`, template in [assets/decision-log.md](assets/decision-log.md)). Each skill ends with its gate: "Ready for the next step when".
 
-## How much method a change deserves
+## Steps
 
-Size the process to the work:
+1. **Read first.** The decision log, the files in `docs/product/`, and whatever the request points to (the product, analytics, tickets). Facts you can look up are your job, never the user's.
+2. **Ask one round of questions**, only about what you could not find, at most five, numbered, each with your recommended answer (the style of Matt Pocock's grill-me):
 
-- **Small and easy to undo** (a wording, a layout fix): three lines of problem brief, a quick shape, then `ship-and-learn` behind a flag. Skip the user test.
-- **Uncertain value or costly to build**: all six steps, and test before you build.
-- **Somewhere in between**: run every step, keep each file to a screen.
+   ```
+   Q1. <question>
+   Recommended: <answer, and why in one line>
+   ```
 
-## Before a step's decision
+   The usual frontier: what outcome this should move; who the users are and whether you can reach some this week; what exists already (a brief, a prototype, a launch); how costly the change is to build and to undo; whether it uses a language model; any deadline. Ask a question only if its answer changes the route. Wait for the answers; a later round only if an answer opened a new branch.
+3. **Find the riskiest unknown** and route to the skill that answers it:
+   - the problem is unclear, or the request is a solution ("we need X"): `problem-brief`;
+   - several problems or options compete for the same time: `prioritization`;
+   - the problem is clear, the solution is not: `shape-solution`;
+   - a prototype exists that nobody has used: `user-test-protocol`;
+   - it is built or about to be, and nobody knows how success will be read: `metrics-plan`;
+   - it is ready to release, or released and never reviewed: `ship-and-learn`;
+   - the solution uses a language model: add `ai-feature-evals` before the build, whatever the step.
+4. **Check the gate behind you.** Before sending the user forward, check the gate of the step before (in the decision log or its file). A missing gate sends them back, with the reason: no shaping without a testable problem and tagged evidence, no release without a metrics plan.
+5. **Size the process.**
+   - Small and easy to undo (a wording, a known pattern): three lines of brief, a quick shape with its states, release behind a flag, no user test.
+   - Uncertain value, or costly to build or to undo: every step, and test the riskiest assumption before building.
+   - In between: every step, each file one screen long.
+   A deadline shrinks each step; it does not skip one. Say what it puts at risk.
+6. **Answer** in a few lines: the next skill, why (the riskiest unknown), the size of process, and the first thing to do. Append the routing decision to the decision log.
 
-When a decision in a step is still fuzzy, stress-test it with a grilling skill if one is installed (for example `grill-me` from `mattpocock/skills`): numbered questions, each with a recommended answer, until nothing is left assumed.
+Assume one product engineer unless the context names a team.
+
+## Ready for the next step when
+
+- [ ] The decision log and existing files were read before any question.
+- [ ] Every question asked changes the route, and has a recommended answer.
+- [ ] The next skill is named with the riskiest unknown it answers.
+- [ ] The gate of the previous step was checked, or its absence is the reason for the route.
+- [ ] The routing decision is in the decision log.
+
+## Evals
+
+Trigger and quality cases with the last score: [evals/](evals/).

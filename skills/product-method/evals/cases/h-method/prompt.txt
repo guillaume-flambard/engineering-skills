@@ -1,0 +1,1 @@
+We make a booking tool for yoga studios (120 studios, about 9,000 end customers book through us each month). A big studio chain says it will sign if we add a waitlist for full classes. I'm the only product engineer. How should I approach this before coding? Context in context.md.

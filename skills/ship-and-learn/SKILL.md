@@ -1,54 +1,75 @@
 ---
 name: ship-and-learn
-description: Ship a shaped solution in thin vertical slices, roll it out to a small group first, read the result against the value number on a date fixed in advance, close the loop with every user who gave feedback, and log the decision (keep, iterate, drop). Use when a pitch is ready to build, when planning a rollout or feature flag, after a launch to review results, or when asked "did it work?".
+description: Build and release a shaped solution and learn from it: vertical slices that deliver end-to-end value early, scope cut to the appetite, a staged rollout behind a flag with stop conditions, events shipped inside each slice, a week-1 and week-4 review (funnel, session replays, support, activation against retention), every piece of feedback answered, the flag removed, and a logged decision. Use when a pitch is ready to build, when planning a release, rollout or feature flag, after a launch, or when asked "did it work?".
 license: MIT
 ---
 
-# Ship and learn: thin slices, a small group first, a readout on a set date
+# Ship and learn: thin slices, a small group first, a review on set dates
 
-Shipping is the last step of the method and the first of the next loop. PostHog's handbook puts it bluntly: descope as much as possible, ship to a few people first, then check usage, watch sessions and answer feedback. This skill makes that a routine.
+Shipping is the last step of the method and the first of the next loop. PostHog's handbook sums up the habit: descope, ship to a few people first, check that what you built is used, watch sessions, answer feedback. This skill makes it a routine for one engineer.
 
 ## Inputs
 
-- The pitch (`shape-solution`), with its appetite and no-gos.
-- The test result if one was run (`user-test-protocol`).
-- The metrics plan (`metrics-plan`): value number, events, guardrails.
+- The decision log, `docs/product/decision-log.md`: read it first.
+- The pitch with its appetite, rabbit holes and no-gos (`shape-solution`).
+- The metrics plan (`metrics-plan`): value metric, activation hypothesis, events, guardrails, reading method.
+- The test result, if a test was run.
 
 ## Steps
 
-1. **Slice.** Cut the pitch into vertical slices: each one goes from the screen to the data and gives the user something whole, however small. Order them so the first slice reaches the moment of value. Each slice points to its checkable scenario. Done when the first slice fits in a fraction of the appetite.
-2. **Roll out to a small group.** First slice behind a feature flag, for the team or a few users, then wider. Write who sees it at each stage and what would make you stop (a guardrail alarm).
-3. **Wire the measure with the slice.** The events of the metrics plan ship with the code they describe, not after. Check one real event arrives before widening the rollout.
-4. **Fix the readout date.** Before widening, write when you will read the result (a date, or a number of people reached) and against what: the value number, the guardrails, the hypothesis of this feature.
-5. **Read.** On that date, put side by side: the numbers (with how many people they rest on), three session recordings or observed sessions, and what support or the forum says. A number that moved with no change shipped is a question, not a result.
-6. **Close the loop.** Answer every person who gave feedback: with the change shipped, an item added to the plan, or the reason it will not happen.
-7. **Decide and log.** One entry per readout: keep, iterate, or drop, with the evidence. Then go back to `problem-brief` with what you learned: a new target, or the same one, sharper.
+1. **Vertical slices.** Cut the pitch into slices that each go from the screen to the data and give a user something whole, however small. Layers (all the model, then all the logic, then the UI) are not slices. The first slice reaches the moment of value within the first third of the appetite. Each slice has its checkable scenario and its events.
+2. **Scope against the appetite.** Fixed time, variable scope (Shape Up). Mark nice-to-haves with "~" and cut them first. For each piece ask: is it a must-have for this release, or new to this release, or an edge case? Compare the result with today's baseline, not with an ideal. At the end of the appetite, do not extend by default: ship what is done, or go back to shaping.
+3. **Domain risks.** List what can go wrong in production for this feature (time zones and dates, retries and duplicates, emails that bounce, money, legal rules, permissions) and give each a test or a guard before release.
+4. **Staged rollout.** Release behind a flag: yourself, then the team, then 5 to 10% or a beta group, then everyone (PostHog's practice). For each stage write who sees it and the **stop condition** (a guardrail alarm, an error rate). Test the "flag off" path too. Write the flag's removal date when you create it.
+5. **Events ship with the slice.** Before widening, check that one real event of each kind arrived, from the right source.
+6. **Fix the review dates first.** Before widening, write when you will read the results and against what: the value metric, the guardrails, this feature's hypothesis, with starting thresholds.
+7. **Week 1 review.** Open the funnel up to the critical event, find the worst step, and watch 10 to 20 session replays of people who dropped there. Read support tickets and feedback about the feature. Fix the obvious blockers.
+8. **Week 4 review (or the usage interval).** Check the activation hypothesis against retention, read the value metric by cohort, check the guardrails. Use the reading method of the metrics plan: below thousands of users, before-and-after cohorts with their size, called observations. A surprising win is double-checked before it is announced.
+9. **Close the loop.** Answer every person who gave feedback: with the change shipped, an issue they can follow, or the reason it will not happen. Fast answers get more answers.
+10. **Decide, clean, log.** Keep, iterate or drop, with the evidence (several signals, never one). Remove the flag once it is at 100%, and features nobody uses. One log entry per decision, then back to `problem-brief` with what you learned.
 
-Template: [assets/template.md](assets/template.md). Keep the log as `docs/product/decision-log.md`, newest entry first.
+**Log the decision.** Append one entry to `docs/product/decision-log.md` (create it if missing): the decision, its evidence tagged [read], [inferred] or [not verified], what would change it, and whether the gate below is met.
+
+Template: [assets/template.md](assets/template.md). Decisions go to the shared decision log.
+
+## Writing the document
+
+- Plain words. The reader knows none of the method's terms: say "the details that could eat the time" rather than "rabbit holes", or explain a term once where it first appears. Name no skill or step of this method in the document.
+- Short. Leave out empty rows, columns full of "unknown" and sections with nothing in them. Tag facts once, in the evidence list, not on every line.
+- Few guesses. Put a number only on thresholds that decide something, mark each "(guess)", and fix it before results come in. Two or three guesses per document is plenty; more means the data step comes first.
+- A general claim (a benchmark, a habit of users, a cost) carries its source or "(assumption)". Use only facts from the context, and never invent an example detail.
+- Sized for one product engineer unless the context names a team.
+- The final message gives the decision, the next action and what is still open, in a few lines. It does not repeat the document or offer to write another one.
 
 ## Mistakes, and what to do instead
 
-- A horizontal slice (all the database, then all the UI). Cut so each slice works end to end.
-- Releasing to everyone at once. Start with a small group behind a flag.
-- Adding events weeks after launch. Ship them with the slice.
-- Reading results whenever someone remembers. Fix the date before widening.
-- Feedback left unanswered. Reply to each person, even with a no.
-- A launch with no decision. Log keep, iterate or drop, with the evidence.
+- Layers presented as slices. Each slice works end to end.
+- Extending the deadline by default. Cut scope, or reshape.
+- Everyone gets it on day one. Stages behind a flag, each with a stop condition.
+- Events added weeks later. Ship them with the slice.
+- Reading results whenever someone remembers. Fix the dates before widening.
+- Feedback left unanswered. Answer each person, even with a no.
+- Flags that live forever. Write the removal date at creation.
 
-## Checklist
+## Ready for the next step when
 
-- [ ] Slices are vertical; the first reaches the moment of value within a fraction of the appetite.
-- [ ] Each rollout stage says who sees it and what stops it.
-- [ ] Events ship with the slice, and one real event was seen.
-- [ ] The readout date and criterion were written before widening.
-- [ ] The readout puts numbers, sessions and support side by side.
-- [ ] Every piece of feedback has an answer.
-- [ ] The decision is logged and the next loop is named.
+- [ ] Slices are vertical; the first reaches value within a third of the appetite.
+- [ ] Nice-to-haves marked and cut first; no default extension.
+- [ ] Domain risks listed, each with a test or a guard.
+- [ ] Each rollout stage has who and a stop condition; the "off" path is tested; the flag has a removal date.
+- [ ] Events seen arriving before widening; review dates and thresholds written first.
+- [ ] Week-1 and week-4 reviews done; feedback answered; decision logged.
+- [ ] A metrics plan exists; without it, the release waits.
+- [ ] Decisions are logged. The feature is not "done" before the week-4 review is logged.
 
 ## Worked example
 
-This skill has not yet been run on a real launch. Planned use on the platform above, labelled as a plan, not a result: slice 1, the header facts and the "runs on your laptop" line; slice 2, the scoring explanation; slice 3, the term previews. Each slice behind a flag for newcomers, with its events from the metrics plan, and a readout after the first hundred newcomers or four weeks, whichever comes first.
+Not yet run on a real launch; this is the plan for the challenge platform of the other skills, labelled as a plan. Slice 1, the header facts and the "runs on your laptop" line; slice 2, the scoring explanation; slice 3, the term previews. Each behind a flag for newcomers, with its events. Stop condition: first-solution errors up by more than 5 points (guess). Week 1: replays of newcomers who left the track page without copying a command. Week 4: newcomers' first-scored rate, before and after, with the size of each cohort.
 
 ## Next step
 
 Start the next loop with `problem-brief`.
+
+## Evals
+
+Trigger and quality cases with the last score: [evals/](evals/).

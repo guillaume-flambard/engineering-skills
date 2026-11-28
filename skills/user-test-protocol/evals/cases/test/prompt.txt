@@ -1,0 +1,1 @@
+We redesigned the checkout of our small online bakery (local delivery, about 60 orders a week). The new version is on a staging URL. I want to check with real people this week before we switch. Plan the session and tell me how I'll decide. Write it as a markdown document.

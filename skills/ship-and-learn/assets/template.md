@@ -1,31 +1,37 @@
-# Rollout and decision log: <topic>
+# Release and learning plan: <feature>
+
+Appetite: <time> · Pitch: <link> · Metrics plan: <link>
 
 ## Slices
 
-| # | Slice (screen to data) | Scenario | Status |
-|---|---|---|---|
-| 1 | <reaches the moment of value> | <...> | <planned, live for ..., widened> |
-| 2 | <...> | <...> | |
+| # | Slice (screen to data) | Scenario | Events | Status |
+|---|---|---|---|---|
+| 1 | <reaches the moment of value> | <...> | `<...>` | |
+| 2 | <...> | | | |
+| ~ | <nice-to-have, cut first> | | | |
+
+## Domain risks
+
+| Risk | Test or guard |
+|---|---|
+| <time zones, duplicates, bounced emails, legal rule, permissions> | <...> |
 
 ## Rollout
 
-| Stage | Who sees it | Stops if |
+| Stage | Who sees it | Stop condition |
 |---|---|---|
-| 1 | <team, a few users> | <guardrail alarm> |
-| 2 | <...> | <...> |
+| 1 | me | <...> |
+| 2 | team | <...> |
+| 3 | 5 to 10% or beta | <guardrail alarm> |
+| 4 | everyone | |
 
-First real event seen: <event, date>.
+"Off" path tested: <yes>. Flag removal date: <YYYY-MM-DD>.
 
-## Readout plan
+## Review dates, set before widening
 
-Read on <date, or after n people reached>, against: <value number>, <guardrails>, <this feature's hypothesis>.
+- Week 1 (<date>): funnel worst step, 10 to 20 replays, support and feedback.
+- Week 4 (<date>): activation against retention, value metric by cohort, guardrails. Thresholds: <numbers, "(guess)" where needed>.
 
-## Decision log (newest first)
+## Decisions
 
-### <YYYY-MM-DD>: <keep / iterate / drop>
-
-- Numbers: <value, guardrails, and how many people they rest on>.
-- Sessions: <what three sessions showed>.
-- Support and forum: <...>.
-- Feedback answered: <count, and how>.
-- Next loop: <new target, or the same one, sharper>.
+Each review ends with an entry in `docs/product/decision-log.md`: keep, iterate or drop, the evidence (value metric with cohort sizes, guardrails, replays, support), feedback answered, what was cleaned (flag removed, unused parts), and the next loop.

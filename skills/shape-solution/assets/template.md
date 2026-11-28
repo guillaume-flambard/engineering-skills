@@ -1,8 +1,12 @@
 # Pitch: <topic>
 
-Date: <YYYY-MM-DD> · Target problem: <one sentence from the problem brief> · Appetite: <time it is worth>
+Date: <YYYY-MM-DD> · Appetite: <time it is worth>
 
-## Three options
+## Problem
+
+<One real story.> Baseline today: <what people do instead>.
+
+## Options
 
 | Option | In a few lines | Why it loses, or wins |
 |---|---|---|
@@ -10,30 +14,41 @@ Date: <YYYY-MM-DD> · Target problem: <one sentence from the problem brief> · A
 | B | <...> | **chosen**: <reason> |
 | C | <...> | <...> |
 
-## The journey
+Existing patterns looked at: <products, own screens>.
 
-1. <arrival>
-2. <...>
-3. <the moment value exists>
+## Solution
 
-On a phone: <what comes first>.
+Breadboard: <place> [<affordance>, <affordance>] leads to <place> ...
 
-## The four risks
+Flow (happy path): 1. <screen>, <action>, <feedback> 2. <...>
 
-| Risk | Evidence, or "unknown" |
-|---|---|
-| Value | <...> |
-| Usability | <...> |
-| Feasibility | <data and API needed, who owns what is missing> |
-| Viability | <content, support, legal, cost> |
+| Screen | Empty | Loading | Partial or overflow | Error | Success |
+|---|---|---|---|---|---|
+| <screen> | <...> | <...> | <...> | <...> | <...> |
 
-**Riskiest assumption:** <the one both uncertain and fatal>.
+Components reused: <...>. New component, and why: <none / ...>.
 
-## No-gos and rabbit holes
+Copy: <button labels, empty-state text, error messages>.
 
+Accessibility (WCAG 2.2 AA): keyboard path <...>; focus not covered <...>; targets 24 px <...>; no drag-only action <...>; labels <...>; colour not alone <...>.
+
+## Assumptions
+
+| Kind | Assumption | Importance | Evidence |
+|---|---|---|---|
+| Value | <...> | high | weak |
+| Usability | <...> | | |
+| Feasibility | <data, API, who owns what is missing> | | |
+| Viability | <support, legal, cost, content> | | |
+| Ethics | <...> | | |
+
+**Riskiest assumption:** <...>. Test: <cheapest proof>. It passes if <criterion written now>.
+
+## Rabbit holes and no-gos
+
+- Rabbit hole: <...>; patched by <simpler decision> / cut.
 - No-go: <what we deliberately do not do>.
-- Rabbit hole: <detail that could swallow the appetite>; way around: <...>.
 
 ## Test first, or ship first
 
-<Decision> because <reason>. Next: <user-test-protocol / ship-and-learn>.
+<Decision> because <reason>. Next: <user-test-protocol / ship-and-learn / ai-feature-evals>.
