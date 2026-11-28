@@ -18,16 +18,16 @@ Two questions are tested: **does the agent pick the skill**, and **is the output
 `claude plugin eval` (Claude Code 2.1.269 or later, [docs](https://code.claude.com/docs/en/plugin-evals)) runs each case with the plugin and again without it, scores both with the graders, and prints the difference. From the repository root:
 
 ```bash
-claude plugin eval plugins/product --tag metrics-plan
+claude plugin eval plugins/product --tag metrics-plan --allow-tools Write,Edit
 ```
 
 One case only, one run, nothing published:
 
 ```bash
-claude plugin eval plugins/product --case h-metrics --runs 1 --no-publish
+claude plugin eval plugins/product --case h-metrics --runs 1 --no-publish --allow-tools Write,Edit
 ```
 
-The first run asks you to trust the plugin folder. Results land in `plugins/product/evals/results/<timestamp>/` (an `aggregate-result.json` and a `report.html`); copy the summary into the skill's `results.md`. The cases run three times by default (`runs: 3` in `prompt.md`): each run costs model calls, so start with one case. `--max-cost-usd` sets a ceiling.
+`--allow-tools Write,Edit` lets the agent write its document, as the cases ask; without it the runner withholds those tools. The first run asks you to trust the plugin folder. Results land in `plugins/product/evals/results/<timestamp>/` (an `aggregate-result.json` and a `report.html`); copy the summary into the skill's `results.md`. The cases run three times by default (`runs: 3` in `prompt.md`): each run costs model calls, so start with one case. `--max-cost-usd` sets a ceiling.
 
 ## How the published scores were made
 

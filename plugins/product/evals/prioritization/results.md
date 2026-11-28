@@ -8,3 +8,7 @@ Run on 2026-11-28 with Claude Sonnet in Claude Code, each case once with the ski
 | h-prio | r1 | 15/16 | 13/16 | 4 / 3 |
 
 Trigger: the agent loaded this skill on its own in every case above where it was installed. See [triggers.md](triggers.md).
+
+## Eval runner check (2026-11-28, after the v0.2.0 changes)
+
+`claude plugin eval plugins/product --case h-prio --runs 1`, one run per arm, Write and Edit not granted: score 0.75 with the plugin, 0.38 without (difference +0.38, cost $0.40). The skill fired on its own. Failed with the plugin: g4 (concise) and hp2 (no invented numbers). One run only.
