@@ -1,6 +1,6 @@
 # engineering-skills
 
-Agent Skills for engineers who build with AI coding agents, grouped in families, one plugin per family: **product**, **security**, **agents** and **design** today. Each family is a set of step-by-step methods, each ending with a gate and shipped with its evals. The product and security families also have an entry skill that asks and routes, and they share one decision log.
+Agent Skills for engineers who build with AI coding agents, grouped in families, one plugin per family: **product**, **security**, **agents**, **design** and **market** today. Each family is a set of step-by-step methods, each ending with a gate and shipped with its evals. The product and security families also have an entry skill that asks and routes, and they share one decision log.
 
 ## The product family
 
@@ -60,6 +60,18 @@ Methods for building web interfaces with coding agents, in the `design` plugin.
 | `build-3d-explainer` | to explain a method or a project with an animated page | a one-file scroll-driven 3D page, checked section by section at three widths |
 
 `craft-ui` ships two measurement scripts: `ui-check.js` (overflow, contrast, faint buttons, line length, targets and inputs on touch) and `overflow-sweep.mjs` (every width from 320 to 1440 px, with Playwright).
+
+## The market family
+
+Evidence-first market methods, in the `market` plugin.
+
+| Skill | When | It settles |
+|---|---|---|
+| `map-market` | before positioning or a comparison page | the honest competitive set, doing nothing included |
+| `verify-evidence` | before a decision rests on a claim | how solid the claim is: independent origins and a status |
+| `mine-reviews` | to learn what users say about a product | sourced themes, counted by unique authors |
+| `qualify-opportunity` | before building for a problem people complain about | whether someone would pay, and the cheapest next test |
+| `watch-competitors` | on a weekly cadence | verified, dated changes, separated from interpretation |
 
 ## Install
 

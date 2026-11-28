@@ -6,6 +6,10 @@ Repository releases are listed here. Each plugin carries its own version in `plu
 
 ## [Unreleased]
 
+### Added
+
+- The market family, plugin `market` 0.1.0: `map-market`, `verify-evidence`, `mine-reviews`, `qualify-opportunity`, `watch-competitors`. The review-mining and competitor-watching ideas come from Shawn Pang's startup-founder-skills (MIT); the methods here are written for evidence first.
+
 ## [0.6.0] - 2026-11-28
 
 ### Added

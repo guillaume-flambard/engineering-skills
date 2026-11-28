@@ -1,0 +1,19 @@
+{
+  "name": "market",
+  "displayName": "Market research methods",
+  "description": "Evidence-first market methods for product engineers and founders: verify a claim, mine reviews, qualify an opportunity, watch competitors, map the market.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Guillaume Flambard"
+  },
+  "homepage": "https://github.com/guillaume-flambard/engineering-skills",
+  "repository": "https://github.com/guillaume-flambard/engineering-skills",
+  "license": "MIT",
+  "keywords": [
+    "market",
+    "evidence",
+    "reviews",
+    "competitors",
+    "opportunity"
+  ]
+}
