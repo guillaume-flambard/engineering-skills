@@ -1,9 +1,9 @@
 # B. Reference methods for the product side of a product engineer
 
 Digest compiled 2026-11-28 to check and improve a lean, step-by-step product framework (7 skills:
-product-method router, problem-brief, prioritization with RICE questions and appetite, shape-solution
-with three options and Cagan's four risks, user-test-protocol 10 min / 3 people / think-aloud,
-metrics-plan with one value number and guardrails, ship-and-learn).
+product-next-step router, frame-problem, rank-options with RICE questions and appetite, shape-solution
+with three options and Cagan's four risks, test-with-users 10 min / 3 people / think-aloud,
+plan-metrics with one value number and guardrails, ship-and-learn).
 
 ## How to read the tags
 
@@ -601,10 +601,10 @@ pay off for multi-touchpoint services, not for one screen.
 
 | Skill | Matches the sources | Gaps the sources point to |
 |---|---|---|
-| product-method router | nothing specific | Route on the riskiest unknown: problem unknown → interviews (Torres/Mom Test/switch); solution risk → prototype type per Cagan risk; usability → NN/g test; impact → metrics or A/B only if thousands of units. |
-| problem-brief | Shape Up problem = one specific story + baseline [read]; Cagan assessment questions [read] | Add the outcome type (product outcome, not traction) [read Torres]; source opportunities from real past stories, not imagination [read]; solution-in-disguise test [read]. |
-| prioritization (RICE + appetite) | Appetite as a budget, not an estimate [read Shape Up] | RICE is not in any of these sources (Intercom's). Torres says **don't assess effort when choosing the opportunity** [read]; effort enters at the appetite and solution stage. Shape Up: no backlog, "maybe some day" [read]. |
+| product-next-step router | nothing specific | Route on the riskiest unknown: problem unknown → interviews (Torres/Mom Test/switch); solution risk → prototype type per Cagan risk; usability → NN/g test; impact → metrics or A/B only if thousands of units. |
+| frame-problem | Shape Up problem = one specific story + baseline [read]; Cagan assessment questions [read] | Add the outcome type (product outcome, not traction) [read Torres]; source opportunities from real past stories, not imagination [read]; solution-in-disguise test [read]. |
+| rank-options (RICE + appetite) | Appetite as a budget, not an estimate [read Shape Up] | RICE is not in any of these sources (Intercom's). Torres says **don't assess effort when choosing the opportunity** [read]; effort enters at the appetite and solution stage. Shape Up: no backlog, "maybe some day" [read]. |
 | shape-solution (3 options + 4 risks) | Torres: ≥3 solutions, compare and contrast [read]; Cagan four risks [read]; Torres adds ethical [read] | Add: assumptions per option, importance × evidence map, test the riskiest with pre-set success criteria [read]; breadboard + fat-marker + rabbit holes + no-gos [read]; pick the prototype type by risk [read Cagan]. |
-| user-test-protocol (10 min / 3 people / think-aloud) | Think-aloud, task-based [read NN/g] | 3 people ≈ 67% of problems by NN/g's formula vs ~85% at 5 [inferred from read formula]; fine if rounds repeat (NN/g favours many small rounds [read]). Add the three task rules [not verified] and echo / boomerang / Columbo, count to 10 [read]. 3 users per group only when there are ≥3 groups [read]. |
-| metrics-plan (one value number + guardrails) | OEC + guardrails [read Kohavi]; North Star [read]; GSM [read HEART] | Define the critical event and usage interval [read Amplitude]; normalise per user [read HEART]; validate activation against retention [not verified PostHog]; separate organisational vs trust guardrails [read ch. 1 / encyclopedia]. |
+| test-with-users (10 min / 3 people / think-aloud) | Think-aloud, task-based [read NN/g] | 3 people ≈ 67% of problems by NN/g's formula vs ~85% at 5 [inferred from read formula]; fine if rounds repeat (NN/g favours many small rounds [read]). Add the three task rules [not verified] and echo / boomerang / Columbo, count to 10 [read]. 3 users per group only when there are ≥3 groups [read]. |
+| plan-metrics (one value number + guardrails) | OEC + guardrails [read Kohavi]; North Star [read]; GSM [read HEART] | Define the critical event and usage interval [read Amplitude]; normalise per user [read HEART]; validate activation against retention [not verified PostHog]; separate organisational vs trust guardrails [read ch. 1 / encyclopedia]. |
 | ship-and-learn | Shape Up: compare to baseline, circuit breaker [read] | State traffic: A/B only with thousands of units, else before/after with guardrails, labelled non-causal [read + inferred]; SRM and no peeking if testing [read]; Twyman's law on surprising wins [read]; decide from several signals, not one [read Torres]. |

@@ -12,18 +12,18 @@ Each method is an [Agent Skill](https://agentskills.io/specification) (a folder 
 
 | # | Skill | You get | Ready for the next step when |
 |---|---|---|---|
-| 0 | `product-method` | a short round of questions, then the next skill and why | the riskiest unknown is named |
-| 1 | `problem-brief` | a product outcome, tagged evidence, past-behaviour interviews, one target, a testable problem | the problem is testable and its evidence tagged |
-| 2 | `prioritization` | options tied to the outcome, the four RICE questions answered without invented numbers, an appetite | every option has a decision and a time budget |
+| 0 | `product-next-step` | a short round of questions, then the next skill and why | the riskiest unknown is named |
+| 1 | `frame-problem` | a product outcome, tagged evidence, past-behaviour interviews, one target, a testable problem | the problem is testable and its evidence tagged |
+| 2 | `rank-options` | options tied to the outcome, the four RICE questions answered without invented numbers, an appetite | every option has a decision and a time budget |
 | 3 | `shape-solution` | three options, a bounded pitch with flow, screen states, copy and accessibility, ranked assumptions | the riskiest assumption has a test with a criterion set first |
-| 4 | `user-test-protocol` | a small moderated round with realistic tasks, decided against a criterion written first | the result is read against that criterion |
-| 5 | `metrics-plan` | one value metric per user, an activation checked against retention, events, guardrails, a reading method fitted to traffic | nothing ships before this plan |
+| 4 | `test-with-users` | a small moderated round with realistic tasks, decided against a criterion written first | the result is read against that criterion |
+| 5 | `plan-metrics` | one value metric per user, an activation checked against retention, events, guardrails, a reading method fitted to traffic | nothing ships before this plan |
 | 6 | `ship-and-learn` | vertical slices, a staged rollout behind a flag, week-1 and week-4 reviews, answered feedback | not "done" before the week-4 review |
-| + | `ai-feature-evals` | numeric success criteria, error analysis, pass/fail evals aligned with human labels, design for wrong answers | no beta before the evals pass |
+| + | `eval-ai-feature` | numeric success criteria, error analysis, pass/fail evals aligned with human labels, design for wrong answers | no beta before the evals pass |
 
-Start with `product-method`, or ask your agent "where do I start?". Small, reversible changes take a short path; costly or uncertain ones take every step.
+Start with `product-next-step`, or ask your agent "where do I start?". Small, reversible changes take a short path; costly or uncertain ones take every step.
 
-**One decision log per project.** Every skill reads `docs/decision-log.md` first and appends its decision, the evidence tagged read / inferred / not verified, and what would change it. One living file, newest entry on top: see the [template](plugins/product/skills/product-method/assets/decision-log.md) and a [filled example](examples/challenge-platform/decision-log.md). Each step's own document goes in `docs/product/`.
+**One decision log per project.** Every skill reads `docs/decision-log.md` first and appends its decision, the evidence tagged read / inferred / not verified, and what would change it. One living file, newest entry on top: see the [template](plugins/product/skills/product-next-step/assets/decision-log.md) and a [filled example](examples/challenge-platform/decision-log.md). Each step's own document goes in `docs/product/`.
 
 ## The security family
 
@@ -31,11 +31,11 @@ A second plugin, `security`, for product engineers who build with coding agents.
 
 | When | Skill | It settles |
 |---|---|---|
-| Start here | `security-method` | which security check a change needs, and how much process |
-| Before building a feature | `threat-model` | what could go wrong at each trust boundary, and what proves it will not |
-| Before adding or updating a dependency | `dependency-check` | what may enter the lockfile |
-| Once per machine and repo, and after installing a tool | `secure-ai-dev-setup` | what an injected agent could reach |
-| Before committing or merging | `security-review` | what this change lets an attacker do |
+| Start here | `security-next-step` | which security check a change needs, and how much process |
+| Before building a feature | `model-threats` | what could go wrong at each trust boundary, and what proves it will not |
+| Before adding or updating a dependency | `vet-dependency` | what may enter the lockfile |
+| Once per machine and repo, and after installing a tool | `secure-agent-setup` | what an injected agent could reach |
+| Before committing or merging | `review-security` | what this change lets an attacker do |
 
 `hooks/` holds optional checks, off until installed: Git hooks (a secret scan before commit, a secret scan and a dependency audit before push) and an agent guard for Claude Code and Codex. Each has a test. Read [hooks/README.md](hooks/README.md) before enabling one: a hook is code that runs with your rights. Sources: [docs/research/security.md](docs/research/security.md).
 
@@ -59,7 +59,7 @@ claude plugin marketplace add guillaume-flambard/engineering-skills
 claude plugin install product@engineering-skills
 ```
 
-The skills then answer to `/product:problem-brief` and so on, and Claude also loads them on its own when a request fits.
+The skills then answer to `/product:frame-problem` and so on, and Claude also loads them on its own when a request fits.
 
 **Codex** reads skills from `~/.agents/skills` (every project) or `.agents/skills` in a repository, and follows symlinked skill folders ([Codex docs](https://learn.chatgpt.com/docs/build-skills)). Clone the repository once:
 
@@ -124,10 +124,10 @@ scripts/check.sh                       the checks run before push and in CI
 
 ## How this evolves
 
-The skills are improved continuously, from use rather than from theory. Each real project that uses them feeds back: a step that did not fit is fixed, the anonymised case becomes a worked example or an eval case, the skill's evals are rerun, and the change ships as a new version in [CHANGELOG.md](CHANGELOG.md). Known next steps: rerun every skill's evals on version 0.2.0 with three runs per case, run `ship-and-learn` and `ai-feature-evals` on real launches, and run the security skills on a second project.
+The skills are improved continuously, from use rather than from theory. Each real project that uses them feeds back: a step that did not fit is fixed, the anonymised case becomes a worked example or an eval case, the skill's evals are rerun, and the change ships as a new version in [CHANGELOG.md](CHANGELOG.md). Known next steps: rerun every skill's evals on version 0.2.0 with three runs per case, run `ship-and-learn` and `eval-ai-feature` on real launches, and run the security skills on a second project.
 
 ## Contributing, versions, license
 
-See [CONTRIBUTING.md](CONTRIBUTING.md): use a skill on a real project, fix it, add the case, rerun its evals. Versions follow semantic versioning, listed in [CHANGELOG.md](CHANGELOG.md). Version 0.2.0: the worked examples come from one real project (November 2026), anonymised; `ship-and-learn` and `ai-feature-evals` have illustrations, not real runs yet.
+See [CONTRIBUTING.md](CONTRIBUTING.md): use a skill on a real project, fix it, add the case, rerun its evals. Versions follow semantic versioning, listed in [CHANGELOG.md](CHANGELOG.md). Version 0.2.0: the worked examples come from one real project (November 2026), anonymised; `ship-and-learn` and `eval-ai-feature` have illustrations, not real runs yet.
 
 MIT, see [LICENSE](LICENSE).

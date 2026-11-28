@@ -2,7 +2,7 @@
 
 All read on 2026-11-28. Tags: **[read]** stated on the page; **[inferred]** reasoning; **[not verified]** not confirmed on a primary page. A longer note with every claim, written for a real project, backs this list; the rules below are the ones the skills rely on.
 
-## Threat modeling (`threat-model`)
+## Threat modeling (`model-threats`)
 
 - Threat Modeling Manifesto, the four key questions, credited through its link to Adam Shostack's four-question frame. https://www.threatmodelingmanifesto.org/ [read]
 - OWASP Top 10:2025 (web): A03 Software Supply Chain Failures is new, A10 Mishandling of Exceptional Conditions is new, SSRF folded into A01. https://top10.owasp.org/2025/ [read]
@@ -15,7 +15,7 @@ All read on 2026-11-28. Tags: **[read]** stated on the page; **[inferred]** reas
 - Running uploaded code: Docker containers share the host kernel and user-namespace remapping is off by default https://docs.docker.com/engine/security/ [read]; gVisor intercepts syscalls and does not cover hardware side channels https://gvisor.dev/docs/architecture_guide/security/ [read]; Firecracker gives each workload a microVM https://firecracker-microvm.github.io/ [read]; isolate names every limit (time, wall time, memory, processes, file size) and starts with no network https://github.com/ioi/isolate [read]; Codabench containers reach the internet unless `COMPETITION_CONTAINER_NETWORK_DISABLED=True`, and mounts reference data only for the scorer https://docs.codabench.org/latest/Organizers/Running_a_benchmark/Compute-Worker-Management---Setup/ [read]; DrivenData pods have no network and read-only test data https://drivendata.co/blog/code-execution-competitions [read].
 - Probing: Kaggle gives only an error category "to prevent probing" and counts failed submissions toward the daily limit https://www.kaggle.com/code-competition-debugging [read through a search excerpt]; DrivenData logs smoke tests only https://www.drivendata.org/competitions/298/literacy-screening/page/934/ [read]; Whitehill on extracting labels from reported AUC scores https://arxiv.org/abs/1506.01339 [read].
 
-## Supply chain (`dependency-check`)
+## Supply chain (`vet-dependency`)
 
 - pnpm settings: `minimumReleaseAge` (minutes, default 1440 since v11, strict only when set explicitly), `trustPolicy` (`off` by default, `no-downgrade`), `blockExoticSubdeps` and `strictDepBuilds` on by default, `allowBuilds` since v10.26. https://pnpm.io/settings/dependency-resolution, https://pnpm.io/settings/build, https://pnpm.io/blog/releases/11.0 [read]
 - pnpm 12 warns on unknown `pnpm-workspace.yaml` keys after a misspelt `minimumReleaseAge` silently disabled the policy. https://pnpm.io/blog/releases/12.0 [read]
@@ -23,7 +23,7 @@ All read on 2026-11-28. Tags: **[read]** stated on the page; **[inferred]** reas
 - Incidents: CISA alert on Shai-Hulud, 2025-09-23 https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem [read]; axios post-mortem https://github.com/axios/axios/issues/10636 [read]; TanStack post-mortem (CI and OIDC, 2026-05-11) https://tanstack.com/blog/npm-supply-chain-compromise-postmortem [read]; Microsoft on ChainDrop, 2026-08-04 https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/ [read]. chalk and debug (2025-09-08): vendor write-ups only [not verified on the maintainer's post].
 - `pnpm audit` queries the registry's bulk advisories endpoint. https://pnpm.io/cli/audit [read]
 
-## AI dev setup (`secure-ai-dev-setup`)
+## AI dev setup (`secure-agent-setup`)
 
 - OWASP LLM01:2026: "no reliable prevention mechanism exists today"; tool output and retrieved content count as injection input. https://genai.owasp.org/llm2026/llm012026-prompt-injection/ [read]
 - Claude Code permission modes: auto is the starting mode since v2.1.283; tool results are stripped from classifier requests; rule matches resolve before the classifier; an ask rule prompts even in auto mode. https://code.claude.com/docs/en/permission-modes.md [read]
@@ -40,7 +40,7 @@ All read on 2026-11-28. Tags: **[read]** stated on the page; **[inferred]** reas
 - Incidents: `postmark-mcp` hidden Bcc (Snyk, 2025-09-25) https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/ [read]; ToxicSkills, 76 malicious payloads among 3,984 skills (Snyk, 2026-02-05) https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/ [read].
 - Codex hooks: `.codex/hooks.json`, `tool_input.command` for shell and `apply_patch`, exit 2 blocks, non-managed hooks must be reviewed and trusted with `/hooks`. https://learn.chatgpt.com/docs/hooks [read]
 
-## Review (`security-review`)
+## Review (`review-security`)
 
 - react-markdown: secure by default; a custom `urlTransform` or `rehype-raw` opens XSS. https://github.com/remarkjs/react-markdown [read]
 - React 19 replaces `javascript:` URLs with functions that throw. https://raw.githubusercontent.com/facebook/react/main/CHANGELOG.md [read]

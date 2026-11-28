@@ -6,6 +6,12 @@ Repository releases are listed here. Each plugin carries its own version in `plu
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-28
+
+### Changed
+
+- Skills renamed to a verb and its object, unique even without the family prefix (Codex and opencode show no prefix). Product: `product-method` is now `product-next-step`, `problem-brief` is `frame-problem`, `prioritization` is `rank-options`, `user-test-protocol` is `test-with-users`, `metrics-plan` is `plan-metrics`, `ai-feature-evals` is `eval-ai-feature`; `shape-solution` and `ship-and-learn` keep their names. Security: `security-method` is now `security-next-step`, `threat-model` is `model-threats`, `dependency-check` is `vet-dependency`, `secure-ai-dev-setup` is `secure-agent-setup`, `security-review` is `review-security`. Installs that call the old names need the new ones. Document file names (`docs/product/problem-brief.md` and so on) do not change.
+
 ## [0.3.1] - 2026-11-28
 
 ### Changed

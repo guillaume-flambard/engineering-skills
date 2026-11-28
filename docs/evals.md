@@ -18,7 +18,7 @@ Two questions are tested: **does the agent pick the skill**, and **is the output
 `claude plugin eval` (Claude Code 2.1.269 or later, [docs](https://code.claude.com/docs/en/plugin-evals)) runs each case with the plugin and again without it, scores both with the graders, and prints the difference. From the repository root:
 
 ```bash
-claude plugin eval plugins/product --tag metrics-plan --allow-tools Write,Edit
+claude plugin eval plugins/product --tag plan-metrics --allow-tools Write,Edit
 ```
 
 One case only, one run, nothing published:

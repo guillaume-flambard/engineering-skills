@@ -1,12 +1,12 @@
 # Decision log: challenge platform (anonymised example, product and security entries)
 
-A real project from November 2026, anonymised: a platform where companies publish technical challenges and developers send solutions that are scored automatically. Both families write to this one file, with the same format (template: `plugins/product/skills/product-method/assets/decision-log.md`). Product entries first, then security entries, newest first within each.
+A real project from November 2026, anonymised: a platform where companies publish technical challenges and developers send solutions that are scored automatically. Both families write to this one file, with the same format (template: `plugins/product/skills/product-next-step/assets/decision-log.md`). Product entries first, then security entries, newest first within each.
 
 Tags: **[read]** source cited, **[inferred]** reasoning given, **[not verified]** what is missing.
 
 ---
 
-## 2026-11-28 · metrics-plan · Value metric is the share of newcomers with a first scored solution within 7 days
+## 2026-11-28 · plan-metrics · Value metric is the share of newcomers with a first scored solution within 7 days
 
 - **Decision:** read success on the share of newcomers whose first solution is scored within 7 days of their first visit; page events for viewing and copying the command, server events for upload and score.
 - **Evidence:**
@@ -27,10 +27,10 @@ Tags: **[read]** source cited, **[inferred]** reasoning given, **[not verified]*
   - One plain sentence explains the scoring [not verified: the riskiest assumption, to test].
 - **Would change it:** if at least 4 of 5 testers answer the scoring question right without the sentence, drop the field proposal.
 - **Gate:** ready to test: yes, the riskiest assumption has a test with a criterion set first.
-- **Next:** user-test-protocol. File: docs/product/pitch-challenge-page.md.
+- **Next:** test-with-users. File: docs/product/pitch-challenge-page.md.
 - **Replaces:** none.
 
-## 2026-11-27 · prioritization · Explain the scoring and say a laptop is enough, first
+## 2026-11-27 · rank-options · Explain the scoring and say a laptop is enough, first
 
 - **Decision:** first the scoring explanation (two days) and the laptop line (half a day); the advanced visualisation page is dropped; one date across pages is proposed to the server team.
 - **Evidence:**
@@ -42,7 +42,7 @@ Tags: **[read]** source cited, **[inferred]** reasoning given, **[not verified]*
 - **Next:** shape-solution. File: docs/product/prioritization.md.
 - **Replaces:** none.
 
-## 2026-11-27 · problem-brief · Target: newcomers cannot tell what to hand in, how it is scored and what hardware they need
+## 2026-11-27 · frame-problem · Target: newcomers cannot tell what to hand in, how it is scored and what hardware they need
 
 - **Decision:** the target is understanding a challenge before taking part, tested by five closed questions after 30 seconds on the page.
 - **Evidence:**
@@ -51,10 +51,10 @@ Tags: **[read]** source cited, **[inferred]** reasoning given, **[not verified]*
   - What a signed-in participant sees after sending [not verified: no account].
 - **Would change it:** if interviews show newcomers stop for another reason (time, prize, team), the target changes.
 - **Gate:** ready to rank: yes for the testable problem; interviews are still to do and are logged as open.
-- **Next:** prioritization. File: docs/product/problem-brief.md.
+- **Next:** rank-options. File: docs/product/problem-brief.md.
 - **Replaces:** none.
 
-## 2026-11-28 · security-review · CSP change ready to merge
+## 2026-11-28 · review-security · CSP change ready to merge
 
 - **Decision:** merge; the check's own probe was broken and is fixed.
 - **Evidence:**
@@ -65,7 +65,7 @@ Tags: **[read]** source cited, **[inferred]** reasoning given, **[not verified]*
 - **Next:** none. File: `docs/security/review-csp.md`.
 - **Replaces:** none.
 
-## 2026-11-28 · secure-ai-dev-setup · repository setup holds; four changes proposed
+## 2026-11-28 · secure-agent-setup · repository setup holds; four changes proposed
 
 - **Decision:** keep the current settings; propose closing the sandbox's retry outside, denying reads of key files, adding the secret scan and audit hooks, and enabling dependency alerts.
 - **Evidence:**
@@ -77,7 +77,7 @@ Tags: **[read]** source cited, **[inferred]** reasoning given, **[not verified]*
 - **Next:** the owner's decisions. File: `docs/security/ai-dev-setup.md`.
 - **Replaces:** none.
 
-## 2026-11-28 · dependency-check · floor proved, advisories decided per package
+## 2026-11-28 · vet-dependency · floor proved, advisories decided per package
 
 - **Decision:** no override; take the patched releases once they pass the 14-day floor.
 - **Evidence:**
@@ -89,7 +89,7 @@ Tags: **[read]** source cited, **[inferred]** reasoning given, **[not verified]*
 - **Next:** look again when the patched releases pass the floor. File: `docs/security/dependency-record.md`.
 - **Replaces:** none.
 
-## 2026-11-28 · threat-model · front end defends user content in three layers; runner and API threats transferred
+## 2026-11-28 · model-threats · front end defends user content in three layers; runner and API threats transferred
 
 - **Decision:** ship the CSP and URL tests; transfer submission isolation, test-data secrecy, authorization and query limits to the backend.
 - **Evidence:**
@@ -98,17 +98,17 @@ Tags: **[read]** source cited, **[inferred]** reasoning given, **[not verified]*
   - how the runner isolates code [not verified: no public page; the backend team holds it]
 - **Would change it:** the front end starts rendering raw runner output, or external images become a product requirement.
 - **Gate:** ready for the next step: yes.
-- **Next:** `dependency-check`, `secure-ai-dev-setup`, `security-review`. File: `docs/security/threat-model.md`.
+- **Next:** `vet-dependency`, `secure-agent-setup`, `review-security`. File: `docs/security/threat-model.md`.
 - **Replaces:** none.
 
-## 2026-11-28 · security-method · threat model first
+## 2026-11-28 · security-next-step · threat model first
 
-- **Decision:** start with `threat-model` on user-written pages and code submissions.
+- **Decision:** start with `model-threats` on user-written pages and code submissions.
 - **Evidence:**
   - pages are Markdown written by their owners and rendered for every reader [read: the renderer component]
   - no Content Security Policy in the built page [read: the build output]
   - submitted code is run by the backend [read: the submission spec]
 - **Would change it:** the front end starts executing or previewing submitted code in the browser.
 - **Gate:** ready for the next step: yes.
-- **Next:** `threat-model`. File: `docs/security/threat-model.md`.
+- **Next:** `model-threats`. File: `docs/security/threat-model.md`.
 - **Replaces:** none.

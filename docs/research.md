@@ -16,23 +16,23 @@ Counts are out of 25 postings; the full table is in the competencies note.
 
 | Competency | Postings | Covered by |
 |---|---|---|
-| End-to-end ownership of a user problem | 21 | the whole loop, `product-method` |
+| End-to-end ownership of a user problem | 21 | the whole loop, `product-next-step` |
 | Working with PM and design as a peer | 16 | out of scope: a way of working, not a method |
-| Autonomy in ambiguity | 13 | `product-method` (start from the riskiest unknown) |
-| Direct contact with users | 12 | `problem-brief` (interviews), `user-test-protocol`, `ship-and-learn` (feedback loop) |
-| Shaping the problem | 12 | `problem-brief`, `shape-solution` |
-| Building LLM or agent features | 12 | `ai-feature-evals` |
+| Autonomy in ambiguity | 13 | `product-next-step` (start from the riskiest unknown) |
+| Direct contact with users | 12 | `frame-problem` (interviews), `test-with-users`, `ship-and-learn` (feedback loop) |
+| Shaping the problem | 12 | `frame-problem`, `shape-solution` |
+| Building LLM or agent features | 12 | `eval-ai-feature` |
 | UX taste and polish, design decisions | 11, 9 | `shape-solution` (flow, states, copy, accessibility, reuse) |
 | Shipping fast in small steps | 11 | `ship-and-learn` (vertical slices, flags) |
 | Following up and iterating after launch | 10 | `ship-and-learn` (week-1 and week-4 reviews) |
-| Shaping product direction | 9 | partly `prioritization`; company strategy is out of scope |
-| Outcome orientation | 8 | `problem-brief` (product outcome), `metrics-plan` |
-| Proving AI output quality (evals) | 8 | `ai-feature-evals` |
-| Instrumenting and measuring impact | 7 | `metrics-plan` |
+| Shaping product direction | 9 | partly `rank-options`; company strategy is out of scope |
+| Outcome orientation | 8 | `frame-problem` (product outcome), `plan-metrics` |
+| Proving AI output quality (evals) | 8 | `eval-ai-feature` |
+| Instrumenting and measuring impact | 7 | `plan-metrics` |
 | Prototyping | 7 | `shape-solution` (prototype chosen by risk) |
-| Prioritisation trade-offs, scoping | 5 | `prioritization`, `shape-solution` |
+| Prioritisation trade-offs, scoping | 5 | `rank-options`, `shape-solution` |
 | Writing specs | 4 | left to spec and ticket skills (see README) |
-| Experiments and growth | 2 | `metrics-plan` (reading method, A/B hygiene) |
+| Experiments and growth | 2 | `plan-metrics` (reading method, A/B hygiene) |
 
 Out of scope, according to the same sources: company strategy and business viability as a whole, people management, project management and sprint rituals, brand and visual design (the separate Design Engineer role), growth across products (a growth engineer's job).
 
@@ -42,13 +42,13 @@ One finding shapes the writing: postings never name a method (no RICE, no jobs t
 
 | Skill | Main sources |
 |---|---|
-| `problem-brief` | Torres: product outcome, story-based interviews, interview snapshot, opportunities and the solution-in-disguise test, one target without judging effort. Fitzpatrick's Mom Test (read through secondary summaries) and commitment. Moesta's switch interview. Shape Up's baseline. |
-| `prioritization` | Intercom's RICE questions, answered in words unless every input was read. Torres: effort does not choose the problem. Shape Up: appetite, and no hoarded backlog. |
+| `frame-problem` | Torres: product outcome, story-based interviews, interview snapshot, opportunities and the solution-in-disguise test, one target without judging effort. Fitzpatrick's Mom Test (read through secondary summaries) and commitment. Moesta's switch interview. Shape Up's baseline. |
+| `rank-options` | Intercom's RICE questions, answered in words unless every input was read. Torres: effort does not choose the problem. Shape Up: appetite, and no hoarded backlog. |
 | `shape-solution` | Torres: compare three options; five kinds of assumption mapped by importance and evidence. Cagan: four risks, prototype chosen by risk. Shape Up: breadboard, rabbit holes, no-gos, pitch. NN/g: flows, empty states, progress, errors, heuristics. WCAG 2.2 AA. PostHog: reuse existing patterns. |
-| `user-test-protocol` | NN/g: five users per round, small repeated rounds, task writing, think-aloud, echo, boomerang and Columbo. Cagan: a reaction to a prototype is not proof of value. |
-| `metrics-plan` | HEART and goals, signals, metrics. Amplitude: critical event and usage interval. PostHog and Lenny Rachitsky: activation checked against retention. Kohavi: business and trust guardrails, thousands of units before an A/B test, sample ratio mismatch, peeking, Twyman's law. |
+| `test-with-users` | NN/g: five users per round, small repeated rounds, task writing, think-aloud, echo, boomerang and Columbo. Cagan: a reaction to a prototype is not proof of value. |
+| `plan-metrics` | HEART and goals, signals, metrics. Amplitude: critical event and usage interval. PostHog and Lenny Rachitsky: activation checked against retention. Kohavi: business and trust guardrails, thousands of units before an A/B test, sample ratio mismatch, peeking, Twyman's law. |
 | `ship-and-learn` | PostHog: descope, staged rollout, check usage, replays, close every feedback loop. Shape Up: fixed time and variable scope, baseline, no default extension. Pete Hodgson: flags as inventory with a removal date. |
-| `ai-feature-evals` | Anthropic: numeric success criteria. Husain and Shankar: error analysis first, pass/fail judges. Eugene Yan: aligned judges, labels with enough failures. OpenAI: task-specific evals, anti-patterns. Torres: evals as a weekly habit. Microsoft HAX and Google PAIR: design for wrong answers. |
+| `eval-ai-feature` | Anthropic: numeric success criteria. Husain and Shankar: error analysis first, pass/fail judges. Eugene Yan: aligned judges, labels with enough failures. OpenAI: task-specific evals, anti-patterns. Torres: evals as a weekly habit. Microsoft HAX and Google PAIR: design for wrong answers. |
 
 ## Methods deliberately left out
 

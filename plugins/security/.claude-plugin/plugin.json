@@ -2,14 +2,14 @@
   "name": "security",
   "displayName": "Security engineer methods",
   "description": "Step-by-step security methods for product engineers who build with coding agents: route a change, model threats, check dependencies, secure the agent setup, review a diff.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Guillaume Flambard"
   },
   "license": "MIT",
   "keywords": [
     "security",
-    "threat-model",
+    "model-threats",
     "supply-chain",
     "agents",
     "review",

@@ -11,8 +11,8 @@ Shaping turns a ranked problem into a solution that is **rough** (room left for 
 ## Inputs
 
 - The decision log, `docs/decision-log.md`: read it first.
-- The target problem, its baseline and its test (`problem-brief`).
-- The option and its appetite (`prioritization`).
+- The target problem, its baseline and its test (`frame-problem`).
+- The option and its appetite (`rank-options`).
 - What exists: the product, its design system or component library, the API and who owns it.
 
 ## Steps
@@ -32,13 +32,13 @@ Shaping turns a ranked problem into a solution that is **rough** (room left for 
 6. **Rabbit holes and no-gos.** Walk the flow slowly and ask: new technical work never done before? a part whose fit is assumed? a design decision left open? For each, patch it with a simpler decided solution, declare it out of bounds, or cut it. Ask the experts "can this be done in the appetite?", not "can this be done?".
 7. **Test first, or ship first.** Pick the cheapest proof for the riskiest assumption (Cagan: the prototype follows the risk):
    - value in doubt: interviews about past behaviour, a fake door, or a live-data prototype for a few users;
-   - usability in doubt: a low-fidelity prototype in front of people (`user-test-protocol`);
+   - usability in doubt: a low-fidelity prototype in front of people (`test-with-users`);
    - feasibility in doubt: a short technical spike;
    - viability in doubt: ask support, legal or finance now, not after the build.
    Cheap to build and easy to undo, behind a flag for a few users: go to `ship-and-learn` and let real use test it. Write the success criterion of the test before running it, and say what a rollout to a few users can prove and what it cannot (with low volume: problems and trends, not causal effects).
 8. **Write the pitch.** Problem (one real story and the baseline), appetite, solution (elements and design artifact), riskiest assumption and its test, rabbit holes, no-gos.
 
-If the solution uses a language model, run `ai-feature-evals` before the build.
+If the solution uses a language model, run `eval-ai-feature` before the build.
 
 **Log the decision.** Append one entry to `docs/decision-log.md` (create it if missing): the decision, its evidence tagged [read], [inferred] or [not verified], what would change it, and whether the gate below is met.
 
@@ -87,7 +87,7 @@ Platform for technical challenges. Target: a newcomer cannot tell within 30 seco
 
 ## Next step
 
-Test the riskiest assumption with `user-test-protocol`, or ship behind a flag with `ship-and-learn`.
+Test the riskiest assumption with `test-with-users`, or ship behind a flag with `ship-and-learn`.
 
 ## Evals
 

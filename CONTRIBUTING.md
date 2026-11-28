@@ -25,7 +25,7 @@ git config core.hooksPath .githooks
 
 A new skill earns its place when a real project needed it and no existing skill could take the step. Say which project in the pull request.
 
-A new family (security, for instance) is a new plugin: `plugins/<family>/.claude-plugin/plugin.json`, its `skills/` and `evals/`, an entry in `.claude-plugin/marketplace.json`, and an entry skill that asks and routes like `product-method`. It uses the same decision log and the same checks.
+A new family (security, for instance) is a new plugin: `plugins/<family>/.claude-plugin/plugin.json`, its `skills/` and `evals/`, an entry in `.claude-plugin/marketplace.json`, and an entry skill that asks and routes like `product-next-step`. It uses the same decision log and the same checks.
 
 ## Style
 

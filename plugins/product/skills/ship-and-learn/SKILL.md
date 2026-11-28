@@ -12,7 +12,7 @@ Shipping is the last step of the method and the first of the next loop. PostHog'
 
 - The decision log, `docs/decision-log.md`: read it first.
 - The pitch with its appetite, rabbit holes and no-gos (`shape-solution`).
-- The metrics plan (`metrics-plan`): value metric, activation hypothesis, events, guardrails, reading method.
+- The metrics plan (`plan-metrics`): value metric, activation hypothesis, events, guardrails, reading method.
 - The test result, if a test was run.
 
 ## Steps
@@ -26,7 +26,7 @@ Shipping is the last step of the method and the first of the next loop. PostHog'
 7. **Week 1 review.** Open the funnel up to the critical event, find the worst step, and watch 10 to 20 session replays of people who dropped there. Read support tickets and feedback about the feature. Fix the obvious blockers.
 8. **Week 4 review (or the usage interval).** Check the activation hypothesis against retention, read the value metric by cohort, check the guardrails. Use the reading method of the metrics plan: below thousands of users, before-and-after cohorts with their size, called observations. A surprising win is double-checked before it is announced.
 9. **Close the loop.** Answer every person who gave feedback: with the change shipped, an issue they can follow, or the reason it will not happen. Fast answers get more answers.
-10. **Decide, clean, log.** Keep, iterate or drop, with the evidence (several signals, never one). Remove the flag once it is at 100%, and features nobody uses. One log entry per decision, then back to `problem-brief` with what you learned.
+10. **Decide, clean, log.** Keep, iterate or drop, with the evidence (several signals, never one). Remove the flag once it is at 100%, and features nobody uses. One log entry per decision, then back to `frame-problem` with what you learned.
 
 **Log the decision.** Append one entry to `docs/decision-log.md` (create it if missing): the decision, its evidence tagged [read], [inferred] or [not verified], what would change it, and whether the gate below is met.
 
@@ -68,7 +68,7 @@ Not yet run on a real launch; this is the plan for the challenge platform of the
 
 ## Next step
 
-Start the next loop with `problem-brief`.
+Start the next loop with `frame-problem`.
 
 ## Evals
 

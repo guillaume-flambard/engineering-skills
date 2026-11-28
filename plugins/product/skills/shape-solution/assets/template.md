@@ -51,4 +51,4 @@ Accessibility (WCAG 2.2 AA): keyboard path <...>; focus not covered <...>; targe
 
 ## Test first, or ship first
 
-<Decision> because <reason>. Next: <user-test-protocol / ship-and-learn / ai-feature-evals>.
+<Decision> because <reason>. Next: <test-with-users / ship-and-learn / eval-ai-feature>.

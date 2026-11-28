@@ -1,7 +1,7 @@
 # C. Design by the engineer, growth after launch, AI products: evidence digest
 
 Compiled 2026-11-28 (Europe/Paris). Scope: what a product engineer covers that a lean 7-skill product framework
-(product-method router, problem-brief, prioritization, shape-solution, user-test-protocol, metrics-plan,
+(product-next-step router, frame-problem, rank-options, shape-solution, test-with-users, plan-metrics,
 ship-and-learn) may be missing.
 
 Tags: **[read]** = I opened the source and the claim is in it (some pages were read through a fetch-and-summarize
