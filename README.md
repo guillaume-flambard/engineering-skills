@@ -23,7 +23,7 @@ Every skill has the same parts: inputs, numbered steps with a clear "done when",
 ## Install
 
 ```bash
-npx skills add <owner>/product-engineer-skills
+npx skills add guillaume-flambard/product-engineer-skills
 ```
 
 `skills` is the [Vercel skills CLI](https://github.com/vercel-labs/skills): it copies the skills into `.claude/skills/` for Claude Code and `.agents/skills/` for Codex and opencode. Add `-g` to install for every project, `--skill problem-brief` to take one skill, `-a codex` to pick the agent.
