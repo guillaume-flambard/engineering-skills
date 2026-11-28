@@ -36,7 +36,7 @@ Tags: **[read]** source cited, **[inferred]** reasoning given, **[not verified]*
 - **Evidence:**
   - Two of three challenges have page text that contradicts the scoring code [read: code and pages, 2026-11-27].
   - Every automatic challenge runs on a laptop and no page says so [read: three challenges].
-  - The visualisation page has no data in the mock [read: the mock API].
+  - The visualisation page has no data in the development fixtures [read: the local development server's fixtures].
 - **Would change it:** if most testers already answer the hardware question right, the laptop line moves down.
 - **Gate:** ready to shape: yes, each option kept has a decision and an appetite.
 - **Next:** shape-solution. File: docs/product/prioritization.md.

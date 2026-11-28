@@ -1,6 +1,6 @@
 # Product Engineer: competency map (product and design side)
 
-Research date: Saturday 28 November 2026, about 16:30 Paris time.
+Research date: 28 November 2026.
 Tags: **[read]** = I read it in the source at the URL given. **[inferred]** = my own reading or grouping of what I read. **[not verified]** = seen secondhand or not opened.
 
 ## Verdict first

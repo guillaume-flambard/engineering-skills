@@ -3,7 +3,7 @@
   "owner": {
     "name": "Guillaume Flambard"
   },
-  "description": "Agent Skills for engineers who build with AI coding agents: product, security and agent-workflow methods with gates, a shared decision log and evals.",
+  "description": "Agent Skills for engineers who build with AI coding agents: product, security, agent-workflow and design methods with gates, evals and a shared decision log.",
   "plugins": [
     {
       "name": "product",
@@ -19,6 +19,11 @@
       "name": "agents",
       "source": "./plugins/agents",
       "description": "Working with coding agents: plan and close a change on evidence, attack your own work, hand off to a person, log tooling papercuts."
+    },
+    {
+      "name": "design",
+      "source": "./plugins/design",
+      "description": "Interface design methods: craft a UI with measured verification, build a scroll-driven 3D explainer."
     }
   ]
 }

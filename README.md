@@ -1,6 +1,6 @@
 # engineering-skills
 
-Agent Skills for engineers who build with AI coding agents, grouped in families, one plugin per family: **product**, **security** and **agents** today. Each family is a set of step-by-step methods, each ending with a gate and shipped with its evals. The product and security families also have an entry skill that asks and routes, and they share one decision log.
+Agent Skills for engineers who build with AI coding agents, grouped in families, one plugin per family: **product**, **security**, **agents** and **design** today. Each family is a set of step-by-step methods, each ending with a gate and shipped with its evals. The product and security families also have an entry skill that asks and routes, and they share one decision log.
 
 ## The product family
 
@@ -49,6 +49,17 @@ Methods for working with coding agents day to day, in the `agents` plugin.
 | `break-own-work` | when a change is "done" | how it fails, with a reproduction for each finding |
 | `hand-off-to-human` | before a person reviews or merges | what they need to approve without reading the session |
 | `log-papercut` | the moment a tool, skill or doc fights you | a written friction the next session will not pay again |
+
+## The design family
+
+Methods for building web interfaces with coding agents, in the `design` plugin.
+
+| Skill | When | It settles |
+|---|---|---|
+| `craft-ui` | before any page, component, redesign or responsive fix | that the UI uses the installed library's real API, has all its states, and passes measured checks at every width |
+| `build-3d-explainer` | to explain a method or a project with an animated page | a one-file scroll-driven 3D page, checked section by section at three widths |
+
+`craft-ui` ships two measurement scripts: `ui-check.js` (overflow, contrast, faint buttons, line length, targets and inputs on touch) and `overflow-sweep.mjs` (every width from 320 to 1440 px, with Playwright).
 
 ## Install
 

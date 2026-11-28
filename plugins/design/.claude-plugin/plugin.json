@@ -1,0 +1,20 @@
+{
+  "name": "design",
+  "displayName": "Interface design methods",
+  "description": "Methods for building web interfaces with coding agents: craft a UI on the installed library's real API with measured verification, and build a scroll-driven 3D explainer page.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Guillaume Flambard"
+  },
+  "homepage": "https://github.com/guillaume-flambard/engineering-skills",
+  "repository": "https://github.com/guillaume-flambard/engineering-skills",
+  "license": "MIT",
+  "keywords": [
+    "ui",
+    "design",
+    "accessibility",
+    "responsive",
+    "three.js",
+    "explainer"
+  ]
+}

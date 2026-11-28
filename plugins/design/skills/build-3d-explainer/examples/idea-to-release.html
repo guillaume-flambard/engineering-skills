@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From an idea to a release</title>
+<style>
+  :root {
+    --ground: #f6f4ef; --ink: #1d2430; --muted: #4f5866; --accent: #2f6fdb; --panel: rgba(246, 244, 239, 0.92);
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { position: fixed; inset: 0 0 auto 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 20px 12px; background: linear-gradient(var(--ground) 70%, rgba(246, 244, 239, 0)); }
+  header strong { font-size: 15px; letter-spacing: 0.02em; }
+  .nav { display: flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+  .nav button { min-width: 44px; min-height: 44px; border: 1px solid #c9c4b8; background: #fff; color: var(--ink); border-radius: 10px; font: inherit; cursor: pointer; }
+  .nav button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  #stage { position: fixed; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; }
+  #labels { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+  .label { position: absolute; transform: translate(-50%, -100%); padding: 4px 10px; border-radius: 8px; background: #fff; color: var(--ink);
+    border: 1px solid #d8d3c7; font-size: 13px; white-space: nowrap; opacity: 0; transition: opacity 180ms var(--ease); }
+  main { position: relative; z-index: 3; width: min(420px, 42vw); margin-left: 4vw; pointer-events: none; }
+  section { display: flex; align-items: center; }
+  section { align-items: flex-start; }
+  .card { position: sticky; top: 24vh; pointer-events: auto; background: var(--panel); border-radius: 14px; padding: 20px 22px; margin: 0;
+    opacity: 0; transform: translateY(12px); transition: opacity 300ms var(--ease), transform 300ms var(--ease); }
+  .card.on { opacity: 1; transform: none; }
+  .card h2 { font-size: 26px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+  .card p { margin: 0 0 8px; color: var(--muted); max-width: 60ch; text-wrap: pretty; }
+  .fallback { display: none; color: var(--muted); }
+  .no-webgl .fallback { display: block; }
+  @media (max-width: 720px) {
+    #stage, #labels { height: 55vh; }
+    main { width: auto; margin: 0 16px; padding-top: 52vh; }
+    .card { top: 57vh; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card, .label { transition: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "motion": "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm"
+} }
+</script>
+</head>
+<body>
+<header>
+  <strong id="brand"></strong>
+  <div class="nav"><button id="prev" aria-label="Previous step">&lsaquo;</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next step">&rsaquo;</button></div>
+</header>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<main id="story"></main>
+
+<script type="module">
+import * as THREE from 'three';
+import { animate } from 'motion';
+
+// 1. STORY: every visible word lives here, and only here.
+const STORY = {
+  brand: 'From an idea to a release',
+  ui: { fallback: 'The 3D scene needs WebGL; the text below tells the whole story.' },
+  labels: { idea: 'the idea', frame: 'its limits', gate: 'a test', shelf: 'released work' },
+  sections: [
+    { id: 'idea', scene: 'idea', length: 120, title: 'It starts as a loose idea',
+      paragraphs: ['A request arrives without edges: no limit on time, no test that says it worked.'] },
+    { id: 'shape', scene: 'shape', length: 140, title: 'Shaping gives it limits',
+      paragraphs: ['Before any code, the work gets a time budget and the few things it will not do.'] },
+    { id: 'test', scene: 'test', length: 140, title: 'A test it has to pass',
+      paragraphs: ['Real people try it. The criterion was written before the first session, so it cannot move.'] },
+    { id: 'release', scene: 'release', length: 140, title: 'Then it joins the product',
+      paragraphs: ['Released to a few people first, measured, and only then to everyone.'] },
+  ],
+};
+
+// 4. Scene presets: pure functions from progress a (0..1) to numbers.
+const SCENES = {
+  idea:    (a) => ({ cubeX: -1.6, cubeY: 0.6 + 0.15 * Math.sin(a * Math.PI), cubeRot: a * 0.8, frame: 0, gate: 0, shelf: 0, camZ: 9, focus: -1.4 }),
+  shape:   (a) => ({ cubeX: -1.6, cubeY: 0.6, cubeRot: 0.8 + a * 0.4, frame: a, gate: 0, shelf: 0, camZ: 9 - a * 0.5, focus: -1.4 }),
+  test:    (a) => ({ cubeX: -1.6 + a * 3.2, cubeY: 0.6, cubeRot: 1.2, frame: 1 - a, gate: 1, shelf: 0, camZ: 8.5, focus: -1.4 + a * 2.2 }),
+  release: (a) => ({ cubeX: 1.6 + a * 0.9, cubeY: 0.6 - a * 0.15, cubeRot: 1.2 + a * 0.37, frame: 0, gate: 1 - a, shelf: a, camZ: 8.5 + a * 0.5, focus: 0.8 + a * 1.6 }),
+};
+const lerp = (x, y, t) => x + (y - x) * t;
+const lerpDeep = (s, t, k) => Object.fromEntries(Object.keys(s).map((key) => [key, lerp(s[key], t[key], k)]));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 2. Render the text from STORY.
+document.getElementById('brand').textContent = STORY.brand;
+const story = document.getElementById('story');
+STORY.sections.forEach((s, i) => {
+  const el = document.createElement('section');
+  el.id = s.id; el.style.minHeight = s.length + 'vh';
+  const card = document.createElement('article'); card.className = 'card';
+  card.innerHTML = `<h2></h2>${s.paragraphs.map(() => '<p></p>').join('')}${i === 0 ? '<p class="fallback"></p>' : ''}`;
+  card.querySelector('h2').textContent = s.title;
+  card.querySelectorAll('p:not(.fallback)').forEach((p, k) => { p.textContent = s.paragraphs[k]; });
+  if (i === 0) card.querySelector('.fallback').textContent = STORY.ui.fallback;
+  el.append(card); story.append(el);
+});
+
+// 3. Scroll model: each section owns a range; its action plays (a), then hands over (w).
+function progress() {
+  const y = scrollY + innerHeight * 0.5;
+  const sections = [...story.children];
+  for (let i = 0; i < sections.length; i++) {
+    const top = sections[i].offsetTop, h = sections[i].offsetHeight;
+    if (y < top + h || i === sections.length - 1) {
+      const t = Math.min(1, Math.max(0, (y - top) / h));
+      const a = Math.min(1, t / 0.7), w = Math.max(0, (t - 0.7) / 0.3);
+      return { i, a, w };
+    }
+  }
+}
+function stateAt({ i, a, w }) {
+  const cur = SCENES[STORY.sections[i].scene](reduced ? 1 : a);
+  const nextSection = STORY.sections[i + 1];
+  if (!nextSection || reduced) return cur;
+  return lerpDeep(cur, SCENES[nextSection.scene](0), w);
+}
+
+// 5. Three.js scene: reads the state and draws it. Procedural objects only.
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('stage'), antialias: true, alpha: true }); }
+catch { document.documentElement.classList.add('no-webgl'); }
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d3c4, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(3, 6, 4); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.MeshStandardMaterial({ color: 0xebe6da }));
+ground.rotation.x = -Math.PI / 2; scene.add(ground);
+const cube = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.9), new THREE.MeshStandardMaterial({ color: 0x2f6fdb, roughness: 0.5 }));
+scene.add(cube);
+const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.5, 1.5, 1.5)), new THREE.LineBasicMaterial({ color: 0x1d2430, transparent: true }));
+scene.add(frame);
+const gate = new THREE.Group();
+for (const x of [-0.8, 0.8]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.8, 0.18), new THREE.MeshStandardMaterial({ color: 0x8a6d3b, transparent: true })); p.position.set(x, 0.9, 0); gate.add(p); }
+const lintel = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.18, 0.18), new THREE.MeshStandardMaterial({ color: 0x8a6d3b, transparent: true })); lintel.position.y = 1.8; gate.add(lintel);
+gate.rotation.y = Math.PI / 2; scene.add(gate);
+const shelf = new THREE.Group();
+for (let k = 0; k < 3; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), new THREE.MeshStandardMaterial({ color: 0x9aa7bd, transparent: true })); b.position.set(1.7 + k * 0.85, 0.35, -1.3); shelf.add(b); }
+scene.add(shelf);
+
+const labelEls = Object.fromEntries(Object.entries(STORY.labels).map(([k, text]) => {
+  const el = document.createElement('div'); el.className = 'label'; el.textContent = text; document.getElementById('labels').append(el); return [k, el];
+}));
+function place(el, obj, show, offsetY) {
+  const v = new THREE.Vector3(); obj.getWorldPosition(v); v.y += offsetY; v.project(camera);
+  const r = renderer.domElement.getBoundingClientRect();
+  const x = (v.x * 0.5 + 0.5) * r.width, y = (-v.y * 0.5 + 0.5) * r.height;
+  const inside = x > 40 && x < r.width - 40 && y > 70 && y < r.height - 10;
+  el.style.left = x + 'px'; el.style.top = y + 'px';
+  el.style.opacity = show > 0.9 && inside ? 1 : 0; // a steep curve: never two sets of labels mid-transition
+}
+
+// Framing: offset the camera into the free space beside the text panel, on every resize.
+function resize() {
+  if (!renderer) return;
+  const narrow = innerWidth <= 720;
+  const h = narrow ? innerHeight * 0.55 : innerHeight;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, h, false);
+  camera.aspect = innerWidth / h; camera.updateProjectionMatrix();
+  const panel = narrow ? 0 : story.getBoundingClientRect().right;
+  camera.userData.shift = narrow ? 0 : (panel / innerWidth) * 5;
+  camera.userData.zoom = narrow ? 1.5 : 1;
+}
+addEventListener('resize', resize); resize();
+
+function draw() {
+  const p = progress(), s = stateAt(p);
+  document.getElementById('count').textContent = `${p.i + 1} / ${STORY.sections.length}`;
+  if (renderer) {
+    cube.position.set(s.cubeX, s.cubeY, 0); cube.rotation.y = s.cubeRot;
+    frame.position.copy(cube.position); frame.material.opacity = s.frame; frame.visible = s.frame > 0.02;
+    gate.children.forEach((m) => { m.material.opacity = s.gate; }); gate.visible = s.gate > 0.02;
+    shelf.children.forEach((m) => { m.material.opacity = s.shelf; }); shelf.visible = s.shelf > 0.02;
+    const shift = camera.userData.shift || 0;
+    camera.position.set(s.focus + 2.8 - shift, 3.4, s.camZ * (camera.userData.zoom || 1)); camera.lookAt(s.focus - shift, 0.5, -0.3);
+    renderer.render(scene, camera);
+    place(labelEls.idea, cube, p.i === 0 ? 1 - p.w : 0, 0.9);
+    place(labelEls.frame, frame, p.i === 1 ? s.frame * (1 - p.w) : 0, 1.1);
+    place(labelEls.gate, lintel, p.i === 2 ? 1 - p.w : 0, 0.4);
+    place(labelEls.shelf, shelf.children[1], p.i === 3 ? s.shelf : 0, 0.7);
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+// Text appears with Motion, plus a timer as a safety net (hidden tabs slow animations down).
+const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (!e.isIntersecting) return;
+  const card = e.target.querySelector('.card');
+  if (!reduced) animate(card, { opacity: [0, 1], y: [12, 0] }, { duration: 0.3 });
+  card.classList.add('on');
+}), { threshold: 0.2 });
+[...story.children].forEach((s) => seen.observe(s));
+setTimeout(() => document.querySelectorAll('.card').forEach((c) => c.classList.add('on')), 2500);
+
+// Navigation: arrows and buttons stop on the moment each action has played; ?at=<section> opens there.
+const stops = () => [...story.children].map((s) => s.offsetTop + s.offsetHeight * 0.7 - innerHeight * 0.5);
+function go(dir) { const p = progress(); const i = Math.min(STORY.sections.length - 1, Math.max(0, p.i + dir)); scrollTo({ top: stops()[i], behavior: reduced ? 'auto' : 'smooth' }); }
+document.getElementById('prev').onclick = () => go(-1);
+document.getElementById('next').onclick = () => go(1);
+addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+const at = new URLSearchParams(location.search).get('at');
+const start = STORY.sections.findIndex((s) => s.id === at);
+if (start >= 0) requestAnimationFrame(() => scrollTo({ top: stops()[start] }));
+</script>
+</body>
+</html>
