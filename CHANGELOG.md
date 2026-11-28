@@ -6,6 +6,12 @@ Repository releases are listed here. Each plugin carries its own version in `plu
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-11-28
+
+### Changed
+
+- The repository is renamed `engineering-skills` (formerly `product-engineer-skills`; GitHub redirects the old address) and holds every family of skills, one plugin per family. The marketplace is now `engineering-skills`: install with `product@engineering-skills` or `security@engineering-skills`.
+
 ## [0.3.0] - 2026-11-28
 
 ### Added

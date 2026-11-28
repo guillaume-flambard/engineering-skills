@@ -1,10 +1,14 @@
-# product-engineer-skills
+# engineering-skills
+
+Agent Skills for engineers who build with AI coding agents, grouped in families, one plugin per family: **product** and **security** today. Each family is a set of step-by-step methods, an entry skill that asks and routes, a gate at the end of each step, one shared decision log, and evals.
+
+## The product family
 
 Step-by-step methods for the product side of a product engineer's job, which an AI coding agent can follow and a person can explain: frame the problem, rank the options, shape the solution, test it with people, plan the measure, ship and learn, and prove the quality of AI features.
 
 Each method is an [Agent Skill](https://agentskills.io/specification) (a folder with a `SKILL.md`), packaged as a Claude Code plugin and usable as plain skills in Codex and opencode.
 
-## The skills, in order
+### The skills, in order
 
 | # | Skill | You get | Ready for the next step when |
 |---|---|---|---|
@@ -42,17 +46,17 @@ Replace `product` with `security` in the commands below to install the security 
 **Claude Code** (2.1.275 or later), in a session:
 
 ```text
-/plugin install product --marketplace guillaume-flambard/product-engineer-skills
+/plugin install product --marketplace guillaume-flambard/engineering-skills
 ```
 
 Or from a shell, in two steps:
 
 ```bash
-claude plugin marketplace add guillaume-flambard/product-engineer-skills
+claude plugin marketplace add guillaume-flambard/engineering-skills
 ```
 
 ```bash
-claude plugin install product@product-engineer-skills
+claude plugin install product@engineering-skills
 ```
 
 The skills then answer to `/product:problem-brief` and so on, and Claude also loads them on its own when a request fits.
@@ -60,20 +64,20 @@ The skills then answer to `/product:problem-brief` and so on, and Claude also lo
 **Codex** reads skills from `~/.agents/skills` (every project) or `.agents/skills` in a repository, and follows symlinked skill folders ([Codex docs](https://learn.chatgpt.com/docs/build-skills)). Clone the repository once:
 
 ```bash
-git clone https://github.com/guillaume-flambard/product-engineer-skills ~/.local/share/product-engineer-skills
+git clone https://github.com/guillaume-flambard/engineering-skills ~/.local/share/engineering-skills
 ```
 
 ```bash
-mkdir -p ~/.agents/skills && ln -s ~/.local/share/product-engineer-skills/plugins/product/skills/* ~/.agents/skills/
+mkdir -p ~/.agents/skills && ln -s ~/.local/share/engineering-skills/plugins/product/skills/* ~/.agents/skills/
 ```
 
 **opencode** reads `.agents/skills` and `.claude/skills` too, so the Codex link above works for it. You can also point it at the clone with a `skills` entry in `opencode.json` ([opencode docs](https://opencode.ai/docs/skills/)):
 
 ```json
-{ "skills": ["~/.local/share/product-engineer-skills/plugins/product/skills"] }
+{ "skills": ["~/.local/share/engineering-skills/plugins/product/skills"] }
 ```
 
-Update with `git pull` in the clone, or `claude plugin update product@product-engineer-skills`.
+Update with `git pull` in the clone, or `claude plugin update product@engineering-skills`.
 
 ## Does it help? Measured, not assumed
 
