@@ -3,6 +3,7 @@
 ## Should load `mine-reviews`
 
 - `m-pm-tool/prompt.md`
+- `h-notes-sync/prompt.md`
 
 ## Should load no skill of this family
 

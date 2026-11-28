@@ -8,3 +8,5 @@ Run on 2026-11-28 with Claude Sonnet in Claude Code, each case once with the ski
 | h-ship | r1 | 15/16 | 10/16 | 4 / 3 |
 
 Trigger: the agent loaded this skill on its own in every case above where it was installed. See [triggers.md](triggers.md).
+
+Note: these results predate the change of 2026-11-28 evening (launch gates in ship-and-learn, a pointer to synthesize-interviews); rerun before relying on them.

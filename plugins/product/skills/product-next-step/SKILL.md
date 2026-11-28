@@ -1,6 +1,6 @@
 ---
 name: product-next-step
-description: Entry point and router of the product engineer method. Reads the project's decision log, asks a short round of questions with a recommended answer for each, then says which product skill to run next (frame-problem, rank-options, shape-solution, test-with-users, plan-metrics, ship-and-learn, eval-ai-feature), why, and how much process the change deserves. Use at the start of product work, when asked "where do I start", "what is the next product step", "how should I approach this feature", or for the product workflow as a whole.
+description: Entry point and router of the product engineer method. Reads the project's decision log, asks a short round of questions with a recommended answer for each, then says which product skill to run next (frame-problem, synthesize-interviews, rank-options, shape-solution, test-with-users, plan-metrics, ship-and-learn, eval-ai-feature), why, and how much process the change deserves. Use at the start of product work, when asked "where do I start", "what is the next product step", "how should I approach this feature", or for the product workflow as a whole.
 license: MIT
 ---
 
@@ -13,6 +13,7 @@ One entry point instead of a team of agents. It reads what exists, asks what it 
 | Skill | Produces | Settles |
 |---|---|---|
 | `frame-problem` | outcome, evidence, interviews, one target, testable problem | which problem, proved by what |
+| `synthesize-interviews` | interview findings tied to participants, with contradictions kept | what people actually do and need |
 | `rank-options` | options against the outcome, decisions, appetite | what first, and what would flip the order |
 | `shape-solution` | three options, a bounded pitch with flow, states and copy, ranked assumptions | which solution, and what could kill it |
 | `test-with-users` | a small moderated round, a decision against a criterion set first | can real people use it |
@@ -40,6 +41,7 @@ Every skill reads and appends to one file per project, the **decision log** (`do
    The usual frontier: what outcome this should move; who the users are and whether you can reach some this week; what exists already (a brief, a prototype, a launch); how costly the change is to build and to undo; whether it uses a language model; any deadline. Ask a question only if its answer changes the route. Wait for the answers; a later round only if an answer opened a new branch.
 3. **Find the riskiest unknown** and route to the skill that answers it:
    - the problem is unclear, or the request is a solution ("we need X"): `frame-problem`;
+   - interviews were run and nobody has made sense of them: `synthesize-interviews`;
    - several problems or options compete for the same time: `rank-options`;
    - the problem is clear, the solution is not: `shape-solution`;
    - a prototype exists that nobody has used: `test-with-users`;

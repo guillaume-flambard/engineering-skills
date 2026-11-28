@@ -21,6 +21,7 @@ Shipping is the last step of the method and the first of the next loop. PostHog'
 2. **Scope against the appetite.** Fixed time, variable scope (Shape Up). Mark nice-to-haves with "~" and cut them first. For each piece ask: is it a must-have for this release, or new to this release, or an edge case? Compare the result with today's baseline, not with an ideal. At the end of the appetite, do not extend by default: ship what is done, or go back to shaping.
 3. **Domain risks.** List what can go wrong in production for this feature (time zones and dates, retries and duplicates, emails that bounce, money, legal rules, permissions) and give each a test or a guard before release.
 4. **Staged rollout.** Release behind a flag: yourself, then the team, then 5 to 10% or a beta group, then everyone (PostHog's practice). For each stage write who sees it and the **stop condition** (a guardrail alarm, an error rate). Test the "flag off" path too. Write the flag's removal date when you create it.
+   Before opening a stage, pass its gate. **Private beta**: the first-value journey works end to end, serious blockers are assessed, permissions and security basics are checked, feedback has a path, rollback is tested. **Everyone**: all of that, plus activation seen in representative users of the beta, an owner for support and incidents, and a plan to reach users. In a regulated domain, add its legal and safety gates. Deploying, emailing users and announcing stay a person's decision.
 5. **Events ship with the slice.** Before widening, check that one real event of each kind arrived, from the right source.
 6. **Fix the review dates first.** Before widening, write when you will read the results and against what: the value metric, the guardrails, this feature's hypothesis, with starting thresholds.
 7. **Week 1 review.** Open the funnel up to the critical event, find the worst step, and watch 10 to 20 session replays of people who dropped there. Read support tickets and feedback about the feature. Fix the obvious blockers.
@@ -56,7 +57,7 @@ Template: [assets/template.md](assets/template.md). Decisions go to the shared d
 - [ ] Slices are vertical; the first reaches value within a third of the appetite.
 - [ ] Nice-to-haves marked and cut first; no default extension.
 - [ ] Domain risks listed, each with a test or a guard.
-- [ ] Each rollout stage has who and a stop condition; the "off" path is tested; the flag has a removal date.
+- [ ] Each rollout stage has who, a stop condition and a passed gate (private beta, then everyone); the "off" path is tested; the flag has a removal date.
 - [ ] Events seen arriving before widening; review dates and thresholds written first.
 - [ ] Week-1 and week-4 reviews done; feedback answered; decision logged.
 - [ ] A metrics plan exists; without it, the release waits.

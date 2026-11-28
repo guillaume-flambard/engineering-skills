@@ -22,7 +22,8 @@ Public reviews and issues are cheap evidence, and easy to misread: the angriest 
 4. **Extract** for each item: the job the person was trying to do, the pain, its severity (annoyance, workaround, deal-breaker, reason to switch), and any workaround they describe. From positive reviews, extract what people would miss.
 5. **Group into themes** only after reading: two complaints belong together when they describe the same problem, not the same words. For each theme look for counter-examples.
 6. **Report the sample honestly**: how many items, from where, over which period, what was not reachable, and the biases you know of (who writes reviews, which platform).
-7. **Hand over**: themes worth deciding on go to `verify-evidence` for a dossier, then to `qualify-opportunity`.
+7. **Separate pain from demand.** A theme shows how much something hurts the people in the sample. It does not show that they would pay for a fix, wait for one, or leave without it. When the question is a decision ("should we rebuild X?"), say what the reviews support, and name the evidence the decision still needs: switching seen in usage or churn data, money spent on workarounds, sales or support conversations.
+8. **Hand over**: themes worth deciding on go to `verify-evidence` for a dossier, then to `qualify-opportunity`.
 
 Template: [assets/template.md](assets/template.md).
 
@@ -31,6 +32,7 @@ Template: [assets/template.md](assets/template.md).
 - Exact quotes with their source and date; no paraphrase presented as a quote.
 - Counts as observed in the sample ("12 unique authors out of 80 reviews read"), never extrapolated to the market.
 - Plain words; severity in words, not invented scores.
+- Mark what you infer as inferred, with its clue: two accounts are "likely the same author" (same text, same day), a cluster of dates "could point to one release". Never write an inference as a fact, and never add a name, a cause or a product detail the reviews do not give.
 
 ## Mistakes, and what to do instead
 
@@ -46,6 +48,7 @@ Template: [assets/template.md](assets/template.md).
 - [ ] Every item has a locator, a date and an exact excerpt.
 - [ ] Themes count unique authors and independent origins, with counter-examples.
 - [ ] The sample, its gaps and its biases are stated.
+- [ ] Pain is kept apart from demand, and a decision names the evidence it still needs.
 
 ## Worked example (illustration)
 

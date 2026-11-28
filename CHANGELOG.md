@@ -6,6 +6,16 @@ Repository releases are listed here. Each plugin carries its own version in `plu
 
 ## [Unreleased]
 
+### Added
+
+- Product: `synthesize-interviews`, a source-first synthesis of interviews and support conversations (every source listed, contradictions kept, counts as "n of N people"). The idea comes from Shawn Pang's startup-founder-skills (MIT).
+- Market: a harder held-out eval case for `mine-reviews` (`h-notes-sync`: hidden duplicates, a skewed sample, a request for a market percentage), since `m-pm-tool` did not tell the skill apart from the baseline.
+
+### Changed
+
+- Market: `mine-reviews` gains a step and a gate line that keep pain apart from demand: a decision such as "should we rebuild X?" names the evidence the reviews cannot give. A writing rule asks to mark inferences (two accounts as one author, a cause) with their clue.
+- Product: `ship-and-learn` now names the gate of each rollout stage (private beta, everyone) and keeps deploying, emailing users and announcing as a person's decision.
+
 ## [0.8.0] - 2026-11-28
 
 ### Added
