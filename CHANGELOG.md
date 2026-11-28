@@ -6,6 +6,8 @@ Repository releases are listed here. Each plugin carries its own version in `plu
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-11-28
+
 ### Added
 
 - Product: `synthesize-interviews`, a source-first synthesis of interviews and support conversations (every source listed, contradictions kept, counts as "n of N people"). The idea comes from Shawn Pang's startup-founder-skills (MIT).
