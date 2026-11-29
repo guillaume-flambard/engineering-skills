@@ -18,3 +18,13 @@ Rerun after the option card was added (thesis, who it serves, cost, what it give
 | h-shape | 0.78 | 0.56 | +0.22 |
 
 Failing with the skill: HS5 (success measured on the case's baseline, with a threshold) and G4 (concise enough), which also fails without the skill. The skill fired on its own.
+
+## 2026-11-30, after the research integration
+
+Rerun with Claude Code's eval runner (`--allow-tools Write,Edit,Bash`), model Claude Opus, each criterion judged pass or fail by three votes of the default judge model, after the changes listed in the changelog's Unreleased section (research integration of 2026-11-29).
+
+| Case | Runs per arm | With the skill | Without | Difference |
+|---|---|---|---|---|
+| h-shape | 1 | 0.89 | 0.56 | +0.33 |
+
+Failing with the skill: G4 (concise enough), which also fails without it. HS5, which failed on 2026-11-29, passed. The skill fired on its own.
