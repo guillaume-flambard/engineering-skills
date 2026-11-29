@@ -4,6 +4,10 @@ One file per project, at `docs/decision-log.md`. Every skill, whatever its famil
 
 Tags: **[read]** source cited, **[inferred]** reasoning given, **[not verified]** what is missing.
 
+For a design or product choice, say how strong the source is instead of a plain [read], strongest first: **[result: ...]** a published study or experiment, **[measured: ...]** your own measurement, **[rule: ...]** a documented guideline or standard, **[seen: ...]** a practice observed in other products. After a comma, a result may say its direction: `contrary`, `no effect`, or `neighbouring` (about a similar pattern, not this one). A search that found nothing is written [not verified: nothing found in <where>, <date>]: it is a result too. Cite only a source opened during the task.
+
+Several agents in parallel all append at the top, so the file conflicts at each merge: keep both entries, newest first.
+
 ---
 
 ## <YYYY-MM-DD> · <skill> · <decision in one line>

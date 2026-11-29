@@ -1,0 +1,47 @@
+{
+  "id": "new-customer",
+  "person": "A new customer",
+  "who": "Someone with an account who has never booked.",
+  "wants": "To book a first appointment and know it is confirmed.",
+  "screen": "phone",
+  "signedIn": true,
+  "steps": [
+    {
+      "id": "find",
+      "address": "/shops",
+      "intent": "Find a shop near me with a free slot this week.",
+      "choices": [
+        { "frame": { "role": "link", "name": "/^Corner Barber/" }, "decision": "A shop card shows the next free slot, not the rating" }
+      ],
+      "action": {
+        "label": "Opens the shop",
+        "do": [{ "press": { "role": "link", "name": "/^Corner Barber/" } }],
+        "then": "Free slots"
+      }
+    },
+    {
+      "id": "book",
+      "address": "/shops/corner-barber",
+      "intent": "Pick a slot and book it.",
+      "choices": [
+        { "frame": { "role": "region", "name": "Free slots" }, "decision": "Slots are grouped by day, today first" }
+      ],
+      "action": {
+        "label": "Books the first slot",
+        "do": [
+          { "press": { "role": "button", "name": "/^Book/", "nth": 0 } },
+          { "press": { "role": "button", "name": "Confirm", "within": { "role": "dialog" } } }
+        ],
+        "then": "You are booked"
+      }
+    },
+    {
+      "id": "confirmed",
+      "address": "/bookings",
+      "intent": "Check the booking is there and how to cancel it.",
+      "choices": [
+        { "frame": { "role": "button", "name": "Cancel booking" }, "decision": "Cancelling is one step, with the deadline written next to it" }
+      ]
+    }
+  ]
+}

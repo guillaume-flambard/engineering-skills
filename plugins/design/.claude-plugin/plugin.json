@@ -2,7 +2,7 @@
   "name": "design",
   "displayName": "Interface design methods",
   "description": "Methods for building web interfaces with coding agents: craft a UI on the installed library's real API with measured verification, and build a scroll-driven 3D explainer page.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {
     "name": "Guillaume Flambard"
   },

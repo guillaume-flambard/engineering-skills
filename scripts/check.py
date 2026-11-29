@@ -18,7 +18,7 @@ AI_CREDIT = re.compile(
     r"co-authored-by:[^\n]*(claude|gpt|copilot|gemini)|generated (with|by) (claude|chatgpt|an? ai)|written by (an? )?ai|\U0001F916",
     re.I)
 DEPENDENCY_FILES = ["package.json", "requirements.txt", "pyproject.toml", "Gemfile", "go.mod", "Cargo.toml"]
-TAG = re.compile(r"\[(read|inferred|not verified)[\]:]")
+TAG = re.compile(r"\[(read|result|measured|rule|seen|inferred|not verified)[\]:]")
 
 errors = []
 
@@ -93,7 +93,7 @@ def check_decision_log(path):
         title = entry.splitlines()[0]
         evidence = re.search(r"\*\*Evidence:\*\*(.*?)(?=\n- \*\*|\Z)", entry, re.S)
         if not evidence or not TAG.search(evidence.group(1)):
-            fail(path, f"entry '{title}' has no evidence tagged [read], [inferred] or [not verified]")
+            fail(path, f"entry '{title}' has no evidence tagged [read], [result], [measured], [rule], [seen], [inferred] or [not verified]")
         if "**Would change it:**" not in entry:
             fail(path, f"entry '{title}' does not say what would change it")
 

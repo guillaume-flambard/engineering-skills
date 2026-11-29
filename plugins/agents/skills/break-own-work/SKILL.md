@@ -29,10 +29,11 @@ The author of a change tests what they meant to build. This skill takes the oppo
    9. Old data: rows created before the change, read by the new code.
    10. Forgotten paths: the error path, cleanup, permissions, translations, accessibility labels.
    Done when every attack has a result for every entry point, or a reason it does not apply.
-3. **Reproduce each finding**: steps, input, expected, actual. A finding without a reproduction is a suspicion and is reported as one.
-4. **Classify each finding**: product bug, test bug, flaky test, environment, outdated baseline, bad data. Only a product bug blocks the change.
-5. **Hand over, do not fix.** Give the findings to whoever owns the change, with their reproductions. Each confirmed product bug becomes a regression test once fixed.
-6. **Report**, even when nothing broke: which attacks ran, against what. "No findings" without the list is not evidence.
+3. **Walk it cold, as its people**, when the change has a user interface. A fresh agent that reads no file of the project gets one goal per persona ("join and send a first entry") and the running product in a browser, and thinks aloud. It notes where it hesitates, where it loses something it typed, and how many screens each goal takes. Screen-by-screen reviews miss these journey defects: a page that opens scrolled to the middle, typed text lost without a warning, a task that takes four screens. Done when every persona's goal is reached or its blocker is written.
+4. **Reproduce each finding**: steps, input, expected, actual. A finding without a reproduction is a suspicion and is reported as one.
+5. **Classify each finding**: product bug, test bug, flaky test, environment, outdated baseline, bad data. Only a product bug blocks the change. A timed test that fails when several agents load the machine is a flaky test: rerun it alone before counting it.
+6. **Hand over, do not fix.** Give the findings to whoever owns the change, with their reproductions. Each confirmed product bug becomes a regression test once fixed.
+7. **Report**, even when nothing broke: which attacks ran, against what. "No findings" without the list is not evidence.
 
 Template: [assets/template.md](assets/template.md).
 
@@ -40,7 +41,7 @@ Template: [assets/template.md](assets/template.md).
 
 - Plain words; a reproduction someone else can follow without asking.
 - Short: one line per attack that found nothing, a block per finding.
-- Only what you ran: an attack you did not run is listed as not run.
+- Only what you ran: an attack you did not run is listed as not run. When you could only read the code, every result says so ("by reading"), and nothing is called working or rejected: a reading finds suspects, a run confirms them. With a shell, write and run a small script for the blocking findings.
 
 ## Mistakes, and what to do instead
 
@@ -53,6 +54,7 @@ Template: [assets/template.md](assets/template.md).
 ## Ready for the next step when
 
 - [ ] Every attack on the list has a result or a reason it does not apply, for every entry point.
+- [ ] For a user interface, every persona was walked cold, with its goal reached or its blocker written.
 - [ ] Every finding has a reproduction and a class.
 - [ ] The report lists the attacks run, the findings and a verdict: survived, or blocked with the blocking reproductions.
 

@@ -8,6 +8,18 @@ Repository releases are listed here. Each plugin carries its own version in `plu
 
 ### Added
 
+- Product: `map-journeys`, a journey board generated from the running app (journeys as data, a walk in a real browser, each visible choice linked to its decision by exact title, the back-end contract of each screen, a run that fails on the first gap).
+- Decision log: finer levels of proof for design and product choices, `[result]`, `[measured]`, `[rule]` and `[seen]`, beside `[read]`, `[inferred]` and `[not verified]`; a search that found nothing is a result.
+
+### Changed
+
+- Design: `craft-ui` now writes a measured reference grid, compares three directions when the look is open, fixes the system before the pages, has every changed page looked at by an agent that changes nothing, and approves one page before replicating.
+- Product: `shape-solution` gives each of its three options the same card (thesis, who it serves, cost, what it gives up, its weaknesses) and shows visual options on the same screens.
+- Design and agents: when nothing could be run, `craft-ui` gives the commands to measure and says how each accessibility point was handled, and `break-own-work` marks results found by reading as suspects.
+- Agents: `break-own-work` walks a user interface cold, as each persona, with an agent that read no file; a timed test that fails under load is classed as flaky. `plan-whole-project` reruns the full check on the main branch before each push when agents work in parallel, and reserves id ranges per agent.
+
+### Added
+
 - Design: `craft-ui` gains an anti-slop sweep step and gate line: run a deterministic generated-UI detector on every changed page and fix what it flags (overused faces, decorative grids, italic accent words, three-step sections, AI writing tells) before the measured verification.
 
 ## [0.9.0] - 2026-11-28

@@ -44,6 +44,8 @@ Template: [assets/template.md](assets/template.md). Keep it in the project, for 
 
 ## Mistakes, and what to do instead
 
+- Several agents in parallel, each green on its own branch. Rerun the full check on the main branch, from a clean cache, before each push: what passes on a branch can fail once merged.
+- Numbered scenarios or ids handed out by each agent. Reserve a range per agent, or they collide.
 - Coding from the request alone. Model the change first, even in five lines.
 - The full ceremony for a typo. Classify first; the tier sets the process.
 - "Tests pass" as proof of done. Tests written by the implementer prove the happy path at best; check the acceptance criteria and the error paths.

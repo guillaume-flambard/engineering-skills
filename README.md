@@ -15,6 +15,7 @@ Each method is an [Agent Skill](https://agentskills.io/specification) (a folder 
 | 0 | `product-next-step` | a short round of questions, then the next skill and why | the riskiest unknown is named |
 | 1 | `frame-problem` | a product outcome, tagged evidence, past-behaviour interviews, one target, a testable problem | the problem is testable and its evidence tagged |
 | + | `synthesize-interviews` | every interview accounted for, jobs and today's alternatives with the participants who support and contradict them, counts as "n of N people" | every theme traces back to participant ids |
+| + | `map-journeys` | a journey board generated from the running app: screens, the decision behind each visible choice, each screen's back-end contract | every visible choice points to a decision, or has an owner |
 | 2 | `rank-options` | options tied to the outcome, the four RICE questions answered without invented numbers, an appetite | every option has a decision and a time budget |
 | 3 | `shape-solution` | three options, a bounded pitch with flow, screen states, copy and accessibility, ranked assumptions | the riskiest assumption has a test with a criterion set first |
 | 4 | `test-with-users` | a small moderated round with realistic tasks, decided against a criterion written first | the result is read against that criterion |

@@ -1,6 +1,6 @@
 ---
 name: product-next-step
-description: Entry point and router of the product engineer method. Reads the project's decision log, asks a short round of questions with a recommended answer for each, then says which product skill to run next (frame-problem, synthesize-interviews, rank-options, shape-solution, test-with-users, plan-metrics, ship-and-learn, eval-ai-feature), why, and how much process the change deserves. Use at the start of product work, when asked "where do I start", "what is the next product step", "how should I approach this feature", or for the product workflow as a whole.
+description: Entry point and router of the product engineer method. Reads the project's decision log, asks a short round of questions with a recommended answer for each, then says which product skill to run next (frame-problem, synthesize-interviews, rank-options, shape-solution, test-with-users, map-journeys, plan-metrics, ship-and-learn, eval-ai-feature), why, and how much process the change deserves. Use at the start of product work, when asked "where do I start", "what is the next product step", "how should I approach this feature", or for the product workflow as a whole.
 license: MIT
 ---
 
@@ -17,6 +17,7 @@ One entry point instead of a team of agents. It reads what exists, asks what it 
 | `rank-options` | options against the outcome, decisions, appetite | what first, and what would flip the order |
 | `shape-solution` | three options, a bounded pitch with flow, states and copy, ranked assumptions | which solution, and what could kill it |
 | `test-with-users` | a small moderated round, a decision against a criterion set first | can real people use it |
+| `map-journeys` | a journey board generated from the app, each visible choice tied to its decision, each screen's back-end needs | does the product hold together as people go through it |
 | `plan-metrics` | value metric, activation, events, guardrails, reading method | how we will know it worked |
 | `ship-and-learn` | slices, staged rollout, week-1 and week-4 reviews | did it work, and what next |
 | `eval-ai-feature` | success criteria, error analysis, aligned evals | are the model's answers good enough |
@@ -45,6 +46,7 @@ Every skill reads and appends to one file per project, the **decision log** (`do
    - several problems or options compete for the same time: `rank-options`;
    - the problem is clear, the solution is not: `shape-solution`;
    - a prototype exists that nobody has used: `test-with-users`;
+   - the product has several screens and nobody can see it whole, or the back-end team asks what each screen needs: `map-journeys`;
    - it is built or about to be, and nobody knows how success will be read: `plan-metrics`;
    - it is ready to release, or released and never reviewed: `ship-and-learn`;
    - the solution uses a language model: add `eval-ai-feature` before the build, whatever the step.

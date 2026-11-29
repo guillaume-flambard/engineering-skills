@@ -8,3 +8,13 @@ Run on 2026-11-28 with Claude Sonnet in Claude Code, each case once with the ski
 | h-shape | r1 | 17/18 | 13/18 | 4 / 3 |
 
 Trigger: the agent loaded this skill on its own in every case above where it was installed. See [triggers.md](triggers.md).
+
+## 2026-11-29, eval runner
+
+Rerun after the option card was added (thesis, who it serves, cost, what it gives up, weaknesses), with Claude Code's eval runner (`--runs 1 --allow-tools Write,Edit`), model Claude Opus, each criterion judged pass or fail by three model votes.
+
+| Case | With the skill | Without | Difference |
+|---|---|---|---|
+| h-shape | 0.78 | 0.56 | +0.22 |
+
+Failing with the skill: HS5 (success measured on the case's baseline, with a threshold) and G4 (concise enough), which also fails without the skill. The skill fired on its own.

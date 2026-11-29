@@ -18,7 +18,7 @@ Shaping turns a ranked problem into a solution that is **rough** (room left for 
 ## Steps
 
 1. **Look before you draw.** Note how two or three existing products solve the same job, and which patterns your own product already has for it. Reuse beats invention: copying an existing pattern keeps users' habits (PostHog's handbook).
-2. **Three options.** For the target only, three ways that differ in kind, a few lines each (Teresa Torres: compare several, "which looks best?", never "is this one good?"). Choose against the problem test and the appetite; one line on why each other option lost.
+2. **Three options.** For the target only, three ways that differ in kind, a few lines each (Teresa Torres: compare several, "which looks best?", never "is this one good?"). Give each the same card: its thesis, who it serves best, what it costs in the real product, what it gives up, and its own weaknesses, written by its author. When the choice is visual, show all three on the same screens with the same content, so the person choosing compares instead of imagining. Choose against the problem test and the appetite; one line on why each other option lost.
 3. **Elements, not pixels.** Rough out the chosen option as a **breadboard**: places (screens, dialogs), affordances (buttons, fields, key copy), and the lines between them. Use a thick-marker sketch only when the problem is visual. Wireframe detail is too concrete at this stage; prose alone is too vague.
 4. **Minimum design artifact.** For each user-facing change:
    - the **flow** of the happy path, screen by screen, with the feedback after each action;
@@ -65,7 +65,7 @@ Template: [assets/template.md](assets/template.md). Save as `docs/product/pitch-
 
 ## Ready for the next step when
 
-- [ ] Existing patterns looked at; three options compared; the choice is explained.
+- [ ] Existing patterns looked at; three options compared on the same card; the choice is explained.
 - [ ] Breadboard, flow and a state table for every screen, with copy.
 - [ ] Reused components named; any new one justified.
 - [ ] WCAG 2.2 AA design-time checks done.
