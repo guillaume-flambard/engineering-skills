@@ -6,6 +6,8 @@ Repository releases are listed here. Each plugin carries its own version in `plu
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-11-29
+
 ### Added
 
 - Product: `map-journeys`, a journey board generated from the running app (journeys as data, a walk in a real browser, each visible choice linked to its decision by exact title, the back-end contract of each screen, a run that fails on the first gap).
