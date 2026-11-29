@@ -21,7 +21,7 @@ A person reviewing an agent's work should be able to approve it in five minutes,
 3. **Behaviour.** What is intentionally different, and what is preserved. "Preserved" counts only when a test or a check shows it; otherwise write "expected unchanged, not checked". A behaviour you cannot explain (a setting the change ignores, an edge it skips) is a question for the reader, never a decision you present as made.
 4. **Files that matter**, in the order to review them, with a line or function hint for each.
 5. **Risks.** What could break, where, and how likely. When there is no real risk, say so in one line; do not invent one.
-6. **Verification.** The commands run and their results, then what was **not** verified, labelled as such. Every claim points to something the reader can rerun: a command, a test name, a diff range.
+6. **Verification.** The commands run and their results, then what was **not** verified, labelled as such. For a user interface, the not-verified list names the known accessibility problems and the areas nobody tested, and a person reads it before release (GOV.UK publishes the same list as an accessibility statement). Every claim points to something the reader can rerun: a command, a test name, a diff range.
 7. **Decisions taken for the reader**: only choices actually made during the work, each with the alternative set aside, one line each ("chose X over Y because Z"). This stops the next agent from proposing Y again. Open questions go to step 8, not here.
 8. **What to look at yourself**: two to five things only a person can judge (a wording, a migration on real data, a visual).
 9. **If the work continues**, point to saved notes or the decision log, never to the conversation.

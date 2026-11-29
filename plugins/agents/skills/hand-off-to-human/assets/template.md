@@ -27,6 +27,7 @@
 - Ran: `<command>`: <result>
 - Ran: `<command>`: <result>
 - Not verified: <...>
+- Known accessibility problems and untested areas (user interface only): <...>
 
 ## Decisions taken for you
 
