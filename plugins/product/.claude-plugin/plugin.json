@@ -2,7 +2,7 @@
   "name": "product",
   "displayName": "Product engineer methods",
   "description": "Step-by-step product methods for product engineers: frame the problem, synthesize interviews, rank options, shape the solution, test with people, map the journeys, plan the measure, ship and learn, and evaluate AI features.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "author": {
     "name": "Guillaume Flambard"
   },
