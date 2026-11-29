@@ -59,6 +59,7 @@ Template: [assets/template.md](assets/template.md) for the verification report.
 - [ ] The anti-slop detector reports no anti-pattern on the changed pages, or each finding has its reason.
 - [ ] `ui-check.js` and `overflow-sweep.mjs` report zero, or each count has its reason.
 - [ ] Every changed page looked at by eye at phone and desktop width; untested areas named.
+- [ ] The report says, for labels, visible focus, keyboard use, target sizes and contrast, what the code does.
 - [ ] Keyboard and screen-reader pass done, or written "not done".
 - [ ] Tried by at least one person with an access need (screen reader, magnifier, voice control), or written "not done" with the reason (GOV.UK Service Manual: automated tools never suffice alone).
 - [ ] On a multi-page redesign, one page was approved before the others were built.

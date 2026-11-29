@@ -12,7 +12,7 @@ Repository releases are listed here. Each plugin carries its own version in `plu
 - Product: `product-next-step` and `rank-options` size work by the cost to verify and to undo, not to build. `ship-and-learn` builds each slice with `plan-whole-project` and sends risky slices through `break-own-work`.
 - Product: `synthesize-interviews` never counts answers simulated by a language model as evidence, and checks model-assisted coding against a person's reading.
 - Agents: `plan-whole-project` counts the "done" claims and those a later check contradicted; `break-own-work` notes whether the automated checks were green when a finding was made; `hand-off-to-human` lists known accessibility problems and untested areas for a person to read before release.
-- Design: `craft-ui` blocks the merge on a failing sweep when the project has continuous integration, and its gate asks for a screen-reader pass and a try by a person with an access need, each done or written "not done".
+- Design: `craft-ui` blocks the merge on a failing sweep when the project has continuous integration, and its gate asks for a screen-reader pass and a try by a person with an access need, each done or written "not done", and asks the report to say what the code does for labels, focus, keyboard, targets and contrast.
 - Agents: `break-own-work` asks for the command or script behind each finding's actual result (a "Seen in" line in the template), and for any result not seen first-hand to be attributed to whoever reported it. A new eval case, `u-signup`, ships a small sign-up app with planted defects and passing tests.
 
 ## [0.10.0] - 2026-11-29
