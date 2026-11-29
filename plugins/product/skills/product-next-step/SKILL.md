@@ -39,12 +39,13 @@ Every skill reads and appends to one file per project, the **decision log** (`do
    Recommended: <answer, and why in one line>
    ```
 
-   The usual frontier: what outcome this should move; who the users are and whether you can reach some this week; what exists already (a brief, a prototype, a launch); how costly the change is to build and to undo; whether it uses a language model; any deadline. Ask a question only if its answer changes the route. Wait for the answers; a later round only if an answer opened a new branch.
+   The usual frontier: what outcome this should move; who the users are and whether you can reach some this week; what exists already (a brief, a prototype, a launch); how costly the change is to verify and to undo; whether it uses a language model; any deadline. Ask a question only if its answer changes the route. Wait for the answers; a later round only if an answer opened a new branch.
 3. **Find the riskiest unknown** and route to the skill that answers it:
    - the problem is unclear, or the request is a solution ("we need X"): `frame-problem`;
    - interviews were run and nobody has made sense of them: `synthesize-interviews`;
    - several problems or options compete for the same time: `rank-options`;
    - the problem is clear, the solution is not: `shape-solution`;
+   - nobody knows whether the solution works, and a throwaway prototype could tell within a day: build one in `shape-solution` (step 7), then `test-with-users`;
    - a prototype exists that nobody has used: `test-with-users`;
    - the product has several screens and nobody can see it whole, or the back-end team asks what each screen needs: `map-journeys`;
    - it is built or about to be, and nobody knows how success will be read: `plan-metrics`;
@@ -53,8 +54,9 @@ Every skill reads and appends to one file per project, the **decision log** (`do
 4. **Check the gate behind you.** Before sending the user forward, check the gate of the step before (in the decision log or its file). A missing gate sends them back, with the reason: no shaping without a testable problem and tagged evidence, no release without a metrics plan.
 5. **Size the process.**
    - Small and easy to undo (a wording, a known pattern): three lines of brief, a quick shape with its states, release behind a flag, no user test.
-   - Uncertain value, or costly to build or to undo: every step, and test the riskiest assumption before building.
+   - Uncertain value, or costly to verify or to undo: every step, and test the riskiest assumption before building.
    - In between: every step, each file one screen long.
+   With coding agents, building is cheap; checking what was built and reverting it are not. Size by those two.
    A deadline shrinks each step; it does not skip one. Say what it puts at risk.
 6. **Answer** in a few lines: the next skill, why (the riskiest unknown), the size of process, and the first thing to do. Append the routing decision to the decision log.
 

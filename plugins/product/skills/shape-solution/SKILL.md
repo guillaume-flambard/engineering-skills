@@ -35,7 +35,8 @@ Shaping turns a ranked problem into a solution that is **rough** (room left for 
    - usability in doubt: a low-fidelity prototype in front of people (`test-with-users`);
    - feasibility in doubt: a short technical spike;
    - viability in doubt: ask support, legal or finance now, not after the build.
-   Cheap to build and easy to undo, behind a flag for a few users: go to `ship-and-learn` and let real use test it. Write the success criterion of the test before running it, and say what a rollout to a few users can prove and what it cannot (with low volume: problems and trends, not causal effects).
+   A **throwaway prototype** is the cheapest proof when an agent can build it in hours: write the risk it tests, the fidelity it needs (visual, behaviour, or real data), the success criterion and a deletion date before building it. It lives outside the product code and is never merged into it: building to learn is not building to ship (Marty Cagan, "Prototypes vs Products"; Teresa Torres: throwaway prototypes help only if you throw them away).
+   Cheap to verify and easy to undo, behind a flag for a few users: go to `ship-and-learn` and let real use test it. Write the success criterion of the test before running it, and say what a rollout to a few users can prove and what it cannot (with low volume: problems and trends, not causal effects).
 8. **Write the pitch.** Problem (one real story and the baseline), appetite, solution (elements and design artifact), riskiest assumption and its test, rabbit holes, no-gos.
 
 If the solution uses a language model, run `eval-ai-feature` before the build.
@@ -55,6 +56,7 @@ Template: [assets/template.md](assets/template.md). Save as `docs/product/pitch-
 
 ## Mistakes, and what to do instead
 
+- A prototype that grows into the product. Delete it on its date; rebuild the slice in `ship-and-learn`.
 - One option, presented as the solution. Compare three.
 - Polished mocks before the flow and states. Breadboard first; polish comes in the build.
 - Only the happy path. Fill the state table; "No results" must not flash while loading.

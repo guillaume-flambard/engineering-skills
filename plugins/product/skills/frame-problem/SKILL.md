@@ -68,7 +68,7 @@ Template: [assets/template.md](assets/template.md). Save as `docs/product/proble
 - [ ] The baseline is written.
 - [ ] The problem is one sentence, with no solution and with a threshold; its test runs without the author.
 - [ ] Every candidate in the table answers a blocker and points to a scenario.
-- [ ] The decision is logged. Nothing is shaped or specified until every box above is checked.
+- [ ] The decision is logged. Nothing is shaped or specified for the product until every box above is checked; a throwaway prototype built to learn about the problem is allowed before.
 
 ## Worked example (anonymised, November 2026)
 

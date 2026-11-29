@@ -25,7 +25,7 @@ Two rules from the discovery literature frame it. Choose the **problem** by the 
    - **Reach**: who meets it, as a named segment ("writers importing from another tool"). A number only if it was read, with its source.
    - **Impact**: how much it moves the outcome for each person reached, tied to the evidence (tickets, churn reasons, stalled deals). Upvotes and competitor launches are weak evidence of impact.
    - **Confidence**: high, medium or low, with the reason (measured, several independent signals, one anecdote, nothing). Intercom maps these to 100%, 80% and 50% when computing a score.
-   - **Effort**: small, medium or large, with what makes it large, and **who owns the truth** (a fact the server owns is not fixed in the page).
+   - **Effort**: small, medium or large, with what makes it large (with coding agents, often checking and reverting the change, not writing it), and **who owns the truth** (a fact the server owns is not fixed in the page).
    Done when every cell has its evidence or reads "unknown".
 4. **Decide.** One decision per option: "first", "next", "test first", "proposed to <team>", "dropped". Default rules, to state when you depart from them:
    - touches the outcome, high confidence, small or medium effort: first;
