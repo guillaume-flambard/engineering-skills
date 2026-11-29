@@ -30,7 +30,7 @@ The author of a change tests what they meant to build. This skill takes the oppo
    10. Forgotten paths: the error path, cleanup, permissions, translations, accessibility labels.
    Done when every attack has a result for every entry point, or a reason it does not apply.
 3. **Walk it cold, as its people**, when the change has a user interface. A fresh agent that reads no file of the project gets one goal per persona ("join and send a first entry") and the running product in a browser, and thinks aloud. It notes where it hesitates, where it loses something it typed, and how many screens each goal takes. Screen-by-screen reviews miss these journey defects: a page that opens scrolled to the middle, typed text lost without a warning, a task that takes four screens. Done when every persona's goal is reached or its blocker is written.
-4. **Reproduce each finding**: steps, input, expected, actual. A finding without a reproduction is a suspicion and is reported as one.
+4. **Reproduce each finding**: steps, input, expected, actual, and the command or script whose output is the actual result. Every finding gets all five, a blocking one above all; a finding without a reproduction is a suspicion and is reported as one.
 5. **Classify each finding**: product bug, test bug, flaky test, environment, outdated baseline, bad data. Only a product bug blocks the change. A timed test that fails when several agents load the machine is a flaky test: rerun it alone before counting it.
 6. **Hand over, do not fix.** Give the findings to whoever owns the change, with their reproductions. Each confirmed product bug becomes a regression test once fixed.
 7. **Report**, even when nothing broke: which attacks ran, against what. "No findings" without the list is not evidence.
@@ -41,7 +41,7 @@ Template: [assets/template.md](assets/template.md).
 
 - Plain words; a reproduction someone else can follow without asking.
 - Short: one line per attack that found nothing, a block per finding.
-- Only what you ran: an attack you did not run is listed as not run. When you could only read the code, every result says so ("by reading"), and nothing is called working or rejected: a reading finds suspects, a run confirms them. With a shell, write and run a small script for the blocking findings.
+- Only what you ran: an attack you did not run is listed as not run. When you could only read the code, every result says so ("by reading"), and nothing is called working or rejected: a reading finds suspects, a run confirms them. With a shell, write and run a small script for the blocking findings. A result you did not see yourself (the tests pass, it runs on the given port) is attributed to whoever reported it: "the author reports the tests pass; they could not run here".
 
 ## Mistakes, and what to do instead
 

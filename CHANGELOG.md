@@ -6,6 +6,10 @@ Repository releases are listed here. Each plugin carries its own version in `plu
 
 ## [Unreleased]
 
+### Changed
+
+- Agents: `break-own-work` asks for the command or script behind each finding's actual result (a "Seen in" line in the template), and for any result not seen first-hand to be attributed to whoever reported it. A new eval case, `u-signup`, ships a small sign-up app with planted defects and passing tests.
+
 ## [0.10.0] - 2026-11-29
 
 ### Added

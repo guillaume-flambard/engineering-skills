@@ -3,6 +3,7 @@
 ## Should load `break-own-work`
 
 - `b-coupon/prompt.md`
+- `u-signup/prompt.md`
 
 ## Should load no skill of this family
 
