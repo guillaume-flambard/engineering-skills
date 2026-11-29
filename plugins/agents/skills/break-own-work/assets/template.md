@@ -27,6 +27,7 @@ Date: <YYYY-MM-DD> · Requirements: <link> · Diff: <range or PR> · Product: <w
 - Expected: <...>
 - Actual: <...>
 - Seen in: <the command or script and its output, or "by reading, not run">
+- Automated checks green when found: <yes / no / none exist>
 
 ## Verdict
 

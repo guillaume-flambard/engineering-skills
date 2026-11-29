@@ -51,6 +51,8 @@ Found on the way, outside the request: <item, priority>.
 
 Remaining P0: <n>. Remaining P1: <n>. Failing criteria: <n>. Critical or high risks: <n>.
 
+"Done" claims made: <n>. Contradicted by a later check: <n> (<which check>).
+
 Manual acceptance checklist:
 1. <...>
 
