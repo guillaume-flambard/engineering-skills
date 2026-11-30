@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Feuille de route : réservation en ligne de la médiathèque</title>
+<style>
+/* Tokens: the light palette on :root, dark redefines the same names. */
+:root {
+  color-scheme: light;
+  --paper: #fbfaf8; --tint: #f2efe9; --ink: #1c1a17; --muted: #5b564e; --rule: #d6d0c6; --edge: #857e73;
+  --accent: #974812; --focus: #1d5fd1;
+  --lot-1: #2f6db5; --lot-2: #2c7a4d; --lot-3: #6b5f52; --lot-4: #8a4fb0;
+  --doc-bg: #ebe7df; --doc-fg: #3b372f;
+  --inf-bg: #fbefd6; --inf-fg: #774c00;
+  --chk-bg: #f9e1e1; --chk-fg: #972a2a;
+  --ok: #2c7a4d; --ok-bg: #e3f0e6;
+  --radius: 6px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #161513; --tint: #211f1b; --ink: #f0ece5; --muted: #b5ada2; --rule: #403c36; --edge: #7d766c;
+    --accent: #f0995a; --focus: #8ab4ff;
+    --lot-1: #7fb0ee; --lot-2: #79c79a; --lot-3: #b8ab9b; --lot-4: #c79be6;
+    --doc-bg: #2b2823; --doc-fg: #e4ddd2;
+    --inf-bg: #33290f; --inf-fg: #f2c46b;
+    --chk-bg: #3a1c1c; --chk-fg: #f5a3a3;
+    --ok: #8fd19b; --ok-bg: #1d2f20;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #161513; --tint: #211f1b; --ink: #f0ece5; --muted: #b5ada2; --rule: #403c36; --edge: #7d766c;
+  --accent: #f0995a; --focus: #8ab4ff;
+  --lot-1: #7fb0ee; --lot-2: #79c79a; --lot-3: #b8ab9b; --lot-4: #c79be6;
+  --doc-bg: #2b2823; --doc-fg: #e4ddd2;
+  --inf-bg: #33290f; --inf-fg: #f2c46b;
+  --chk-bg: #3a1c1c; --chk-fg: #f5a3a3;
+  --ok: #8fd19b; --ok-bg: #1d2f20;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 var(--font); }
+.page { max-width: 1180px; margin: 0 auto; padding: var(--s6) var(--s4) var(--s7); }
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 22px; font-weight: 700; margin: var(--s7) 0 var(--s3); padding-top: var(--s4); border-top: 2px solid var(--ink); }
+h3 { font-size: 17px; font-weight: 650; }
+p { margin: 0 0 var(--s3); max-width: 72ch; }
+ul { margin: 0; padding-left: 1.2em; }
+li { margin-bottom: var(--s1); }
+a { color: var(--ink); text-underline-offset: 3px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+
+.kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; font-weight: 650; color: var(--accent); margin-bottom: var(--s2); }
+.verdict { font-size: 19px; margin-top: var(--s4); max-width: 68ch; }
+.figures { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: var(--s4) 0 0; padding: 0; list-style: none; }
+.figures li { margin: 0; }
+.figures b { font-size: 24px; display: block; line-height: 1.1; }
+.figures a { text-decoration: none; display: block; }
+.figures a b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* Source badges: every element says where it comes from. */
+.src { display: inline-block; font-size: 12.5px; font-weight: 600; line-height: 1.4; padding: 0 6px; border-radius: 4px; white-space: nowrap; vertical-align: 1px; }
+.src-doc { background: var(--doc-bg); color: var(--doc-fg); }
+.src-inferred { background: var(--inf-bg); color: var(--inf-fg); }
+.src-check { background: var(--chk-bg); color: var(--chk-fg); }
+.src-note { font-size: 14px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: 14px; margin-top: var(--s3); color: var(--muted); }
+
+/* Toolbar */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); padding: var(--s3) 0; background: var(--paper); border-bottom: 1px solid var(--rule); margin-top: var(--s5); }
+@media (min-width: 900px) { .toolbar { position: sticky; top: 0; z-index: 5; } }
+.tb-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.tb-label { font-size: 13px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+button, select { font: inherit; color: var(--ink); }
+.btn { min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--edge); border-radius: var(--radius); background: var(--paper); cursor: pointer; display: inline-flex; align-items: center; gap: var(--s2); }
+.btn:hover { background: var(--tint); }
+.btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn[aria-pressed="true"] .sw { outline: 2px solid var(--paper); }
+.sw { width: 12px; height: 12px; border-radius: 3px; background: var(--lot); flex: none; }
+select.btn { padding-right: var(--s2); max-width: 100%; }
+.count { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* Gantt: one row per step, one column per time unit, arrows for dependencies. */
+.gantt { position: relative; margin-top: var(--s4); }
+.g-row, .g-head { display: grid; grid-template-columns: minmax(9rem, 16rem) 1fr; gap: var(--s3); align-items: center; }
+.g-head { font-size: 13px; color: var(--muted); font-weight: 650; padding-bottom: var(--s1); border-bottom: 1px solid var(--rule); }
+.g-units, .g-track { display: grid; grid-template-columns: repeat(var(--units), minmax(0, 1fr)); }
+.g-units span { text-align: center; }
+.g-row { padding: 3px 0; border-bottom: 1px solid var(--tint); }
+.g-label { font-size: 14px; line-height: 1.3; min-width: 0; overflow-wrap: anywhere; position: relative; z-index: 1; background: var(--paper); justify-self: start; padding-right: var(--s2); }
+.g-label .sw { display: inline-block; margin-right: 6px; vertical-align: -1px; }
+.g-track { position: relative; min-height: 36px; align-items: center;
+  background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
+  background-size: calc(100% / var(--units)) 100%; }
+.g-bar { grid-row: 1; height: 26px; margin: 0 3px; border: 0; border-radius: 5px; background: var(--lot); cursor: pointer; padding: 0; position: relative; z-index: 1; }
+@media (pointer: coarse) { .g-bar { height: 44px; min-width: 44px; } .g-track { min-height: 48px; } }
+.g-bar:hover { filter: brightness(1.1); }
+.g-ms { grid-row: 1; justify-self: end; width: 14px; height: 14px; margin-right: calc(-7px + var(--k, 0) * 18px); transform: rotate(45deg); background: var(--accent); border: 2px solid var(--paper); z-index: 2; position: relative; }
+.g-ms.end { margin-right: calc(var(--k, 0) * 18px); }
+.g-ms.validation { border-radius: 50%; transform: none; background: var(--ok); }
+.g-links { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.g-links path { fill: none; stroke: var(--muted); stroke-width: 1.5; opacity: 0.55; }
+.g-links path.on { stroke: var(--ink); stroke-width: 2.5; opacity: 1; }
+.gantt.focusing .g-row:not(.rel) { opacity: 0.35; }
+.g-key { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: 14px; color: var(--muted); margin-top: var(--s3); }
+.g-key i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; background: var(--accent); transform: rotate(45deg) scale(0.85); }
+.g-key i.validation { background: var(--ok); border-radius: 50%; transform: none; }
+@media (max-width: 640px) {
+  .g-row, .g-head { grid-template-columns: 1fr; gap: 2px; }
+  .g-head .g-corner { display: none; }
+  .g-row { padding: var(--s2) 0; }
+}
+
+/* Detail list */
+.group-h { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: var(--s5) 0 var(--s2); }
+.group-h .sw { display: inline-block; margin-right: 8px; }
+.lot-sum { margin: 0 0 var(--s3); }
+details.step { border: 1px solid var(--rule); border-left: 6px solid var(--lot); border-radius: var(--radius); background: var(--paper); margin-bottom: var(--s3); scroll-margin-top: 140px; }
+details.step > summary { list-style: none; cursor: pointer; padding: var(--s3) var(--s4); display: grid; grid-template-columns: 1em 1fr; gap: var(--s3); align-items: baseline; min-height: 44px; }
+.st-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); min-width: 0; }
+details.step > summary::-webkit-details-marker { display: none; }
+details.step > summary::before { content: "+"; font-weight: 700; width: 1em; color: var(--muted); }
+details.step[open] > summary::before { content: "\2212"; }
+.st-title { font-weight: 650; font-size: 17px; }
+.st-when { font-size: 14px; color: var(--accent); font-weight: 600; }
+.st-done { flex-basis: 100%; font-size: 14px; color: var(--muted); }
+details.step[open] .st-done { display: none; }
+.st-body { padding: 0 var(--s4) var(--s4); }
+.st-body dl { margin: 0; display: grid; grid-template-columns: 8.5rem 1fr; gap: var(--s2) var(--s4); }
+.st-body dt { font-size: 13px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding-top: 3px; }
+.st-body dd { margin: 0; min-width: 0; max-width: 72ch; }
+.st-body dd.done { background: var(--ok-bg); border-left: 4px solid var(--ok); padding: var(--s2) var(--s3); border-radius: 4px; }
+@media (max-width: 560px) { .st-body dl { grid-template-columns: 1fr; gap: 2px; } .st-body dd { margin-bottom: var(--s2); } }
+.ms { border: 1px dashed var(--rule); border-radius: var(--radius); padding: var(--s2) var(--s4); margin-bottom: var(--s3); display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); align-items: baseline; background: var(--tint); }
+.ms-kind { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+.ms-kind.validation { color: var(--ok); }
+.empty { padding: var(--s5); border: 1px dashed var(--rule); border-radius: var(--radius); text-align: center; }
+
+/* Cards (scope, actors, after) */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--s4); }
+.card { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--tint); padding: var(--s4); min-width: 0; }
+.card.in { border-top: 5px solid var(--ok); }
+.card.out { border-top: 5px solid var(--chk-fg); }
+.card ul { list-style: none; padding: 0; }
+.card li { margin-bottom: var(--s2); }
+.card h3 { margin-bottom: var(--s2); }
+.next { margin-top: var(--s2); padding-top: var(--s2); border-top: 1px solid var(--rule); }
+.questions li { margin-bottom: var(--s3); max-width: 72ch; }
+.alert { border: 2px solid var(--chk-fg); background: var(--chk-bg); color: var(--chk-fg); padding: var(--s3) var(--s4); border-radius: var(--radius); margin-top: var(--s4); }
+/* Touch: links that stand alone (not inside a sentence) get a 44 px target. */
+@media (pointer: coarse) { a[data-open], .figures a { display: inline-flex; align-items: center; min-height: 44px; } }
+footer { margin-top: var(--s7); padding-top: var(--s4); border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
+
+@media print {
+  body { font-size: 12px; }
+  .page { padding: 0; max-width: none; }
+  .toolbar, .figures a b { text-decoration: none; }
+  .toolbar { display: none; }
+  /* Arrows are measured on the screen layout; on paper each step's "waits for" line carries the dependency. */
+  .g-links { display: none; }
+  h2 { break-after: avoid; }
+  .group-h { break-after: avoid; }
+  details.step, .card, .ms, li, .g-row { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<main class="page" id="app">
+  <noscript><p>Cette page a besoin de JavaScript pour afficher la feuille de route.</p></noscript>
+</main>
+<script>
+/* =====================================================================
+   1. ROADMAP: every fact on the page, and only those. Each element
+   carries `src`: "doc:<section>", "inferred:<why>" or "check:<question>".
+   Another mission means another ROADMAP object; the code below stays.
+   ===================================================================== */
+const ROADMAP = {
+  meta: {
+    kicker: "Exemple fictif · cahier des charges de la médiathèque de Bellerive-sur-Ondre",
+    title: "Réservation en ligne : six semaines, deux lots",
+    verdict: "La médiathèque veut que ses usagers réservent en ligne et soient prévenus quand le document est prêt. Le calendrier tient à trois gestes de la ville : ouvrir l'accès au logiciel de la bibliothèque en semaine 1, valider les maquettes en semaine 2, obtenir l'avis du délégué à la protection des données avant le SMS.",
+    source: "Cahier des charges « Réservation en ligne », version fictive, sections numérotées de 1 à 7",
+    asOf: "Lu le 30/11/2026"
+  },
+  scale: { count: 6, short: "S", long: "Semaine" },
+  actors: [
+    { id: "dir", name: "Mme Lemaire", role: "directrice de la médiathèque : commande et valide", src: "doc:§6.1" },
+    { id: "dsi", name: "Service informatique", role: "ouvre l'accès à l'API du logiciel de la bibliothèque, héberge le site", src: "doc:§6.2" },
+    { id: "dpo", name: "Délégué à la protection des données", role: "valide l'usage des numéros de téléphone", src: "doc:§6.3" },
+    { id: "equipe", name: "Équipe de la médiathèque", role: "fait la recette", src: "doc:§6.4" },
+    { id: "usagers", name: "Usagers inscrits", role: "cherchent, réservent, reçoivent l'avis", src: "doc:§2.1" },
+    { id: "nous", name: "Prestataire (nous)", role: "conçoit, code et livre", src: "inferred:le document ne nomme pas le prestataire" }
+  ],
+  lots: [
+    { id: "C", tone: 3, short: "Socle commun", name: "Socle commun", summary: "Le lancement, les accès et la mise en ligne, qui servent aux deux lots.", src: "inferred:étapes nécessaires aux deux lots, sans lot dans le document" },
+    { id: "L1", tone: 1, short: "Lot 1", name: "Lot 1 · Recherche et réservation", summary: "Chercher un document dans le catalogue et le réserver avec sa carte de lecteur.", src: "doc:§3.1" },
+    { id: "L2", tone: 2, short: "Lot 2", name: "Lot 2 · Avis de mise à disposition", summary: "Prévenir l'usager par courriel, et par SMS s'il l'a accepté.", src: "doc:§3.2" }
+  ],
+  steps: [
+    { id: "lancement", lot: "C", title: "Lancement et accès à l'API", start: 1, end: 1, actors: ["nous", "dsi", "dir"],
+      what: "La réunion de lancement, puis un premier appel à l'API du logiciel de la bibliothèque (le SIGB), en test.",
+      how: "La liste des accès est remise au service informatique pendant la réunion. Un petit script lit une notice et crée puis annule une réservation fictive.",
+      why: "Tout le lot 1 passe par cette API : sans elle, rien ne se réserve.",
+      forWhom: "Le prestataire, pour coder ; le service informatique, qui ouvre les accès.",
+      done: "Un appel de test lit une notice du catalogue, crée une réservation fictive et l'annule.",
+      risks: [{ text: "L'accès à l'API arrive en retard.", action: "Avancer sur les maquettes, et décaler le lot 1 plutôt que de le compresser." }],
+      dependsOn: [], src: "doc:§1.2, §5.1" },
+    { id: "maquettes", lot: "L1", title: "Maquettes de la recherche et de la réservation", start: 1, end: 2, actors: ["nous", "dir", "usagers"],
+      what: "Les écrans de recherche, de résultat et de réservation, sur téléphone et sur ordinateur.",
+      how: "Des maquettes cliquables, montrées à Mme Lemaire, puis à deux ou trois usagers au comptoir.",
+      why: "Valider le parcours avant de coder coûte moins cher que de le refaire.",
+      forWhom: "Mme Lemaire, qui valide ; les usagers, qui s'en serviront.",
+      done: { text: "Mme Lemaire valide les maquettes par écrit en fin de semaine 2.", src: "doc:§5.2" },
+      risks: [{ text: "La validation arrive tard.", action: "Chaque jour de retard décale la recherche d'autant : le dire dès le lancement." }],
+      dependsOn: [], src: "doc:§5.2" },
+    { id: "recherche", lot: "L1", title: "Recherche dans le catalogue", start: 3, end: 4, actors: ["nous", "usagers"],
+      what: "Une page qui cherche par titre, auteur ou sujet et dit si le document est disponible.",
+      how: "La page interroge l'API du catalogue et affiche les résultats, utilisables au clavier et sur téléphone.",
+      why: "C'est la première moitié du besoin : trouver avant de réserver.",
+      forWhom: "Les usagers inscrits.",
+      done: "Une recherche par titre, auteur ou sujet renvoie les bons documents, et la page passe les critères d'accessibilité du RGAA testés (clavier, contrastes, textes alternatifs).",
+      risks: [{ text: "L'API répond lentement.", action: { text: "Garder quelques minutes en mémoire les résultats des recherches fréquentes.", src: "inferred:pratique courante, le document ne donne pas de temps de réponse" } }],
+      dependsOn: ["lancement", "maquettes"], src: "doc:§2.1, §4.1" },
+    { id: "reservation", lot: "L1", title: "Connexion et réservation", start: 3, end: 5, actors: ["nous", "usagers", "dir"],
+      what: "Le bouton « Réserver » pour l'usager connecté avec sa carte de lecteur.",
+      how: "La connexion vérifie la carte auprès de l'API, puis la réservation est créée dans le SIGB.",
+      why: "C'est la seconde moitié du lot 1, et ce qui évite les appels au comptoir.",
+      forWhom: "Les usagers inscrits ; l'équipe, qui voit moins d'appels.",
+      done: "Un usager de test réserve un document et la réservation apparaît dans le SIGB.",
+      risks: [{ text: "Le document ne dit pas comment l'usager se connecte.", action: "Le faire trancher par Mme Lemaire en semaine 3 (voir les décisions liées)." }],
+      dependsOn: ["lancement", "maquettes"], src: "doc:§3.1" },
+    { id: "courriel", lot: "L2", title: "Avis par courriel", start: 4, end: 5, actors: ["nous", "usagers"],
+      what: "Un courriel envoyé quand le document réservé est prêt au comptoir.",
+      how: { text: "Le site relit régulièrement les réservations prêtes dans le SIGB et envoie un courriel pour chacune.", src: "inferred:le document ne dit pas si le SIGB prévient lui-même" },
+      why: "Aujourd'hui l'équipe appelle chaque usager : c'est le second objectif.",
+      forWhom: "Les usagers ; l'équipe, qui n'appelle plus.",
+      done: "Le courriel arrive dans l'heure où la réservation passe à « prête ».",
+      risks: [{ text: "Les courriels tombent en indésirables.", action: "Envoyer depuis l'adresse de la ville, avec son service d'envoi." }],
+      dependsOn: ["reservation"], src: "doc:§2.2, §3.2" },
+    { id: "sms", lot: "L2", title: "Consentement et SMS", start: 4, end: 6, actors: ["nous", "usagers", "dpo"],
+      what: "Une case dans le compte de l'usager pour accepter le SMS, et l'envoi du SMS à ceux qui l'ont cochée.",
+      how: "Le SMS reprend le chemin du courriel ; le numéro n'est utilisé que si la case est cochée.",
+      why: "Le SMS est lu plus vite, mais il touche à une donnée personnelle.",
+      forWhom: "Les usagers qui l'acceptent ; le délégué à la protection des données, qui valide.",
+      done: "Seuls les usagers qui ont coché la case reçoivent le SMS, et l'avis écrit du délégué est rangé avec la livraison.",
+      risks: [{ text: "L'avis du délégué arrive après la semaine 5.", action: "Livrer le SMS éteint : le courriel seul part en service, le SMS s'allume après l'avis." }],
+      dependsOn: ["courriel"], src: "doc:§2.2, §3.2, §4.2" },
+    { id: "recette", lot: "C", title: "Recette et mise en ligne", start: 6, end: 6, actors: ["equipe", "dir", "dsi", "nous"],
+      what: "L'équipe joue les scénarios de recette, puis le site est mis en ligne chez le service informatique.",
+      how: "Une liste de scénarios écrite d'avance : chercher, réserver, recevoir l'avis, refuser le SMS.",
+      why: "C'est l'équipe qui vivra avec le service : elle dit si c'est prêt.",
+      forWhom: "L'équipe de la médiathèque, Mme Lemaire, le service informatique.",
+      done: "Aucune anomalie bloquante à la recette ; site en ligne, hébergé en France ; code, documentation d'installation et guide d'une page remis.",
+      risks: [{ text: "Une anomalie bloquante à la recette.", action: { text: "Garder deux jours de marge dans la semaine 6.", src: "inferred:le document ne prévoit pas de marge" } }],
+      dependsOn: ["recherche", "reservation", "courriel", "sms"], src: "doc:§5.3, §4.2, §7.1" }
+  ],
+  milestones: [
+    { id: "m-acces", at: 1, kind: "decision", actor: "dsi", step: "lancement", title: "Ouvrir l'accès de test à l'API du SIGB", src: "inferred:nécessaire au lot 1, non daté dans le document" },
+    { id: "m-maquettes", at: 2, kind: "validation", actor: "dir", step: "maquettes", title: "Valider les maquettes par écrit", src: "doc:§5.2" },
+    { id: "m-connexion", at: 3, kind: "decision", actor: "dir", step: "reservation", title: "Choisir le mode de connexion des usagers", src: "check:absent du document. Numéro de carte et mot de passe, ou numéro de carte et date de naissance ?" },
+    { id: "m-dpo", at: 4, kind: "validation", actor: "dpo", step: "sms", title: "Valider l'usage des numéros de téléphone", src: "check:le document exige l'avis sans le dater. Peut-il être rendu en semaine 4 ?" },
+    { id: "m-recette", at: 6, kind: "validation", actor: "equipe", step: "recette", title: "Prononcer la recette", src: "doc:§5.3" },
+    { id: "m-ligne", at: 6, kind: "decision", actor: "dir", step: "recette", title: "Autoriser la mise en ligne", src: "inferred:le document dit « puis mise en ligne » sans dire qui décide" }
+  ],
+  scope: {
+    in: [
+      { text: "Lot 1 : recherche dans le catalogue et réservation.", src: "doc:§3.1" },
+      { text: "Lot 2 : avis par courriel, et par SMS avec consentement.", src: "doc:§3.2" },
+      { text: "Accessibilité selon le RGAA.", src: "doc:§4.1" },
+      { text: "Code source, documentation d'installation, guide d'une page.", src: "doc:§7.1" }
+    ],
+    out: [
+      { text: "Lot 3, le tableau de bord de l'équipe : en option, chiffré à part.", src: "doc:§3.3" },
+      { text: "Le paiement des pénalités.", src: "doc:§4.3" },
+      { text: "Une application mobile.", src: "doc:§4.3" },
+      { text: "Le remplacement du SIGB.", src: "doc:§4.3" },
+      { text: "L'hébergement du site : le service informatique s'en charge.", src: "inferred:§6.2 confie l'hébergement à la ville" }
+    ]
+  },
+  after: [
+    { title: "Tableau de bord de l'équipe (lot 3)", why: "Les réservations du jour et les documents à sortir des rayons, sur un écran.", src: "doc:§3.3",
+      next: "Combien de réservations par jour, et qui ouvrira ce tableau chaque matin ?" },
+    { title: "Prolonger un prêt en ligne", why: "Même API, même connexion : peu de travail en plus si le besoin existe.", src: "inferred:hors document, déduit de la même API",
+      next: "Combien d'appels au comptoir portent sur une prolongation ?" },
+    { title: "Payer les pénalités en ligne", why: "Écarté de cette commande, souvent demandé ensuite.", src: "doc:§4.3",
+      next: "Le SIGB sait-il encaisser, et quel prestataire de paiement la ville utilise-t-elle déjà ?" },
+    { title: "Mesurer l'usage", why: "Savoir si la réservation en ligne remplace vraiment le téléphone.", src: "inferred:aucun indicateur dans le document",
+      next: "Quel chiffre la directrice veut-elle suivre : réservations en ligne, appels évités, délai de retrait ?" }
+  ]
+};
+
+/* =====================================================================
+   2. UI: every label of the page chrome, so another language is a data change.
+   ===================================================================== */
+const UI = {
+  srcDoc: "Section du document", inferred: "déduit", check: "à vérifier", legendLabel: "Légende des sources",
+  lang: "fr", colon: " : ", to: "à", parry: "Parade", openDetail: "Ouvrir le détail",
+  legend: ["Section du document source", "Déduit : pas écrit tel quel, la raison suit", "À vérifier : une question à poser"],
+  figures: { units: "semaines", lots: "lots commandés", steps: "étapes", decisions: "décisions attendues", checks: "points à vérifier" },
+  view: "Vue", viewTime: "Chronologie", viewLot: "Par lot", lotsLabel: "Lots", actorLabel: "Acteur", allActors: "Tous les acteurs",
+  expand: "Tout déplier", collapse: "Tout replier", reset: "Tout afficher",
+  count: (n, t) => `${n} étape${n > 1 ? "s" : ""} sur ${t}`,
+  overview: "Le calendrier, et ce qui dépend de quoi",
+  overviewHint: "Chaque barre est une étape ; une flèche relie une étape à celle qui l'attend. Survolez ou sélectionnez une barre pour voir sa chaîne, cliquez pour l'ouvrir.",
+  keyDecision: "décision attendue", keyValidation: "validation attendue",
+  detail: "Les étapes en détail",
+  fields: { what: "Quoi", how: "Comment", why: "Pourquoi", forWhom: "Pour qui", done: "Fini quand", risks: "Risques", dependsOn: "Attend", unlocks: "Débloque", decisions: "Décisions liées" },
+  doneShort: "Fini quand : ",
+  none: "aucune étape",
+  hidden: "masquée par le filtre",
+  kinds: { decision: "Décision", validation: "Validation" },
+  forStep: "pour l'étape",
+  emptyList: "Aucune étape ne correspond à ces filtres.",
+  scope: "Ce qui est commandé, et ce qui ne l'est pas", scopeIn: "Dans le périmètre", scopeOut: "Hors périmètre",
+  actors: "Qui décide quoi, et quand", involved: "Impliqué dans", noDecision: "Aucune décision attendue de cet acteur.",
+  questions: "À vérifier avant de s'engager", questionsHint: "Tout ce que la page marque « à vérifier », rassemblé pour la réunion de lancement.",
+  after: "Après cette mission : pistes pour la suite", afterHint: "Chaque piste porte sa source et la question qui permettrait de la chiffrer.", nextQ: "Question à poser : ",
+  footer: "Chaque élément porte sa source. Les faits viennent du document cité en tête ; « déduit » et « à vérifier » ne sont pas des engagements.",
+  auditOk: (n) => `Contrôle des données : aucun problème sur ${n} éléments.`,
+  auditBad: "Contrôle des données : la feuille de route a des trous. À corriger avant de la montrer :"
+};
+
+/* =====================================================================
+   3. Data check: runs on every load. A page with a hole says so.
+   ===================================================================== */
+const SRC_RE = /^(doc|inferred|check):\s*\S/;
+const text = (v) => (v && typeof v === "object" ? v.text : v);
+const srcOf = (v) => (v && typeof v === "object" ? v.src : null);
+
+function audit(R) {
+  const p = [];
+  const ids = (list) => new Set(list.map((x) => x.id));
+  const lots = ids(R.lots), actors = ids(R.actors), steps = ids(R.steps);
+  const byId = Object.fromEntries(R.steps.map((s) => [s.id, s]));
+  let n = 0;
+  const isQ = (src, where) => { if (src && src.startsWith("check:") && !/\?\s*$/.test(src)) p.push(`${where}: a check: must end with a question`); };
+  const need = (src, where) => { n++; if (!src || !SRC_RE.test(src)) p.push(`${where}: missing or malformed src`); isQ(src, where); };
+  const inner = (v, where) => { if (srcOf(v) && !SRC_RE.test(srcOf(v))) p.push(`${where}: malformed src`); isQ(srcOf(v), where); };
+  R.actors.forEach((a) => need(a.src, `actor ${a.id}`));
+  R.lots.forEach((l) => { need(l.src, `lot ${l.id}`); if (!l.short) p.push(`lot ${l.id}: no short name`); });
+  R.steps.forEach((s) => {
+    need(s.src, `step ${s.id}`);
+    if (!lots.has(s.lot)) p.push(`step ${s.id}: unknown lot ${s.lot}`);
+    (s.actors || []).forEach((a) => { if (!actors.has(a)) p.push(`step ${s.id}: unknown actor ${a}`); });
+    if (!(1 <= s.start && s.start <= s.end && s.end <= R.scale.count)) p.push(`step ${s.id}: start/end outside 1..${R.scale.count}`);
+    ["what", "how", "why", "forWhom", "done"].forEach((f) => { if (!text(s[f])) p.push(`step ${s.id}: empty ${f}`); inner(s[f], `step ${s.id} ${f}`); });
+    (s.risks || []).forEach((r, i) => { inner(r.text, `step ${s.id} risk ${i}`); inner(r.action, `step ${s.id} risk ${i}`); if (!text(r.action)) p.push(`step ${s.id} risk ${i}: no action`); });
+    (s.dependsOn || []).forEach((d) => {
+      if (!steps.has(d)) p.push(`step ${s.id}: depends on unknown ${d}`);
+      else if (byId[d].start > s.start) p.push(`step ${s.id} starts before ${d}, which it depends on`);
+    });
+  });
+  const state = {};
+  const visit = (id, path) => {
+    if (state[id] === 2) return; if (state[id] === 1) { p.push(`dependency cycle: ${path.concat(id).join(" > ")}`); return; }
+    state[id] = 1; (byId[id].dependsOn || []).filter((d) => byId[d]).forEach((d) => visit(d, path.concat(id))); state[id] = 2;
+  };
+  R.steps.forEach((s) => visit(s.id, []));
+  R.milestones.forEach((m) => {
+    need(m.src, `milestone ${m.id}`);
+    if (!actors.has(m.actor)) p.push(`milestone ${m.id}: unknown actor ${m.actor}`);
+    if (!steps.has(m.step)) p.push(`milestone ${m.id}: unknown step ${m.step}`);
+    if (!UI.kinds[m.kind]) p.push(`milestone ${m.id}: unknown kind ${m.kind}`);
+    if (!(1 <= m.at && m.at <= R.scale.count)) p.push(`milestone ${m.id}: at outside 1..${R.scale.count}`);
+  });
+  R.scope.in.concat(R.scope.out).forEach((x, i) => need(x.src, `scope item ${i}`));
+  R.after.forEach((x, i) => { need(x.src, `after item ${i}`); if (!x.next) p.push(`after item ${i}: no question or next step`); });
+  return { problems: p, checked: n };
+}
+
+/* =====================================================================
+   4. Rendering. State lives in the URL (?view=lot&lot=L1&actor=dpo),
+   so a filtered view can be shared as a link.
+   ===================================================================== */
+const R = ROADMAP;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const lotOf = Object.fromEntries(R.lots.map((l) => [l.id, l]));
+const actorOf = Object.fromEntries(R.actors.map((a) => [a.id, a]));
+const stepOf = Object.fromEntries(R.steps.map((s) => [s.id, s]));
+const unit = (i) => `${R.scale.short}${i}`;
+const span = (s) => (s.start === s.end ? unit(s.start) : `${unit(s.start)} ${UI.to} ${unit(s.end)}`);
+const lotVar = (lotId) => `--lot: var(--lot-${lotOf[lotId].tone})`;
+const unlocks = (id) => R.steps.filter((s) => (s.dependsOn || []).includes(id));
+
+function badge(src) {
+  if (!src) return "";
+  const i = src.indexOf(":"), kind = src.slice(0, i), note = src.slice(i + 1).trim();
+  if (kind === "doc") return ` <span class="src src-doc" title="${esc(UI.srcDoc)}">${esc(note)}</span>`;
+  return ` <span class="src src-${kind}">${esc(kind === "check" ? UI.check : UI.inferred)}</span> <span class="src-note">${esc(note)}</span>`;
+}
+const withSrc = (v) => esc(text(v)) + badge(srcOf(v));
+
+const params = new URLSearchParams(location.search);
+const state = {
+  view: params.get("view") === "lot" ? "lot" : "time",
+  lots: new Set(params.get("lot") ? params.get("lot").split(",").filter((l) => lotOf[l]) : R.lots.map((l) => l.id)),
+  actor: actorOf[params.get("actor")] ? params.get("actor") : "",
+  open: new Set()
+};
+if (!state.lots.size) R.lots.forEach((l) => state.lots.add(l.id));
+
+function saveUrl() {
+  const q = new URLSearchParams();
+  if (state.view === "lot") q.set("view", "lot");
+  if (state.lots.size !== R.lots.length) q.set("lot", [...state.lots].join(","));
+  if (state.actor) q.set("actor", state.actor);
+  history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
+}
+const visible = (s) => state.lots.has(s.lot) && (!state.actor || (s.actors || []).includes(state.actor));
+const msVisible = (m) => state.lots.has(stepOf[m.step].lot) && (!state.actor || m.actor === state.actor || (stepOf[m.step].actors || []).includes(state.actor));
+
+function shell() {
+  document.documentElement.lang = UI.lang;
+  document.title = R.meta.title;
+  const { problems, checked } = audit(R);
+  if (problems.length) console.error("Roadmap data check:", problems);
+  const checks = collectChecks();
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    <header>
+      <p class="kicker">${esc(R.meta.kicker)}</p>
+      <h1>${esc(R.meta.title)}</h1>
+      <p class="verdict">${esc(R.meta.verdict)}</p>
+      <p class="muted small">${esc(R.meta.source)} · ${esc(R.meta.asOf)}</p>
+      <ul class="figures">
+        <li><b>${R.scale.count}</b>${esc(UI.figures.units)}</li>
+        <li><b>${R.lots.filter((l) => l.src.startsWith("doc:")).length}</b>${esc(UI.figures.lots)}</li>
+        <li><b>${R.steps.length}</b>${esc(UI.figures.steps)}</li>
+        <li><a href="#acteurs"><b>${R.milestones.length}</b>${esc(UI.figures.decisions)}</a></li>
+        <li><a href="#questions"><b>${checks.length}</b>${esc(UI.figures.checks)}</a></li>
+      </ul>
+      <div class="legend" aria-label="${esc(UI.legendLabel)}">
+        <span><span class="src src-doc">§</span> ${esc(UI.legend[0])}</span>
+        <span><span class="src src-inferred">${esc(UI.inferred)}</span> ${esc(UI.legend[1])}</span>
+        <span><span class="src src-check">${esc(UI.check)}</span> ${esc(UI.legend[2])}</span>
+      </div>
+      ${problems.length ? `<div class="alert" role="alert"><b>${esc(UI.auditBad)}</b><ul>${problems.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+    </header>
+
+    <div class="toolbar" role="region" aria-label="${esc(UI.view)}">
+      <div class="tb-group" role="group" aria-labelledby="lbl-view">
+        <span class="tb-label" id="lbl-view">${esc(UI.view)}</span>
+        <button class="btn" type="button" data-view="time">${esc(UI.viewTime)}</button>
+        <button class="btn" type="button" data-view="lot">${esc(UI.viewLot)}</button>
+      </div>
+      <div class="tb-group" role="group" aria-labelledby="lbl-lots">
+        <span class="tb-label" id="lbl-lots">${esc(UI.lotsLabel)}</span>
+        ${R.lots.map((l) => `<button class="btn" type="button" data-lot="${l.id}" style="${lotVar(l.id)}"><span class="sw" aria-hidden="true"></span>${esc(l.short)}</button>`).join("")}
+      </div>
+      <label class="tb-group"><span class="tb-label">${esc(UI.actorLabel)}</span>
+        <select class="btn" id="actor"><option value="">${esc(UI.allActors)}</option>${R.actors.map((a) => `<option value="${a.id}">${esc(a.name)}</option>`).join("")}</select>
+      </label>
+      <button class="btn" type="button" id="expand">${esc(UI.expand)}</button>
+      <button class="btn" type="button" id="reset" hidden>${esc(UI.reset)}</button>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+
+    <section aria-labelledby="h-overview">
+      <h2 id="h-overview">${esc(UI.overview)}</h2>
+      <p class="muted small">${esc(UI.overviewHint)}</p>
+      <div class="gantt" id="gantt" style="--units:${R.scale.count}"></div>
+      <div class="g-key"><span><i aria-hidden="true"></i>${esc(UI.keyDecision)}</span><span><i class="validation" aria-hidden="true"></i>${esc(UI.keyValidation)}</span>
+        ${R.lots.map((l) => `<span style="${lotVar(l.id)}"><span class="sw" style="display:inline-block;margin-right:6px;vertical-align:-1px" aria-hidden="true"></span>${esc(l.name)}</span>`).join("")}</div>
+    </section>
+
+    <section aria-labelledby="h-detail">
+      <h2 id="h-detail">${esc(UI.detail)}</h2>
+      <div id="list"></div>
+    </section>
+
+    <section aria-labelledby="h-scope">
+      <h2 id="h-scope">${esc(UI.scope)}</h2>
+      <div class="cols">
+        <div class="card in"><h3>${esc(UI.scopeIn)}</h3><ul>${R.scope.in.map((x) => `<li>${withSrc(x)}</li>`).join("")}</ul></div>
+        <div class="card out"><h3>${esc(UI.scopeOut)}</h3><ul>${R.scope.out.map((x) => `<li>${withSrc(x)}</li>`).join("")}</ul></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="acteurs">
+      <h2 id="acteurs" tabindex="-1">${esc(UI.actors)}</h2>
+      <div class="cols" id="actors"></div>
+    </section>
+
+    <section aria-labelledby="questions">
+      <h2 id="questions" tabindex="-1">${esc(UI.questions)}</h2>
+      <p class="muted small">${esc(UI.questionsHint)}</p>
+      <ul class="questions">${checks.map((c) => `<li><b>${esc(c.where)}</b>${UI.colon}${esc(c.note)}</li>`).join("")}</ul>
+    </section>
+
+    <section aria-labelledby="h-after">
+      <h2 id="h-after">${esc(UI.after)}</h2>
+      <p class="muted small">${esc(UI.afterHint)}</p>
+      <div class="cols">${R.after.map((x) => `<div class="card"><h3>${esc(x.title)}</h3><p>${esc(x.why)}${badge(x.src)}</p><p class="next"><b>${esc(UI.nextQ)}</b>${esc(x.next)}</p></div>`).join("")}</div>
+    </section>
+
+    <footer><p>${esc(UI.footer)}</p><p id="audit">${problems.length ? "" : esc(UI.auditOk(checked))}</p></footer>`;
+
+  app.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => { state.view = b.dataset.view; update(); }));
+  app.querySelectorAll("[data-lot]").forEach((b) => b.addEventListener("click", () => {
+    const id = b.dataset.lot; state.lots.has(id) ? state.lots.delete(id) : state.lots.add(id); update();
+  }));
+  const sel = document.getElementById("actor");
+  sel.value = state.actor;
+  sel.addEventListener("change", () => { state.actor = sel.value; update(); });
+  document.getElementById("expand").addEventListener("click", () => {
+    const shown = R.steps.filter(visible), allOpen = shown.every((s) => state.open.has(s.id));
+    shown.forEach((s) => (allOpen ? state.open.delete(s.id) : state.open.add(s.id)));
+    renderList(); syncToolbar();
+  });
+  document.getElementById("reset").addEventListener("click", () => { R.lots.forEach((l) => state.lots.add(l.id)); state.actor = ""; sel.value = ""; update(); });
+}
+
+function collectChecks() {
+  const out = [];
+  const take = (v, where) => { const s = typeof v === "string" ? v : srcOf(v); if (s && s.startsWith("check:")) out.push({ where: where.replace(/[.\s]+$/, ""), note: s.slice(6).trim() }); };
+  R.steps.forEach((s) => { take(s.src, s.title); ["what", "how", "why", "forWhom", "done"].forEach((f) => take(s[f], s.title)); (s.risks || []).forEach((r) => { take(r.text, s.title); take(r.action, s.title); }); });
+  R.milestones.forEach((m) => take(m.src, m.title));
+  R.scope.in.concat(R.scope.out).forEach((x) => take(x.src, x.text));
+  R.after.forEach((x) => take(x.src, x.title));
+  return out;
+}
+
+function renderGantt() {
+  const g = document.getElementById("gantt");
+  const rows = R.steps.filter(visible).sort((a, b) => a.start - b.start || a.end - b.end);
+  const head = `<div class="g-head" aria-hidden="true"><span class="g-corner"></span><div class="g-units">${Array.from({ length: R.scale.count }, (_, i) => `<span>${unit(i + 1)}</span>`).join("")}</div></div>`;
+  g.innerHTML = head + rows.map((s) => {
+    const ms = R.milestones.filter((m) => m.step === s.id && msVisible(m));
+    const slot = {};
+    return `<div class="g-row" data-step="${s.id}" style="${lotVar(s.lot)}">
+      <span class="g-label"><span class="sw" aria-hidden="true"></span>${esc(s.title)}</span>
+      <div class="g-track">
+        <button class="g-bar" type="button" data-open="${s.id}" style="grid-column:${s.start} / ${s.end + 1}" aria-label="${esc(`${s.title}, ${span(s)}. ${UI.openDetail}`)}"></button>
+        ${ms.map((m) => `<span class="g-ms ${m.kind}${m.at === R.scale.count ? " end" : ""}" style="grid-column:${m.at};--k:${(slot[m.at] = (slot[m.at] ?? -1) + 1)}" title="${esc(`${UI.kinds[m.kind]} · ${actorOf[m.actor].name}${UI.colon}${m.title}`)}" aria-hidden="true"></span>`).join("")}
+      </div></div>`;
+  }).join("") + `<svg class="g-links" aria-hidden="true"><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" style="fill:var(--ink);stroke:none;opacity:1"/></marker></defs></svg>`;
+  if (!rows.length) g.innerHTML = `<p class="empty">${esc(UI.emptyList)}</p>`;
+  g.querySelectorAll(".g-bar").forEach((b) => {
+    const id = b.dataset.open;
+    b.addEventListener("click", () => openStep(id));
+    b.addEventListener("mouseenter", () => focusChain(id));
+    b.addEventListener("focus", () => focusChain(id));
+    b.addEventListener("mouseleave", () => focusChain(null));
+    b.addEventListener("blur", () => focusChain(null));
+  });
+  drawLinks();
+}
+
+function drawLinks() {
+  const g = document.getElementById("gantt"), svg = g.querySelector(".g-links");
+  if (!svg) return;
+  svg.querySelectorAll("path.link").forEach((p) => p.remove());
+  const box = g.getBoundingClientRect();
+  const rect = (id) => { const b = g.querySelector(`.g-bar[data-open="${id}"]`); if (!b) return null; const r = b.getBoundingClientRect(); return { x1: r.left - box.left, x2: r.right - box.left, y1: r.top - box.top, y2: r.bottom - box.top, cy: (r.top + r.bottom) / 2 - box.top }; };
+  R.steps.filter(visible).forEach((s) => (s.dependsOn || []).forEach((d) => {
+    const a = rect(d), b = rect(s.id);
+    if (!a || !b) return;
+    let path;
+    if (b.x1 >= a.x2 - 1) {           // B starts after A ends: leave A's end, enter B from the left
+      const x = a.x2 - 8;
+      path = `M${x},${a.y2} V${b.cy} H${b.x1 - 2}`;
+    } else {                          // B overlaps A in time: drop from A into B's top
+      const x = Math.min(a.x2 - 8, b.x1 + 12);
+      path = `M${x},${a.y2} V${b.y1 - 2}`;
+    }
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", path); p.setAttribute("marker-end", "url(#arrow)");
+    p.setAttribute("class", "link"); p.dataset.from = d; p.dataset.to = s.id;
+    svg.appendChild(p);
+  }));
+}
+
+function focusChain(id) {
+  const g = document.getElementById("gantt");
+  g.classList.toggle("focusing", !!id);
+  const related = new Set(id ? [id, ...(stepOf[id].dependsOn || []), ...unlocks(id).map((s) => s.id)] : []);
+  g.querySelectorAll(".g-row").forEach((r) => r.classList.toggle("rel", related.has(r.dataset.step)));
+  g.querySelectorAll("path.link").forEach((p) => p.classList.toggle("on", !!id && (p.dataset.from === id || p.dataset.to === id)));
+}
+
+function stepLink(id) {
+  const s = stepOf[id];
+  return visible(s) ? `<a href="#step-${id}" data-open="${id}">${esc(s.title)}</a>` : `${esc(s.title)} <span class="src-note">(${esc(UI.hidden)})</span>`;
+}
+
+function stepCard(s) {
+  const f = UI.fields;
+  const deps = (s.dependsOn || []).map(stepLink).join(", ") || esc(UI.none);
+  const unl = unlocks(s.id).map((x) => stepLink(x.id)).join(", ") || esc(UI.none);
+  const ms = R.milestones.filter((m) => m.step === s.id);
+  return `<details class="step" id="step-${s.id}" data-id="${s.id}" style="${lotVar(s.lot)}"${state.open.has(s.id) ? " open" : ""}>
+    <summary><span class="st-head"><span class="st-title">${esc(s.title)}</span><span class="st-when">${span(s)}</span>${badge(s.src)}
+      <span class="st-done">${esc(UI.doneShort)}${esc(text(s.done))}</span></span></summary>
+    <div class="st-body"><dl>
+      <dt>${f.what}</dt><dd>${withSrc(s.what)}</dd>
+      <dt>${f.how}</dt><dd>${withSrc(s.how)}</dd>
+      <dt>${f.why}</dt><dd>${withSrc(s.why)}</dd>
+      <dt>${f.forWhom}</dt><dd>${withSrc(s.forWhom)}</dd>
+      <dt>${f.done}</dt><dd class="done">${withSrc(s.done)}</dd>
+      <dt>${f.risks}</dt><dd><ul>${(s.risks || []).map((r) => `<li>${withSrc(r.text)} <b>${esc(UI.parry)}${UI.colon.trimEnd()}</b> ${withSrc(r.action)}</li>`).join("") || esc(UI.none)}</ul></dd>
+      <dt>${f.dependsOn}</dt><dd>${deps}</dd>
+      <dt>${f.unlocks}</dt><dd>${unl}</dd>
+      <dt>${f.decisions}</dt><dd>${ms.length ? `<ul>${ms.map((m) => `<li>${unit(m.at)} · ${esc(UI.kinds[m.kind])} · ${esc(actorOf[m.actor].name)}${UI.colon}${esc(m.title)}${badge(m.src)}</li>`).join("")}</ul>` : esc(UI.none)}</dd>
+    </dl></div></details>`;
+}
+
+function msCard(m) {
+  return `<div class="ms"><span class="ms-kind ${m.kind}">${esc(UI.kinds[m.kind])}</span><span><b>${esc(actorOf[m.actor].name)}</b>${UI.colon}${esc(m.title)}${badge(m.src)}</span><span class="src-note">${esc(UI.forStep)} ${stepLink(m.step)}</span></div>`;
+}
+
+function renderList() {
+  const list = document.getElementById("list");
+  const shown = R.steps.filter(visible);
+  let html = "";
+  if (!shown.length) html = `<div class="empty"><p>${esc(UI.emptyList)}</p></div>`;
+  else if (state.view === "time") {
+    for (let u = 1; u <= R.scale.count; u++) {
+      const steps = shown.filter((s) => s.start === u);
+      const ms = R.milestones.filter((m) => m.at === u && msVisible(m));
+      if (!steps.length && !ms.length) continue;
+      html += `<h3 class="group-h">${esc(R.scale.long)} ${u}</h3>` + ms.map(msCard).join("") + steps.map(stepCard).join("");
+    }
+  } else {
+    R.lots.filter((l) => state.lots.has(l.id)).forEach((l) => {
+      const steps = shown.filter((s) => s.lot === l.id).sort((a, b) => a.start - b.start);
+      if (!steps.length) return;
+      const ms = R.milestones.filter((m) => stepOf[m.step].lot === l.id && msVisible(m)).sort((a, b) => a.at - b.at);
+      html += `<h3 class="group-h" style="${lotVar(l.id)}"><span class="sw" aria-hidden="true"></span>${esc(l.name)}</h3><p class="lot-sum">${withSrc({ text: l.summary, src: l.src })}</p>` + steps.map(stepCard).join("") + ms.map(msCard).join("");
+    });
+  }
+  list.innerHTML = html;
+  list.querySelectorAll("details.step").forEach((d) => d.addEventListener("toggle", () => { d.open ? state.open.add(d.dataset.id) : state.open.delete(d.dataset.id); syncToolbar(); }));
+  list.querySelectorAll("a[data-open]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openStep(a.dataset.open); }));
+}
+
+function renderActors() {
+  const box = document.getElementById("actors");
+  box.innerHTML = R.actors.filter((a) => !state.actor || a.id === state.actor).map((a) => {
+    const ms = R.milestones.filter((m) => m.actor === a.id && state.lots.has(stepOf[m.step].lot)).sort((x, y) => x.at - y.at);
+    const steps = R.steps.filter((s) => (s.actors || []).includes(a.id) && state.lots.has(s.lot));
+    return `<div class="card"><h3>${esc(a.name)}</h3><p class="small">${esc(a.role)}${badge(a.src)}</p>
+      ${ms.length ? `<ul>${ms.map((m) => `<li><b>${unit(m.at)}</b> · ${esc(UI.kinds[m.kind])}${UI.colon}${esc(m.title)}</li>`).join("")}</ul>` : `<p class="muted small">${esc(UI.noDecision)}</p>`}
+      <p class="small next"><b>${esc(UI.involved)}${UI.colon.trimEnd()}</b> ${steps.map((s) => stepLink(s.id)).join(", ") || esc(UI.none)}</p></div>`;
+  }).join("");
+  box.querySelectorAll("a[data-open]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openStep(a.dataset.open); }));
+}
+
+function syncToolbar() {
+  document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
+  document.querySelectorAll("[data-lot]").forEach((b) => b.setAttribute("aria-pressed", String(state.lots.has(b.dataset.lot))));
+  const shown = R.steps.filter(visible);
+  document.getElementById("count").textContent = UI.count(shown.length, R.steps.length);
+  document.getElementById("expand").textContent = shown.length && shown.every((s) => state.open.has(s.id)) ? UI.collapse : UI.expand;
+  document.getElementById("reset").hidden = state.lots.size === R.lots.length && !state.actor;
+}
+
+function openStep(id) {
+  const s = stepOf[id];
+  if (!visible(s)) { state.lots.add(s.lot); state.actor = ""; document.getElementById("actor").value = ""; update(); }
+  state.open.add(id);
+  const d = document.getElementById(`step-${id}`);
+  d.open = true;
+  d.scrollIntoView({ block: "start" });
+  d.querySelector("summary").focus({ preventScroll: true });
+}
+
+function update() { saveUrl(); syncToolbar(); renderGantt(); renderList(); renderActors(); }
+
+shell();
+update();
+new ResizeObserver(() => drawLinks()).observe(document.getElementById("gantt"));
+window.addEventListener("beforeprint", () => document.querySelectorAll("details.step").forEach((d) => (d.open = true)));
+</script>
+</body>
+</html>

@@ -6,6 +6,10 @@ Repository releases are listed here. Each plugin carries its own version in `plu
 
 ## [Unreleased]
 
+### Added
+
+- Design: `build-roadmap-page`, a one-file interactive roadmap from a specification, a quote or a brief: lots, dependencies, scope in and out, each step's proof of done and risks, decisions per actor in time, leads for the next quote, every element tagged `doc:`, `inferred:` or `check:` and checked on load; works from a person's own summary when the original is confidential; ships `verify-roadmap.mjs` and a fictional worked example.
+
 ### Changed
 
 - Product: a throwaway-prototype path to learn before building (`shape-solution` step 7, a new route in `product-next-step`, the `frame-problem` gate), with the risk, the fidelity, a criterion and a deletion date, never merged into the product.

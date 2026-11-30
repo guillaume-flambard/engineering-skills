@@ -23,7 +23,7 @@
     {
       "name": "design",
       "source": "./plugins/design",
-      "description": "Interface design methods: craft a UI with measured verification, build a scroll-driven 3D explainer."
+      "description": "Interface design methods: craft a UI with measured verification, build a scroll-driven 3D explainer, build an interactive roadmap page from a specification."
     },
     {
       "name": "market",

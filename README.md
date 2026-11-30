@@ -60,8 +60,9 @@ Methods for building web interfaces with coding agents, in the `design` plugin.
 |---|---|---|
 | `craft-ui` | before any page, component, redesign or responsive fix | that the UI uses the installed library's real API, has all its states, and passes measured checks at every width |
 | `build-3d-explainer` | to explain a method or a project with an animated page | a one-file scroll-driven 3D page, checked section by section at three widths |
+| `build-roadmap-page` | to show what a specification, a quote or a brief expects | a one-file interactive roadmap where every element cites its source, checked at every width, in light and dark, and by keyboard |
 
-`craft-ui` ships two measurement scripts: `ui-check.js` (overflow, contrast, faint buttons, line length, targets and inputs on touch) and `overflow-sweep.mjs` (every width from 320 to 1440 px, with Playwright).
+`build-roadmap-page` ships `verify-roadmap.mjs`, which runs the page's own data check, `ui-check.js`, a keyboard pass and every filter, and saves the captures to look at. `craft-ui` ships two measurement scripts: `ui-check.js` (overflow, contrast, faint buttons, line length, targets and inputs on touch) and `overflow-sweep.mjs` (every width from 320 to 1440 px, with Playwright).
 
 ## The market family
 
