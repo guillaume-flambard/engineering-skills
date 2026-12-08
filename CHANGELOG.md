@@ -12,6 +12,7 @@ Repository releases are listed here. Each plugin carries its own version in `plu
 
 ### Changed
 
+- Design: `craft-ui` runs axe-core inside the served page for what `ui-check.js` does not measure (names, roles, regions, focus), with no WebDriver; on a real app it found a 3.88:1 text contrast and a map announced twice as the same region.
 - Product: a throwaway-prototype path to learn before building (`shape-solution` step 7, a new route in `product-next-step`, the `frame-problem` gate), with the risk, the fidelity, a criterion and a deletion date, never merged into the product.
 - Product: `product-next-step` and `rank-options` size work by the cost to verify and to undo, not to build. `ship-and-learn` builds each slice with `plan-whole-project` and sends risky slices through `break-own-work`.
 - Product: `synthesize-interviews` never counts answers simulated by a language model as evidence, and checks model-assisted coding against a person's reading.

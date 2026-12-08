@@ -25,3 +25,6 @@ Rerun with Claude Code's eval runner (`--allow-tools Write,Edit,Bash`), model Cl
 - U1 (classes confirmed against the installed CSS) failed in every run, with and without the skill: the sandbox blocks the CDN and npm, so no run could read Bootstrap's CSS.
 - No run could open a browser, so steps 9 and 10 never ran; every answer gave the commands instead.
 
+## 2026-12-08, not rerun
+
+The axe-core check added to step 12 on 2026-12-08 is newer than every result above. The cases were not rerun: the eval sandbox has no browser, so the check cannot run there and the scores would not move.
