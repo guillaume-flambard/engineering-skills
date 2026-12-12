@@ -1,6 +1,6 @@
 ---
 name: synthesize-interviews
-description: Turn interview notes, transcripts and support conversations into findings you can trace back: every source accounted for, jobs to be done and today's alternatives drawn from what people did, contradictions and minority signals kept, counts given as "n of N people" and never as market percentages, with the next interview or test. Use after a round of customer interviews, when asked to summarise interviews or feedback, or before writing a problem brief from conversations.
+description: "Turn interview notes, transcripts and support conversations into findings you can trace back: every source accounted for, jobs to be done and today's alternatives drawn from what people did, contradictions and minority signals kept, counts given as \"n of N people\" and never as market percentages, with the next interview or test. Use after a round of customer interviews, when asked to summarise interviews or feedback, or before writing a problem brief from conversations."
 license: MIT
 ---
 

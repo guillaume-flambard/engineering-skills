@@ -1,6 +1,6 @@
 ---
 name: ship-and-learn
-description: Build and release a shaped solution and learn from it: vertical slices that deliver end-to-end value early, scope cut to the appetite, a staged rollout behind a flag with stop conditions, events shipped inside each slice, a week-1 and week-4 review (funnel, session replays, support, activation against retention), every piece of feedback answered, the flag removed, and a logged decision. Use when a pitch is ready to build, when planning a release, rollout or feature flag, after a launch, or when asked "did it work?".
+description: "Build and release a shaped solution and learn from it: vertical slices that deliver end-to-end value early, scope cut to the appetite, a staged rollout behind a flag with stop conditions, events shipped inside each slice, a week-1 and week-4 review (funnel, session replays, support, activation against retention), every piece of feedback answered, the flag removed, and a logged decision. Use when a pitch is ready to build, when planning a release, rollout or feature flag, after a launch, or when asked \"did it work?\"."
 license: MIT
 ---
 

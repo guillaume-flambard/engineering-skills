@@ -1,6 +1,6 @@
 ---
 name: shape-solution
-description: Design a solution before building it: compare three options for one target problem, rough out the chosen one within an appetite (breadboard, flow, screen states, copy, accessibility), list and rank its assumptions, name the rabbit holes and no-gos, and decide whether to test first or ship behind a flag. Use after a problem is framed and ranked, when asked to design a feature or a flow, sketch options, write a pitch or one-pager, or prepare a prototype.
+description: "Design a solution before building it: compare three options for one target problem, rough out the chosen one within an appetite (breadboard, flow, screen states, copy, accessibility), list and rank its assumptions, name the rabbit holes and no-gos, and decide whether to test first or ship behind a flag. Use after a problem is framed and ranked, when asked to design a feature or a flow, sketch options, write a pitch or one-pager, or prepare a prototype."
 license: MIT
 ---
 

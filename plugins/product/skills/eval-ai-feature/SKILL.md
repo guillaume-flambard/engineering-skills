@@ -1,6 +1,6 @@
 ---
 name: eval-ai-feature
-description: Plan and prove the quality of a feature built on a language model (summaries, chat, extraction, agents): check the problem suits AI and what a wrong answer costs, set numeric success criteria (quality, safety, latency, cost, abstention), log traces, run error analysis on about 100 real or realistic cases, write one pass/fail eval per top failure mode and align any LLM judge with human labels, design for wrong answers, and keep evaluating after launch. Use when a solution includes an LLM, when asked for evals, an LLM judge, AI quality, hallucinations, prompt changes, or "is the AI good enough to ship?".
+description: "Plan and prove the quality of a feature built on a language model (summaries, chat, extraction, agents): check the problem suits AI and what a wrong answer costs, set numeric success criteria (quality, safety, latency, cost, abstention), log traces, run error analysis on about 100 real or realistic cases, write one pass/fail eval per top failure mode and align any LLM judge with human labels, design for wrong answers, and keep evaluating after launch. Use when a solution includes an LLM, when asked for evals, an LLM judge, AI quality, hallucinations, prompt changes, or \"is the AI good enough to ship?\"."
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: hand-off-to-human
-description: Write a short review packet for a person approving a change made by a coding agent, so they never have to reconstruct the session: what changed and why, preserved and changed behaviour, the files that matter in review order, risks, what was verified and what was not, decisions taken for them, and the few things they should look at themselves. Use after any non-trivial change, before ending a session, before asking for a merge, or when someone asks "what did you actually change?".
+description: "Write a short review packet for a person approving a change made by a coding agent, so they never have to reconstruct the session: what changed and why, preserved and changed behaviour, the files that matter in review order, risks, what was verified and what was not, decisions taken for them, and the few things they should look at themselves. Use after any non-trivial change, before ending a session, before asking for a merge, or when someone asks \"what did you actually change?\"."
 license: MIT
 ---
 

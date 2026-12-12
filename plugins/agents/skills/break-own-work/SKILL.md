@@ -1,6 +1,6 @@
 ---
 name: break-own-work
-description: Attack a finished change as a hostile tester before a person sees it: work from the requirements and the resulting code only, run a fixed list of attacks (silent failure, boundaries, doubles, concurrency, restart, timeouts, bad data, migration, forgotten paths), give every finding a reproduction, and report which attacks ran. Use when a feature is "done", before declaring a cross-module or risky change verified, or when asked to red-team, stress-test or try to break a change.
+description: "Attack a finished change as a hostile tester before a person sees it: work from the requirements and the resulting code only, run a fixed list of attacks (silent failure, boundaries, doubles, concurrency, restart, timeouts, bad data, migration, forgotten paths), give every finding a reproduction, and report which attacks ran. Use when a feature is \"done\", before declaring a cross-module or risky change verified, or when asked to red-team, stress-test or try to break a change."
 license: MIT
 ---
 

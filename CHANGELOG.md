@@ -21,6 +21,10 @@ Repository releases are listed here. Each plugin carries its own version in `plu
 - Design: `craft-ui` blocks the merge on a failing sweep when the project has continuous integration, and its gate asks for a screen-reader pass and a try by a person with an access need, each done or written "not done", and asks the report to say what the code does for labels, focus, keyboard, targets and contrast.
 - Agents: `break-own-work` asks for the command or script behind each finding's actual result (a "Seen in" line in the template), and for any result not seen first-hand to be attributed to whoever reported it. A new eval case, `u-signup`, ships a small sign-up app with planted defects and passing tests.
 
+### Fixed
+
+- All families: 16 skill descriptions are now quoted. Unquoted, their `: ` broke strict YAML, so `npx skills` and other strict parsers skipped those skills without a word; Claude Code was tolerant and hid the fault.
+
 ## [0.10.0] - 2026-11-29
 
 ### Added

@@ -1,6 +1,6 @@
 ---
 name: plan-whole-project
-description: Plan, build and close a substantial change with a coding agent without false "done" claims: classify the risk first (trivial, bounded, cross-module, high-risk), scale the process to it, model the whole change before coding, give every requirement an acceptance criterion and evidence, and stop at "ready for manual acceptance" with a checklist for the person. Use before and during any non-trivial change, a feature spanning several modules, a migration, auth or data work, or when asked "is it done?".
+description: "Plan, build and close a substantial change with a coding agent without false \"done\" claims: classify the risk first (trivial, bounded, cross-module, high-risk), scale the process to it, model the whole change before coding, give every requirement an acceptance criterion and evidence, and stop at \"ready for manual acceptance\" with a checklist for the person. Use before and during any non-trivial change, a feature spanning several modules, a migration, auth or data work, or when asked \"is it done?\"."
 license: MIT
 ---
 

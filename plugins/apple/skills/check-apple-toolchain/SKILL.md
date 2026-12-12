@@ -1,6 +1,6 @@
 ---
 name: check-apple-toolchain
-description: Establish the Apple toolchain a project really uses before writing code, configuration or advice: read the installed Xcode, Swift and SDK versions from the machine, read that version's release notes, prefer the stable release over betas unless the task needs one, decide the architectures on purpose, and rank sources (installed SDK, Apple docs, Apple's own agent skills, WWDC sessions, project docs, memory last). Use when starting or configuring an Apple project, before writing versions into AGENTS.md, CI or Package.swift, when unsure whether an API is available, or when connecting a coding agent to Xcode.
+description: "Establish the Apple toolchain a project really uses before writing code, configuration or advice: read the installed Xcode, Swift and SDK versions from the machine, read that version's release notes, prefer the stable release over betas unless the task needs one, decide the architectures on purpose, and rank sources (installed SDK, Apple docs, Apple's own agent skills, WWDC sessions, project docs, memory last). Use when starting or configuring an Apple project, before writing versions into AGENTS.md, CI or Package.swift, when unsure whether an API is available, or when connecting a coding agent to Xcode."
 license: MIT
 ---
 

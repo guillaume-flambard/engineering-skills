@@ -1,6 +1,6 @@
 ---
 name: test-with-users
-description: Plan, run and read a small moderated usability test of a prototype or a new version: a decision and a pass criterion written first, five people per round (three if another round follows), realistic tasks, think-aloud, a moderator who does not help, and a decision to keep, change or retest. Use when a design or claim is "not validated", before switching to a redesign, or when asked for a usability test, a user test plan or a session script.
+description: "Plan, run and read a small moderated usability test of a prototype or a new version: a decision and a pass criterion written first, five people per round (three if another round follows), realistic tasks, think-aloud, a moderator who does not help, and a decision to keep, change or retest. Use when a design or claim is \"not validated\", before switching to a redesign, or when asked for a usability test, a user test plan or a session script."
 license: MIT
 ---
 

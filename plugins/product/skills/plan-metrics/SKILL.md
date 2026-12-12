@@ -1,6 +1,6 @@
 ---
 name: plan-metrics
-description: Write a measurement plan before instrumenting a feature: goals, then signals, then one value metric (a per-user rate on the critical event), an activation hypothesis checked against retention, the events with their source (page or server), business and trust guardrails, one falsifiable hypothesis per feature, a reading method fitted to the traffic (cohorts below thousands of users, a sized A/B test above), and what events never carry. Use when asked how we will know a feature works, for analytics or tracking events, KPIs, a funnel, retention, an A/B test, or before adding PostHog, Amplitude or similar.
+description: "Write a measurement plan before instrumenting a feature: goals, then signals, then one value metric (a per-user rate on the critical event), an activation hypothesis checked against retention, the events with their source (page or server), business and trust guardrails, one falsifiable hypothesis per feature, a reading method fitted to the traffic (cohorts below thousands of users, a sized A/B test above), and what events never carry. Use when asked how we will know a feature works, for analytics or tracking events, KPIs, a funnel, retention, an A/B test, or before adding PostHog, Amplitude or similar."
 license: MIT
 ---
 

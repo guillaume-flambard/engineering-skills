@@ -1,6 +1,6 @@
 ---
 name: build-3d-explainer
-description: Build a scroll-driven 3D explainer page in one HTML file (Three.js and Motion, no build step): one idea per section, a short text on one side and a 3D scene on the other that shows the same idea and moves with the scroll, then verify every section at three widths before sending it. Use to explain a method, a project or a proposal with an animated visual page, or when asked for a "3D page", a "visual explainer" or an animated walkthrough.
+description: "Build a scroll-driven 3D explainer page in one HTML file (Three.js and Motion, no build step): one idea per section, a short text on one side and a 3D scene on the other that shows the same idea and moves with the scroll, then verify every section at three widths before sending it. Use to explain a method, a project or a proposal with an animated visual page, or when asked for a \"3D page\", a \"visual explainer\" or an animated walkthrough."
 license: MIT
 ---
 

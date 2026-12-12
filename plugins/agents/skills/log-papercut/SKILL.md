@@ -1,6 +1,6 @@
 ---
 name: log-papercut
-description: Report a tooling papercut in one command, the moment you fight a tool, a skill, a hook or a doc: a flag the help lists but the tool refuses, a command that exits 0 on failure, a skill that points to the wrong path, a hook that blocks a legitimate command, a query that returns nothing when it should, a workaround found after several tries. Use before moving on from any such friction, and to list or close known papercuts.
+description: "Report a tooling papercut in one command, the moment you fight a tool, a skill, a hook or a doc: a flag the help lists but the tool refuses, a command that exits 0 on failure, a skill that points to the wrong path, a hook that blocks a legitimate command, a query that returns nothing when it should, a workaround found after several tries. Use before moving on from any such friction, and to list or close known papercuts."
 license: MIT
 ---
 

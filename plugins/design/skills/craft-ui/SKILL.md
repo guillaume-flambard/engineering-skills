@@ -1,6 +1,6 @@
 ---
 name: craft-ui
-description: Build or fix a web interface so it looks finished on any model: match real references, read the docs of the UI library version actually installed, build on one token system with the five screen states, then verify by measurement in the browser (overflow at every width, contrast, targets, input size) before showing it. Use before any web UI work: a page, a dashboard, a component, a redesign, a responsive fix or a UI review.
+description: "Build or fix a web interface so it looks finished on any model: match real references, read the docs of the UI library version actually installed, build on one token system with the five screen states, then verify by measurement in the browser (overflow at every width, contrast, targets, input size) before showing it. Use before any web UI work: a page, a dashboard, a component, a redesign, a responsive fix or a UI review."
 license: MIT
 ---
 

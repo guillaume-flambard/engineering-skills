@@ -1,6 +1,6 @@
 ---
 name: apply-liquid-glass
-description: Apply or review Apple's Liquid Glass in a SwiftUI, UIKit or AppKit interface the way Apple's guidelines describe it: glass for the controls and navigation layer, never the content; regular by default, clear only over rich media; no glass layered on glass; system components first; concentric corners; and a check with Reduce Transparency, Reduce Motion and Increase Contrast. Use when adding glass or translucent surfaces, when an Apple interface "looks glassy and off", or when reviewing nested panels and corner radii.
+description: "Apply or review Apple's Liquid Glass in a SwiftUI, UIKit or AppKit interface the way Apple's guidelines describe it: glass for the controls and navigation layer, never the content; regular by default, clear only over rich media; no glass layered on glass; system components first; concentric corners; and a check with Reduce Transparency, Reduce Motion and Increase Contrast. Use when adding glass or translucent surfaces, when an Apple interface \"looks glassy and off\", or when reviewing nested panels and corner radii."
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: verify-apple-change
-description: Decide whether a change in an Apple codebase is really done and prove it: builds, tests in the right framework (Swift Testing for new unit tests, XCTest for UI and performance), App Intents tested out of process, AI features evaluated, previews and the running app checked across sizes, accessibility and localization done during the work, and no performance or energy claim without an Instruments measurement before and after. Use when finishing a task in a Swift or SwiftUI project, writing or migrating tests, testing App Intents, before claiming a speed-up, or when an app drains CPU, GPU or battery.
+description: "Decide whether a change in an Apple codebase is really done and prove it: builds, tests in the right framework (Swift Testing for new unit tests, XCTest for UI and performance), App Intents tested out of process, AI features evaluated, previews and the running app checked across sizes, accessibility and localization done during the work, and no performance or energy claim without an Instruments measurement before and after. Use when finishing a task in a Swift or SwiftUI project, writing or migrating tests, testing App Intents, before claiming a speed-up, or when an app drains CPU, GPU or battery."
 license: MIT
 ---
 

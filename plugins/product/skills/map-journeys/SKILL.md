@@ -1,6 +1,6 @@
 ---
 name: map-journeys
-description: Build a journey board generated from the running app, never drawn by hand: one data file per person with their goal and ordered steps, a generator that walks each journey in a real browser, photographs every screen, frames each visible choice by its accessible role and name, prints the decision behind it from the decision log, works out each screen's back-end contract from the requests really sent, and fails when a decision, an address or a control is missing. Use to see a whole product as its people use it, to present it, to tell the back-end team what each screen needs, or to find visible choices that no decision explains.
+description: "Build a journey board generated from the running app, never drawn by hand: one data file per person with their goal and ordered steps, a generator that walks each journey in a real browser, photographs every screen, frames each visible choice by its accessible role and name, prints the decision behind it from the decision log, works out each screen's back-end contract from the requests really sent, and fails when a decision, an address or a control is missing. Use to see a whole product as its people use it, to present it, to tell the back-end team what each screen needs, or to find visible choices that no decision explains."
 license: MIT
 ---
 
