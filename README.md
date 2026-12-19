@@ -47,7 +47,7 @@ Methods for working with coding agents day to day, in the `agents` plugin.
 
 | Skill | When | It settles |
 |---|---|---|
-| `plan-whole-project` | before and during any non-trivial change | the process the risk deserves, and when the work is really finished |
+| `plan-whole-project` | before a change that touches several modules, data, auth or a deploy | the process the risk deserves, no more, and an honest "ready for your check" |
 | `break-own-work` | when a change is "done" | how it fails, with a reproduction for each finding |
 | `hand-off-to-human` | before a person reviews or merges | what they need to approve without reading the session |
 | `log-papercut` | the moment a tool, skill or doc fights you | a written friction the next session will not pay again |
