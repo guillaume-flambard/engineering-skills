@@ -8,7 +8,15 @@ license: MIT
 
 An agent's most common failure is a "done" that is not done: the happy path works, the error paths were never checked. The opposite failure is ceremony: specs, IDs and graphs for a change one person will read. The process grows with the risk, never with the size of the change or of the repository.
 
-## 1. Classify in one line, before writing anything
+## Inputs
+
+- The request, and the ticket it belongs to if there is one.
+- The project's `AGENTS.md` and the code and tests the change touches.
+
+## Steps
+
+1. **Classify in one line, before writing anything.**
+
 
 | Tier | Examples | What to do |
 |---|---|---|
@@ -19,9 +27,9 @@ An agent's most common failure is a "done" that is not done: the happy path work
 
 Escalate the moment the change turns out to touch a T3 boundary.
 
-## 2. T3 only: a short plan before code
+2. **T3 only: a short plan before code.**
 
-One page, in the PR description or the project's existing docs:
+One page, in the PR description or the project's existing docs ([assets/template.md](assets/template.md)):
 
 - **Goal** and the one sentence that will be true when it is finished.
 - **Everything it touches**: every place the data lives (rows, files, third-party services, logs, backups) and what happens to each.
@@ -29,7 +37,7 @@ One page, in the PR description or the project's existing docs:
 - **Order**: what blocks the outcome first, what can wait.
 - **Failure and recovery**: what happens if it stops halfway, and how to undo it.
 
-## 3. Close honestly, whatever the tier
+3. **Close honestly, whatever the tier.**
 
 - Every "checked" points to a command, a test or an observation someone can repeat. A check that could not run is "blocked", never "passed".
 - Tests written by the implementer prove the happy path at best: for T2 and T3, check the error paths too.
@@ -42,3 +50,13 @@ One page, in the PR description or the project's existing docs:
 - The full ceremony for a small change. Classify first; the tier sets the process.
 - Coding a T3 change from the request alone. Write the short plan first, even in five lines.
 - "Tests pass" as proof of done. Check what the person asked for.
+
+## Ready for the next step when
+
+- [ ] The tier and its reason are written in one line.
+- [ ] For T3, the short plan exists.
+- [ ] Every "checked" points to something repeatable, and the report says "ready for your check" with its steps, or names what blocks.
+
+## Evals
+
+Trigger cases, quality cases and the last scores: [evals/plan-whole-project/](../../evals/plan-whole-project/).
